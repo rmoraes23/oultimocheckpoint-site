@@ -185,7 +185,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="O Último Checkpoint" href="/rss.xml">
-<link rel="icon" href="/img/favicon.png"><style>{CSS}</style></head><body>
+<!-- gerado em {date.today().isoformat()} --><link rel="icon" href="/img/favicon.png"><style>{CSS}</style></head><body>
 <header><div class="wrap top"><a class="logo" href="/">O ULTIMO <span>CHECKPOINT</span></a>
 <div class="acoes"><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE ▶</a></div></div>
 <div class="wrap"><nav>{menu}</nav></div></header>

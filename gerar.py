@@ -158,10 +158,23 @@ def carregar_md():
                       'console': meta.get('console', ''), 'youtube': meta.get('youtube', ''), 'origem': meta.get('origem', ''), 'nota': meta.get('rating', ''), 'ano': meta.get('year', ''), 'dev': meta.get('developer', ''), 'genero': meta.get('genre', ''), 'html': htm})
     return posts
 
+HORA_PUBLICACAO = 12  # posts com data futura só aparecem a partir do meio-dia (Brasília) do dia marcado
+
+def ja_publicado(p):
+    from datetime import datetime, timezone, timedelta
+    try:
+        quando = datetime.fromisoformat(p['data'][:10]).replace(hour=HORA_PUBLICACAO, tzinfo=timezone(timedelta(hours=-3)))
+    except ValueError:
+        return True
+    return datetime.now(timezone.utc) >= quando
+
 def carregar():
     posts = [json.load(open(f, encoding='utf8')) for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.json'))]
     posts = [p for p in posts if not p['slug'].startswith('bem-vindo')]
     posts += carregar_dicas() + carregar_md()
+    agendados = sorted((p['data'], p['titulo']) for p in posts if not ja_publicado(p))
+    for d, t in agendados: print('agendado', d, t)
+    posts = [p for p in posts if ja_publicado(p)]
     for p in posts:
         p['resumo'] = re.sub(r'[*️]+', '', p.get('resumo', '')).strip()
         if 'Ficha T' in p['resumo']:  # resumo do Wix começa pela ficha técnica: usa o 1º parágrafo do texto

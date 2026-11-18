@@ -1,0 +1,19 @@
+name: Publicar posts agendados
+# Terça e quinta, 12h05 de Brasília (15h05 UTC): dispara um novo build na Cloudflare Pages,
+# que passa a mostrar os posts cuja data chegou.
+on:
+  schedule:
+    - cron: '5 15 * * 2,4'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "agendador-blog"
+          git config user.email "actions@users.noreply.github.com"
+          git commit --allow-empty -m "Publicação agendada $(date -u +%F)"
+          git push

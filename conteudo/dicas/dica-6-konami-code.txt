@@ -1,0 +1,16 @@
+TÍTULO: O código Konami: a sequência secreta mais famosa dos games
+TEXTO:
+Cima, cima, baixo, baixo, esquerda, direita, esquerda, direita, B, A. Se você jogou nos anos 80 e 90, provavelmente sabe essa sequência de cor.
+
+De onde veio
+O código foi criado por Kazuhisa Hashimoto, da Konami, enquanto adaptava Gradius para o NES. O jogo era difícil demais para testar, então ele criou um atalho que dava todos os power-ups. O código ficou no jogo final e virou lenda.
+
+Onde funciona
+- Gradius (NES): durante a pausa, a sequência dá os power-ups de uma vez.
+- Contra (NES): na tela título, digite a sequência e aperte Start (ou Select + Start para dois jogadores) para começar com 30 vidas. Foi assim que muita gente zerou Contra pela primeira vez.
+- Muitos outros jogos da Konami e de outras empresas reaproveitaram o código como homenagem, e até sites e aplicativos escondem easter eggs com ele.
+
+Curiosidade
+O código virou tão famoso que aparece em camisetas, músicas e até em jogos modernos como piada interna.
+
+Você usava o código Konami em qual jogo? Conta pra gente!

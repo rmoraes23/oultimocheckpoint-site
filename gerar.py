@@ -20,10 +20,11 @@ CATEGORIAS = {
     'dicas': ('Dicas', 'Segredos, códigos e truques dos jogos que marcaram época.'),
     'cartucho-esquecido': ('Cartucho Esquecido', 'Jogos que ficaram fora do radar e merecem ser lembrados.'),
     'historias': ('Histórias', 'A história por trás dos games e das empresas.'),
+    'listas': ('Listas', 'Seleções de jogos para cada momento: curtos, esquecidos, para jogar a dois.'),
 }
 MENU = [('Início', '/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
         ('Cartucho Esquecido', '/categoria/cartucho-esquecido/'), ('Histórias', '/categoria/historias/'),
-        ('Wallpapers', '/wallpapers/')]
+        ('Listas', '/categoria/listas/'), ('Wallpapers', '/wallpapers/')]
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -152,7 +153,7 @@ def carregar_md():
         posts.append({'titulo': titulo, 'slug': os.path.basename(f)[:-3], 'data': meta.get('date', date.today().isoformat()),
                       'categoria': meta.get('category') or categoria_por_tags(tags), 'capa': capa,
                       'resumo': (meta.get('description') or next((x for x in texto if len(x) > 60), ''))[:220],
-                      'console': meta.get('console', ''), 'html': htm})
+                      'console': meta.get('console', ''), 'youtube': meta.get('youtube', ''), 'origem': meta.get('origem', ''), 'html': htm})
     return posts
 
 def carregar():
@@ -241,12 +242,18 @@ def pagina_categoria(cat, posts):
     corpo = f'<section class="sec"><div class="topo-cat"><span class="tag">CATEGORIA</span><h1>{nome}</h1><p>{desc}</p></div><div class="grade">{grade}</div></section>'
     return pagina(nome, corpo, desc, f'/categoria/{cat}/', caminho=f'/categoria/{cat}/')
 
+def video_ou_capa(p):
+    if p.get('youtube'):
+        return (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{p["youtube"]}" title="{esc(p["titulo"])}" '
+                'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>')
+    return f'<img class="capa" src="{p["capa"] or "/img/quarto.jpg"}" alt="">'
+
 def pagina_post(p, posts):
     rel = [x for x in posts if x['categoria'] == p['categoria'] and x is not p][:3]
     nome = CATEGORIAS[p['categoria']][0]
     corpo = f'''<article class="post"><a class="tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a>
 <h1>{esc(p["titulo"])}</h1><div class="meta">{data_br(p["data"])} · {p["min"]} min de leitura</div>
-<img class="capa" src="{p["capa"] or "/img/quarto.jpg"}" alt="">
+{video_ou_capa(p)}
 <div class="conteudo">{p["html"]}</div>
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE ▶</a></div>
 </article>{secao("LEIA TAMBÉM", rel)}'''

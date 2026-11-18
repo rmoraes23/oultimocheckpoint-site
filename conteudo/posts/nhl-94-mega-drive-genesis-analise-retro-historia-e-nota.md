@@ -2,6 +2,10 @@
 title: "NHL '94 (Mega Drive) - Análise Retrô, História e Nota"
 date: "2026-11-12"
 console: "Mega Drive"
+year: "1993"
+developer: "EA Sports"
+genre: "Esporte"
+rating: "A"
 coverImage: "/img/posts/nhl-94-mega-drive-genesis-analise-retro-historia-e-nota-capa-046446.jpg"
 tags: ["Análise", "Mega Drive", "Esporte"]
 category: "review"

@@ -1,7 +1,11 @@
 ---
 title: "The Legend of Zelda: A Link to the Past (SNES) - Análise Retrô, História e Nota"
 date: "2026-10-30"
-console: "SNES"
+console: "Super Nintendo"
+year: "1991"
+developer: "Nintendo"
+genre: "Ação e aventura"
+rating: "A+"
 coverImage: "/img/posts/the-legend-of-zelda-a-link-to-the-past-nintendo-nes-analise-retro-hist-capa-e2edfd.jpg"
 tags: ["Análise", "SNES", "Zelda"]
 category: "review"

@@ -102,6 +102,8 @@ def markdown(md):
     for linha in md.splitlines():
         s = linha.strip()
         if not s: fecha(); continue
+        if re.match(r'^(-{3,}|\*{3,})$', s):
+            fecha(); out.append('<hr>'); continue
         m = re.match(r'^(#{1,4})\s+(.*)', s)
         if m:
             fecha(); n = max(2, len(m.group(1))); out.append(f'<h{n}>{_inline(m.group(2))}</h{n}>'); continue
@@ -153,7 +155,7 @@ def carregar_md():
         posts.append({'titulo': titulo, 'slug': os.path.basename(f)[:-3], 'data': meta.get('date', date.today().isoformat()),
                       'categoria': meta.get('category') or categoria_por_tags(tags), 'capa': capa,
                       'resumo': (meta.get('description') or next((x for x in texto if len(x) > 60), ''))[:220],
-                      'console': meta.get('console', ''), 'youtube': meta.get('youtube', ''), 'origem': meta.get('origem', ''), 'html': htm})
+                      'console': meta.get('console', ''), 'youtube': meta.get('youtube', ''), 'origem': meta.get('origem', ''), 'nota': meta.get('rating', ''), 'ano': meta.get('year', ''), 'dev': meta.get('developer', ''), 'genero': meta.get('genre', ''), 'html': htm})
     return posts
 
 def carregar():
@@ -197,10 +199,18 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
 </body></html>'''
 
+def selo(p):
+    return f'<span class="nota">NOTA {esc(p["nota"])}</span>' if p.get('nota') else ''
+
+def ficha_curta(p):
+    partes = [x for x in (p.get('console'), p.get('ano'), p.get('dev'), p.get('genero')) if x and x != 'Vários']
+    nota = f' <span class="nota inline">NOTA {esc(p["nota"])}</span>' if p.get('nota') else ''
+    return (' · ' + ' · '.join(esc(x) for x in partes) if partes else '') + nota
+
 def card(p, vertical=False):
     nome = CATEGORIAS[p['categoria']][0]
     return f'''<a class="card" href="/post/{p["slug"]}/"><div class="img"><img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy"></div>
-<div class="txt"><span class="tag">{nome.upper()}</span><h3>{esc(p["titulo"])}</h3><small>{data_br(p["data"])} · {p["min"]} min de leitura</small></div></a>'''
+<div class="txt"><span class="tag">{nome.upper()}</span><h3>{esc(p["titulo"])}</h3><small>{data_br(p["data"])} · {p["min"]} min de leitura</small></div>{selo(p)}</a>'''
 
 def ticker(posts):
     itens = ' ★ '.join(esc(p['titulo'].upper()) for p in posts[:6])
@@ -252,7 +262,7 @@ def pagina_post(p, posts):
     rel = [x for x in posts if x['categoria'] == p['categoria'] and x is not p][:3]
     nome = CATEGORIAS[p['categoria']][0]
     corpo = f'''<article class="post"><a class="tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a>
-<h1>{esc(p["titulo"])}</h1><div class="meta">{data_br(p["data"])} · {p["min"]} min de leitura</div>
+<h1>{esc(p["titulo"])}</h1><div class="meta">{data_br(p["data"])} · {p["min"]} min de leitura{ficha_curta(p)}</div>
 {video_ou_capa(p)}
 <div class="conteudo">{p["html"]}</div>
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE ▶</a></div>

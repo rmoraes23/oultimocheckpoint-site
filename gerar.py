@@ -156,7 +156,7 @@ def carregar_md():
         posts.append({'titulo': titulo, 'slug': os.path.basename(f)[:-3], 'data': meta.get('date', date.today().isoformat()),
                       'categoria': meta.get('category') or categoria_por_tags(tags), 'capa': capa,
                       'resumo': (meta.get('description') or next((x for x in texto if len(x) > 60), ''))[:220],
-                      'console': meta.get('console', ''), 'youtube': meta.get('youtube', ''), 'origem': meta.get('origem', ''), 'nota': meta.get('rating', ''), 'ano': meta.get('year', ''), 'dev': meta.get('developer', ''), 'genero': meta.get('genre', ''), 'html': htm})
+                      'console': meta.get('console', ''), 'youtube': meta.get('youtube', ''), 'origem': meta.get('origem', ''), 'nota': meta.get('rating', ''), 'ano': meta.get('year', ''), 'dev': meta.get('developer', ''), 'genero': meta.get('genre', ''), 'tags': tags, 'html': htm})
     return posts
 
 HORA_PUBLICACAO = 12  # posts com data futura só aparecem a partir do meio-dia (Brasília) do dia marcado
@@ -237,7 +237,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap rod"><div><div class="logo">O ULTIMO <span>CHECKPOINT</span></div>
 <p>Salve o seu jogo e até a próxima viagem no tempo.</p></div>
-<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a></div>
+<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
 {CONSENTIMENTO}</body></html>'''
 
@@ -258,9 +258,9 @@ def ticker(posts):
     itens = ' ★ '.join(esc(p['titulo'].upper()) for p in posts[:6])
     return f'<div class="ticker"><div>★ {itens} ★ {itens} ★</div></div>'
 
-def secao(titulo, posts, link=None):
+def secao(titulo, posts, link=None, direita='VER TUDO ▶'):
     if not posts: return ''
-    mais = f'<a class="mais" href="{link}">VER TUDO ▶</a>' if link else ''
+    mais = f'<a class="mais" href="{link}">{direita}</a>' if link else f'<span class="mais">{direita}</span>' if direita != 'VER TUDO ▶' else ''
     return f'<section class="sec"><div class="cab"><h2>{titulo}</h2>{mais}</div><div class="grade">{"".join(card(p) for p in posts)}</div></section>'
 
 def bloco_youtube():
@@ -269,17 +269,37 @@ def bloco_youtube():
 <a class="btn cheio ler" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE ▶</a></div>
 <img src="/img/quarto.jpg" alt="O quarto retrô do canal O Último Checkpoint" loading="lazy"></section>'''
 
+def carrossel(destaques):
+    slides = ''.join(f'''<a class="slide{" on" if i == 0 else ""}" href="/post/{p["slug"]}/"><img src="{p["capa"] or "/img/quarto.jpg"}" alt=""{"" if i == 0 else " loading=lazy"}>
+<div class="sobre"><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span> <small>{data_br(p["data"])} · {p["min"]} min</small><h1>{esc(p["titulo"])}</h1>
+<p>{esc(p["resumo"][:170])}</p></div></a>''' for i, p in enumerate(destaques))
+    n = len(destaques)
+    return f'''<section class="hero-slider"><div class="slides">{slides}</div><div class="hs-cont"><b>01</b> / {n:02d}</div>
+<button class="hs-ant" aria-label="Anterior">‹</button><button class="hs-prox" aria-label="Próximo">›</button></section>
+<script>(function(){{var s=document.querySelectorAll('.slide'),c=document.querySelector('.hs-cont b'),i=0,t;
+function vai(k){{s[i].classList.remove('on');i=(k+s.length)%s.length;s[i].classList.add('on');c.textContent=String(i+1).padStart(2,'0');clearInterval(t);t=setInterval(function(){{vai(i+1)}},7000)}}
+document.querySelector('.hs-ant').onclick=function(){{vai(i-1)}};document.querySelector('.hs-prox').onclick=function(){{vai(i+1)}};t=setInterval(function(){{vai(i+1)}},7000)}})();</script>'''
+
+def mosaico(posts):
+    if len(posts) < 3: return ''
+    g, resto = posts[0], posts[1:5]
+    grande = f'''<a class="mo-g" href="/post/{g["slug"]}/"><img src="{g["capa"]}" alt="" loading="lazy"><div class="sobre"><span class="tag">{CATEGORIAS[g["categoria"]][0].upper()}</span>
+<h3>{esc(g["titulo"])}</h3><small>{data_br(g["data"])}</small></div>{selo(g)}</a>'''
+    peq = ''.join(f'''<a class="mo-p" href="/post/{p["slug"]}/"><img src="{p["capa"]}" alt="" loading="lazy"><div class="sobre"><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span>
+<h3>{esc(p["titulo"])}</h3></div>{selo(p)}</a>''' for p in resto)
+    return f'<section class="sec mosaic"><div class="cab"><h2>DESTAQUES</h2><span class="mais">ESCOLHA DO EDITOR</span></div><div class="mo-grade">{grande}<div class="mo-lado">{peq}</div></div></section>'
+
 def home(posts):
-    # destaque: matéria mais recente que não é dica; ao lado, uma de cada tipo
-    d = next(p for p in posts if p['categoria'] != 'dicas')
-    lado = [p for p in posts if p is not d and p['categoria'] != 'dicas'][:2] + [p for p in posts if p['categoria'] == 'dicas'][:1]
-    hero = f'''<section class="hero"><a class="principal" href="/post/{d["slug"]}/"><img src="{d["capa"]}" alt="">
-<div class="sobre"><span class="tag">{CATEGORIAS[d["categoria"]][0].upper()}</span><h1>{esc(d["titulo"])}</h1>
-<p>{esc(d["resumo"][:160])}</p></div></a><div class="lateral">{"".join(f'<a class="mini" href="/post/{p["slug"]}/"><img src="{p["capa"]}" alt="" loading="lazy"><div><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span><h3>{esc(p["titulo"])}</h3></div></a>' for p in lado)}</div></section>'''
+    materias = [p for p in posts if p['categoria'] != 'dicas']
+    destaques = materias[:5]
+    notas = sorted([p for p in posts if p.get('nota') and p not in destaques], key=lambda p: (p['nota'].rstrip('+-'), -len(p['nota']), p['data']))
     por = lambda c, n=4: [p for p in posts if p['categoria'] == c][:n]
-    corpo = ticker(posts) + hero + secao('ÚLTIMAS MATÉRIAS', [p for p in posts if p is not d and p not in lado and p['categoria'] != 'dicas'][:4]) + secao('REVIEW', por('review'), '/categoria/review/') \
-        + secao('DICAS', por('dicas'), '/categoria/dicas/') + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/') \
-        + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube()
+    pool = notas + [p for p in materias[5:] if p not in notas]
+    corpo = (ticker(posts) + carrossel(destaques) + mosaico(pool[:5])
+             + secao('MATÉRIAS RECENTES', [p for p in materias if p not in destaques and p not in pool[:5]][:8], None, f'{len(posts)} PUBLICADAS')
+             + secao('REVIEW', por('review'), '/categoria/review/') + secao('DICAS', por('dicas'), '/categoria/dicas/')
+             + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/')
+             + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
     return pagina('', corpo)
 
 def bloco_wallpapers_home():
@@ -291,7 +311,8 @@ def pagina_categoria(cat, posts):
     nome, desc = CATEGORIAS[cat]
     lista = [p for p in posts if p['categoria'] == cat]
     grade = ''.join(card(p) for p in lista) or '<p class="vazio">Em breve novos posts por aqui.</p>'
-    corpo = f'<section class="sec"><div class="topo-cat"><span class="tag">CATEGORIA</span><h1>{nome}</h1><p>{desc}</p></div><div class="grade">{grade}</div></section>'
+    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>{nome.upper()}</span></div><section class="sec archive"><div class="topo-cat"><span class="tag">▸ ARQUIVO</span>'
+             f'<h1>{nome}</h1><p>{desc}</p><span class="itens">{len(lista)} {"ITEM" if len(lista) == 1 else "ITENS"}</span></div><div class="grade">{grade}</div></section>')
     return pagina(nome, corpo, desc, f'/categoria/{cat}/', caminho=f'/categoria/{cat}/')
 
 def video_ou_capa(p):
@@ -300,16 +321,68 @@ def video_ou_capa(p):
                 'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>')
     return f'<img class="capa" src="{p["capa"] or "/img/quarto.jpg"}" alt="">'
 
+NOTA_ROTULO = {'A+': ('OBRA-PRIMA', 'top'), 'A': ('EXCELENTE', 'top'), 'A-': ('EXCELENTE', 'top'), 'B+': ('MUITO BOM', 'bom'),
+               'B': ('BOM', 'bom'), 'B-': ('BOM', 'bom'), 'C+': ('RAZOÁVEL', 'med'), 'C': ('RAZOÁVEL', 'med'), 'C-': ('FRACO', 'med'),
+               'D': ('RUIM', 'ruim'), 'F': ('PÉSSIMO', 'ruim')}
+
+def com_ancoras(htm):
+    itens = []
+    def troca(m):
+        txt = re.sub('<[^>]+>', '', m.group(1)).strip()
+        txt_limpo = re.sub(r'^[^\wÀ-ú]+', '', txt).strip()
+        ancora = slugify(txt_limpo) or f's{len(itens)}'
+        itens.append((ancora, txt_limpo))
+        return f'<h2 id="{ancora}">{m.group(1)}</h2>'
+    return re.sub(r'<h2>(.*?)</h2>', troca, htm), itens
+
+def caixa_nota(p):
+    if not p.get('nota'): return ''
+    rot, cls = NOTA_ROTULO.get(p['nota'], ('NOTA', 'bom'))
+    veredito = re.search(r'<blockquote>(.*?)</blockquote>', p['html'], re.S)
+    frase = re.sub('<[^>]+>', '', veredito.group(1)).strip().strip('"“”') if veredito else p['resumo']
+    return (f'<section class="review-box {cls}"><div class="rb-nota">{esc(p["nota"])}</div><div><span class="rb-rot">{rot}</span>'
+            f'<span class="rb-kick">REVIEW O ÚLTIMO CHECKPOINT</span><p>{esc(frase)}</p></div></section>')
+
+def barra_compartilhar(p):
+    from urllib.parse import quote
+    u = quote(f'{SITE}/post/{p["slug"]}/', safe=''); t = quote(p['titulo'], safe='')
+    redes = [('✕', 'X / TWITTER', f'https://twitter.com/intent/tweet?url={u}&text={t}'), ('f', 'FACEBOOK', f'https://www.facebook.com/sharer/sharer.php?u={u}'),
+             ('◉', 'WHATSAPP', f'https://api.whatsapp.com/send?text={t}%20{u}'), ('✈', 'TELEGRAM', f'https://t.me/share/url?url={u}&text={t}'),
+             ('◆', 'REDDIT', f'https://www.reddit.com/submit?url={u}&title={t}')]
+    bts = ''.join(f'<a href="{l}" target="_blank" rel="noopener"><b>{i}</b>{n}</a>' for i, n, l in redes)
+    return (f'<div class="share-bar"><div class="sb-head">▸ COMPARTILHE ESTA MATÉRIA</div><div class="sb-bts">{bts}'
+            f'<button onclick="navigator.clipboard.writeText(location.href);this.lastChild.textContent=\'COPIADO!\'"><b>⎘</b><span>COPIAR LINK</span></button></div></div>')
+
+def linha_tags(p):
+    tags = [x for x in p.get('tags', []) if x] or [x for x in (p.get('console'), CATEGORIAS[p['categoria']][0]) if x and x != 'Vários']
+    return '<div class="tags-row">' + ''.join(f'<a href="/busca/?q={esc(x)}">#{esc(x)}</a>' for x in tags) + '</div>'
+
+TOTAL_POSTS = [0]
+
+def bio_autor():
+    return (f'<aside class="author-bio"><div class="ab-av">UC</div><div><div class="ab-kick">SOBRE O AUTOR</div><b>O Último Checkpoint</b>'
+            f'<div class="ab-role">Canal e blog · {TOTAL_POSTS[0]} matérias</div><p>Um quarto retrô, uma TV de tubo e muita história de videogame. '
+            f'Reviews, curiosidades e nostalgia dos jogos que marcaram a gente.</p><div class="ab-acoes"><a class="btn" href="/sobre/">SOBRE O CANAL →</a>'
+            f'<a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">SEGUIR</a></div></div></aside>')
+
 def pagina_post(p, posts):
     mesmo = [x for x in posts if x is not p and p.get('console') and x.get('console') == p['console']]
-    rel = (mesmo + [x for x in posts if x['categoria'] == p['categoria'] and x is not p and x not in mesmo])[:3]
+    rel = (mesmo + [x for x in posts if x['categoria'] == p['categoria'] and x is not p and x not in mesmo])[:4]
     nome = CATEGORIAS[p['categoria']][0]
-    corpo = f'''<article class="post"><a class="tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a>
-<h1>{esc(p["titulo"])}</h1><div class="meta">{link_console(p)}{data_br(p["data"])} · {p["min"]} min de leitura{ficha_curta(p)}</div>
-{video_ou_capa(p)}
-<div class="conteudo">{p["html"]}</div>
+    htm, toc = com_ancoras(p['html'])
+    indice = ''.join(f'<li><a href="#{a}"><span>{i:02d}</span>{esc(x)}</a></li>' for i, (a, x) in enumerate(toc, 1))
+    lado = f'<aside class="aside-single"><div class="as-head">▸ NESTA MATÉRIA</div><ol class="toc">{indice}</ol></aside>' if len(toc) > 1 else ''
+    detalhes = ' · '.join(esc(x) for x in (p.get('console'), p.get('ano'), p.get('dev')) if x and x != 'Vários')
+    sobre = 'MAIS DE ' + (esc(p['console']).upper() if mesmo else nome.upper())
+    corpo = f'''<div class="breadcrumb"><a href="/">HOME</a> › <a href="/categoria/{p["categoria"]}/">{nome.upper()}</a> › <span>{esc(p["titulo"])}</span></div>
+<section class="article-hero"><div class="ah-media">{video_ou_capa(p)}<a class="tag ah-tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a></div>
+<div class="ah-txt"><span class="ah-cat">{link_console(p) or nome.upper()}</span><h1>{esc(p["titulo"])}</h1>
+<div class="meta-bar"><span class="mb-av">UC</span><b>O Último Checkpoint</b><span>{data_br(p["data"])} · {p["min"]} min de leitura{(" · " + detalhes) if detalhes else ""}</span>{selo(p)}</div></div></section>
+<div class="article-wrap"><article class="post"><div class="conteudo">{htm}</div>
+{caixa_nota(p)}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE ▶</a></div>
-</article>{secao("LEIA TAMBÉM", rel)}'''
+</article>{lado}</div>
+{secao("LEIA TAMBÉM", rel, f"/console/{slugify(p['console'])}/" if mesmo else f"/categoria/{p['categoria']}/", sobre)}'''
     return pagina(p['titulo'], corpo, p['resumo'][:155], f'/categoria/{p["categoria"]}/', p['capa'] or '/img/quarto.jpg', f'/post/{p["slug"]}/')
 
 def pagina_wallpapers():
@@ -396,6 +469,33 @@ def pagina_busca():
     corpo = ('<section class="sec"><div class="topo-cat"><span class="tag">BUSCA</span><h1>Buscar no blog</h1>'
              '<input id="q" type="search" placeholder="Nome do jogo, console, assunto..." autofocus></div><div class="grade" id="res"></div></section>' + BUSCA_JS)
     return pagina('Buscar', corpo, 'Busque reviews, dicas e histórias de jogos retrô.', '/busca/', caminho='/busca/')
+
+def pagina_texto(titulo, caminho, html_corpo, desc):
+    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>{titulo.upper()}</span></div><article class="post institucional">'
+             f'<span class="tag">O ÚLTIMO CHECKPOINT</span><h1>{titulo}</h1><div class="conteudo">{html_corpo}</div></article>')
+    return pagina(titulo, corpo, desc, caminho, caminho=caminho)
+
+def paginas_institucionais():
+    redes = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a> — {d}</li>' for _, n, d, u in REDES)
+    sobre = f"""<p>O Último Checkpoint nasceu num quarto retrô, com TV de tubo, cartuchos espalhados e aquela vontade de contar as histórias dos jogos que marcaram a nossa infância.</p>
+<p>Aqui você encontra reviews de clássicos, dicas e códigos de locadora, histórias de bastidores e listas para quem quer descobrir (ou redescobrir) jogos do Super Nintendo, Mega Drive, NES, Nintendo 64 e muito mais.</p>
+<h2>Onde nos acompanhar</h2><ul>{redes}</ul>
+<h2>Como escrevemos</h2><p>Os textos são escritos em português pela equipe do canal, com fatos conferidos em mais de uma fonte. As imagens de capas e telas vêm do ScreenScraper.fr e os vídeos de gameplay, do World of Longplays, sempre com crédito.</p>"""
+    contato = f"""<p>Quer sugerir um jogo, mandar uma correção, propor parceria ou só bater um papo sobre videogame?</p>
+<p>O jeito mais rápido de falar com a gente é pelo direct do <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @oultimocheckpoint_</a>. Também lemos todos os comentários no <a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a>.</p>
+<h2>Outras redes</h2><ul>{redes}</ul>"""
+    priv = f"""<p>Última atualização: {data_br(date.today().isoformat())}.</p>
+<p>Esta política explica quais dados o site <b>oultimocheckpoint.com.br</b> coleta e como eles são usados, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>
+<h2>1. Dados que coletamos</h2><ul><li><b>Estatísticas de visita sem cookies:</b> usamos o Cloudflare Web Analytics, que conta visitas de forma agregada, sem cookies e sem identificar você.</li>
+<li><b>Google Analytics (só com o seu consentimento):</b> se você clicar em "Aceitar" no aviso de cookies, o Google Analytics registra dados como páginas visitadas, tempo no site, tipo de aparelho e região aproximada. Se clicar em "Recusar", ele não é carregado.</li>
+<li><b>Vídeos incorporados:</b> os vídeos do YouTube usam o modo de privacidade avançada (youtube-nocookie.com).</li></ul>
+<h2>2. Para que usamos</h2><p>Apenas para entender quais conteúdos interessam mais aos leitores e melhorar o site. Não vendemos nem compartilhamos dados pessoais.</p>
+<h2>3. Links de afiliado e anúncios</h2><p>Alguns links (como os da Instant Gaming) são de afiliado: se você comprar por eles, o canal pode receber uma comissão, sem custo extra para você. Caso o site passe a exibir anúncios do Google AdSense, o Google poderá usar cookies para mostrar anúncios, e esta página será atualizada.</p>
+<h2>4. Seus direitos</h2><p>Você pode mudar sua escolha sobre cookies a qualquer momento <a href="#" onclick="localStorage.removeItem('cookies-ok');location.reload();return false">clicando aqui</a>, e pode pedir informações ou a exclusão de dados pelo nosso <a href="/contato/">contato</a>.</p>
+<h2>5. Serviços de terceiros</h2><ul><li>Cloudflare (hospedagem e estatísticas)</li><li>Google Analytics (estatísticas, com consentimento)</li><li>YouTube (vídeos incorporados)</li></ul>"""
+    return [('/sobre/', pagina_texto('Sobre o canal', '/sobre/', sobre, 'Conheça o O Último Checkpoint: canal e blog de jogos retrô.')),
+            ('/contato/', pagina_texto('Contato', '/contato/', contato, 'Fale com o O Último Checkpoint.')),
+            ('/politica-de-privacidade/', pagina_texto('Política de privacidade', '/politica-de-privacidade/', priv, 'Como o site O Último Checkpoint trata seus dados.'))]
 
 def pagina_404(posts):
     corpo = ('<section class="sec erro"><div class="topo-cat"><span class="tag">ERRO 404</span><h1>GAME OVER</h1>'
@@ -485,7 +585,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def escrever(rel, conteudo):
@@ -499,6 +599,7 @@ def main():
     shutil.copytree(os.path.join(AQUI, 'static'), SAIDA)
     shutil.copytree(os.path.join(AQUI, 'wallpapers'), os.path.join(SAIDA, 'wallpapers'))
     videos = carregar_videos()
+    TOTAL_POSTS[0] = len(posts)
     escrever('/', home(posts))
     for c in CATEGORIAS: escrever(f'/categoria/{c}/', pagina_categoria(c, posts))
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))
@@ -511,6 +612,7 @@ def main():
     for n, l in consoles(posts).items(): escrever(f'/console/{slugify(n)}/', pagina_console(n, l))
     escrever('/busca/', pagina_busca()); escrever('busca.json', indice_busca(posts))
     escrever('404.html', pagina_404(posts))
+    for cam, htm in paginas_institucionais(): escrever(cam, htm)
     escrever('rss.xml', rss(posts)); escrever('sitemap.xml', sitemap(posts))
     escrever('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     # endereços antigos do Wix -> novos (Cloudflare Pages / Netlify)

@@ -291,6 +291,41 @@ def pagina_wallpapers():
     corpo = f'<section class="sec"><div class="topo-cat"><span class="tag">GRÁTIS</span><h1>Wallpapers</h1><p>Artes do canal para usar no PC e no celular. Uso pessoal liberado.</p></div><div class="galeria">{"".join(itens)}</div></section>'
     return pagina('Wallpapers', corpo, 'Wallpapers retrô grátis do canal O Último Checkpoint para PC e celular.', '/wallpapers/', caminho='/wallpapers/')
 
+REDES = [
+    ('▶', 'YouTube', 'Vídeos e documentários retrô', YOUTUBE),
+    ('♪', 'TikTok', 'Cortes e curiosidades', 'https://www.tiktok.com/@oultimocheckpoint_'),
+    ('◎', 'Instagram', 'Reels e carrosséis', 'https://www.instagram.com/oultimocheckpoint_/'),
+    ('f', 'Facebook', 'Página do canal', 'https://www.facebook.com/profile.php?id=61596147265465'),
+]
+
+def pagina_links(posts):
+    ult = next((p for p in posts if p['categoria'] != 'dicas'), posts[0])
+    botoes = ''.join(f'<a class="lk" href="{u}" target="_blank" rel="noopener"><span class="ic">{i}</span><span><b>{n}</b><small>{d}</small></span></a>' for i, n, d, u in REDES)
+    botoes += f'<a class="lk destaque" href="/post/{ult["slug"]}/"><span class="ic">★</span><span><b>Novo no blog</b><small>{esc(ult["titulo"][:60])}</small></span></a>'
+    botoes += '<a class="lk" href="/"><span class="ic">⌂</span><span><b>Blog do canal</b><small>Reviews, dicas e histórias</small></span></a>'
+    botoes += '<a class="lk" href="/wallpapers/"><span class="ic">▣</span><span><b>Wallpapers grátis</b><small>Para PC e celular</small></span></a>'
+    css = CSS + """
+body.links{background:var(--bg) url(/img/quarto.jpg) center/cover fixed}
+.lkwrap{max-width:460px;margin:0 auto;padding:44px 18px;min-height:100vh;background:rgba(14,13,18,.86)}
+.lkwrap .logo{display:block;text-align:center;font-size:18px;line-height:1.6;margin:10px 0 6px}
+.lkwrap p.sub{text-align:center;color:var(--sub);margin-bottom:26px}
+.lk{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid #2b2733;border-radius:10px;padding:14px 16px;margin-bottom:12px;transition:.15s}
+.lk:hover{border-color:var(--ambar);transform:translateY(-2px)}
+.lk .ic{width:42px;height:42px;flex:none;border-radius:8px;background:var(--ambar);color:#111;display:grid;place-items:center;font-weight:700;font-size:18px}
+.lk b{display:block;font-family:'Press Start 2P';font-size:10px;margin-bottom:6px}
+.lk small{color:var(--sub);font-size:14px;font-family:Inter,sans-serif;line-height:1.35;display:block}
+.lkwrap p.sub{font-family:Inter,sans-serif;font-size:14px}
+.lk.destaque{border-color:var(--ciano)} .lk.destaque .ic{background:var(--ciano)}
+.lkwrap footer{border:0;margin-top:24px;padding:0;text-align:center}
+"""
+    return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Links | O Último Checkpoint</title><meta name="description" content="Todos os links do O Último Checkpoint: YouTube, TikTok, Instagram, Facebook e blog.">
+<meta property="og:title" content="O Último Checkpoint — links"><meta property="og:image" content="{SITE}/img/quarto.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/img/favicon.png"><style>{css}</style></head><body class="links"><div class="lkwrap">
+<a class="logo" href="/">O ULTIMO <span>CHECKPOINT</span></a><p class="sub">Jogos retrô, nostalgia e histórias dos games. Salve o seu jogo!</p>
+{botoes}<footer>oultimocheckpoint.com.br</footer></div></body></html>'''
+
 def rss(posts):
     itens = ''.join(f'<item><title>{esc(p["titulo"])}</title><link>{SITE}/post/{p["slug"]}/</link><guid>{SITE}/post/{p["slug"]}/</guid><pubDate>{p["data"]}</pubDate><description>{esc(p["resumo"])}</description></item>' for p in posts[:20])
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
@@ -313,6 +348,7 @@ def main():
     for c in CATEGORIAS: escrever(f'/categoria/{c}/', pagina_categoria(c, posts))
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))
     escrever('/wallpapers/', pagina_wallpapers())
+    escrever('/links/', pagina_links(posts))
     escrever('rss.xml', rss(posts)); escrever('sitemap.xml', sitemap(posts))
     escrever('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     # endereços antigos do Wix -> novos (Cloudflare Pages / Netlify)

@@ -6,7 +6,7 @@ year: "1991"
 developer: "Nintendo"
 genre: "Ação e aventura"
 rating: "A+"
-coverImage: "/img/posts/the-legend-of-zelda-a-link-to-the-past-nintendo-nes-analise-retro-hist-capa-e2edfd.jpg"
+coverImage: "/images/posts/zelda-a-link-to-the-past-snes-titulo-screen.jpg"
 tags: ["Análise", "SNES", "Zelda"]
 category: "review"
 origem: "https://www.oultimocheckpoint.com.br/post/the-legend-of-zelda-a-link-to-the-past-nintendo-nes---an%C3%A1lise-retr%C3%B4-hist%C3%B3ria-e-nota"

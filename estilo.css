@@ -194,3 +194,4 @@ footer{border-top:1px solid var(--borda);margin-top:70px;padding:34px 0;color:va
 .institucional{max-width:820px;margin:20px auto}
 .institucional h1{font-family:Anton;font-size:50px;text-transform:uppercase;margin:12px 0 20px}
 @media(max-width:900px){.article-wrap{grid-template-columns:1fr}.aside-single{display:none}.mo-grade{grid-template-columns:1fr}.slide h1,.ah-txt h1{font-size:32px}.hero-slider{aspect-ratio:auto;min-height:420px}}
+.cal-lista li > div{flex:1}.cl-ler{flex:none;font-size:8px;color:var(--ambar);border-color:var(--ambar)}

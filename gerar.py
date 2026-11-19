@@ -500,19 +500,22 @@ def paginas_institucionais():
 
 MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
 
-def pagina_calendario():
+def pagina_calendario(posts=()):
     import calendar
     from datetime import datetime, timezone, timedelta
     d = json.load(open(os.path.join(AQUI, 'conteudo', 'calendario.json'), encoding='utf8'))
     hoje = datetime.now(timezone(timedelta(hours=-3))).date()
+    def materia(busca):
+        if not busca: return None
+        return next((p for p in posts if re.search(busca, p['titulo'], re.I)), None)
     def eventos_do_mes(ano, mes):
         ev = {}
-        for data, tit, plat, tipo in d['lancamentos']:
+        for data, tit, plat, tipo, *b in d['lancamentos']:
             a, m, dia = map(int, data.split('-'))
-            if (a, m) == (ano, mes): ev.setdefault(dia, []).append(('JOGO', tit, plat, tipo))
-        for md, ano_orig, txt in d['aniversarios']:
+            if (a, m) == (ano, mes): ev.setdefault(dia, []).append(('JOGO', tit, plat, tipo, materia(b[0] if b else '')))
+        for md, ano_orig, txt, *b in d['aniversarios']:
             m, dia = map(int, md.split('-'))
-            if m == mes: ev.setdefault(dia, []).append(('RETRÔ', txt, f'{ano - ano_orig} anos ({ano_orig})', ''))
+            if m == mes: ev.setdefault(dia, []).append(('RETRÔ', txt, f'{ano - ano_orig} anos ({ano_orig})', '', materia(b[0] if b else '')))
         return ev
     blocos = []
     for k in range(2):
@@ -520,11 +523,11 @@ def pagina_calendario():
         ev = eventos_do_mes(ano, mes)
         cel = ''.join('<div class="cd vazio"></div>' for _ in range((calendar.monthrange(ano, mes)[0] + 1) % 7))
         for dia in range(1, calendar.monthrange(ano, mes)[1] + 1):
-            itens = ''.join(f'<span class="ce {"jogo" if t == "JOGO" else "retro"}">{esc(x)}</span>' for t, x, _, _ in ev.get(dia, []))
+            itens = ''.join(f'<span class="ce {"jogo" if t == "JOGO" else "retro"}">{esc(x)}</span>' for t, x, _, _, _ in ev.get(dia, []))
             cls = ' hoje' if (ano, mes, dia) == (hoje.year, hoje.month, hoje.day) else (' passado' if (ano, mes, dia) < (hoje.year, hoje.month, hoje.day) else '')
             cel += f'<div class="cd{cls}"><b>{dia}</b>{itens}</div>'
-        lista = ''.join(f'<li class="{"retro" if t != "JOGO" else "jogo"}"><span class="cl-data">{dia:02d}/{mes:02d}</span><span class="tag">{t}</span><div><b>{esc(x)}</b><small>{esc(p)}{" · " + esc(tp) if tp else ""}</small></div></li>'
-                        for dia in sorted(ev) for t, x, p, tp in ev[dia])
+        lista = ''.join(f'<li class="{"retro" if t != "JOGO" else "jogo"}"><span class="cl-data">{dia:02d}/{mes:02d}</span><span class="tag">{t}</span><div><b>{esc(x)}</b><small>{esc(p)}{" · " + esc(tp) if tp else ""}</small></div>{f'<a class="btn cl-ler" href="/post/{mt["slug"]}/">LEIA A MATÉRIA ▶</a>' if mt else ''}</li>'
+                        for dia in sorted(ev) for t, x, p, tp, mt in ev[dia])
         blocos.append(f'''<section class="sec cal"><div class="cab"><h2>{MESES[mes - 1].upper()} DE {ano}</h2><span class="mais">{len([1 for v in ev.values() for e in v if e[0] == "JOGO"])} LANÇAMENTOS</span></div>
 <div class="cal-grid"><div class="cs">DOM</div><div class="cs">SEG</div><div class="cs">TER</div><div class="cs">QUA</div><div class="cs">QUI</div><div class="cs">SEX</div><div class="cs">SÁB</div>{cel}</div>
 <ul class="cal-lista">{lista or '<li>Nenhum evento cadastrado.</li>'}</ul></section>''')
@@ -649,7 +652,7 @@ def main():
     escrever('/busca/', pagina_busca()); escrever('busca.json', indice_busca(posts))
     escrever('404.html', pagina_404(posts))
     for cam, htm in paginas_institucionais(): escrever(cam, htm)
-    escrever('/calendario-gamer/', pagina_calendario())
+    escrever('/calendario-gamer/', pagina_calendario(posts))
     escrever('rss.xml', rss(posts)); escrever('sitemap.xml', sitemap(posts))
     escrever('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     # endereços antigos do Wix -> novos (Cloudflare Pages / Netlify)

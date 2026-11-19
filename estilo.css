@@ -107,3 +107,7 @@ footer{border-top:1px solid var(--borda);margin-top:70px;padding:34px 0;color:va
 .vtit{margin:16px 0 4px}
 .erro h1{font-family:'Press Start 2P';color:var(--ambar)}
 .meta .tag{margin-right:4px}
+#cookies{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;z-index:99;background:var(--card);border:2px solid var(--ambar);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+#cookies[hidden]{display:none}
+#cookies p{flex:1 1 260px;margin:0}
+#cookies div{display:flex;gap:8px}

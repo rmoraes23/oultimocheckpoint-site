@@ -187,6 +187,15 @@ def carregar():
     posts.sort(key=lambda p: (p['data'], -p.get('ordem', 0)), reverse=True)
     return posts
 
+
+GTAG_ID = 'GTM-M459GLPG'
+CONSENTIMENTO = """<div id="cookies" hidden><p>Usamos cookies do Google Analytics para saber quantas pessoas visitam o site. Você aceita?</p>
+<div><button class="btn cheio" data-ok="1">ACEITAR</button><button class="btn" data-ok="0">RECUSAR</button></div></div>
+<script>(function(){var k='cookies-ok',v=localStorage.getItem(k),c=document.getElementById('cookies');
+function ga(){var s=document.createElement('script');s.async=1;s.src='https://www.googletagmanager.com/gtm.js?id=""" + GTAG_ID + """';document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());}
+if(v==='1')ga();else if(v===null)c.hidden=false;
+c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;localStorage.setItem(k,b.dataset.ok);c.hidden=true;if(b.dataset.ok==='1')ga();});})();</script>"""
 # ---------- layout ----------
 CSS = open(os.path.join(AQUI, 'estilo.css'), encoding='utf8').read()
 
@@ -212,7 +221,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <p>Salve o seu jogo e até a próxima viagem no tempo.</p></div>
 <div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a></div>
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
-</body></html>'''
+{CONSENTIMENTO}</body></html>'''
 
 def selo(p):
     return f'<span class="nota">NOTA {esc(p["nota"])}</span>' if p.get('nota') else ''
@@ -327,7 +336,7 @@ body.links{background:var(--bg) url(/img/quarto.jpg) center/cover fixed}
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/img/favicon.png"><style>{css}</style></head><body class="links"><div class="lkwrap">
 <a class="logo" href="/">O ULTIMO <span>CHECKPOINT</span></a><p class="sub">Jogos retrô, nostalgia e histórias dos games. Salve o seu jogo!</p>
-{botoes}<footer>oultimocheckpoint.com.br</footer></div></body></html>'''
+{botoes}<footer>oultimocheckpoint.com.br</footer></div>{CONSENTIMENTO}</body></html>'''
 
 def link_console(p):
     return f'<a class="tag" href="/console/{slugify(p["console"])}/">{esc(p["console"])}</a> ' if p.get('console') and p['console'] != 'Vários' else ''

@@ -23,7 +23,7 @@ CATEGORIAS = {
     'listas': ('Listas', 'Seleções de jogos para cada momento: curtos, esquecidos, para jogar a dois.'),
 }
 CANAL_ID = 'UCprtQO7hmIF7GStn6zCsXgA'
-MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Calendário gamer', '/calendario-gamer/'), ('Consoles', '/consoles/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
+MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Calendário gamer', '/calendario-gamer/'), ('Ranking', '/melhores/'), ('Consoles', '/consoles/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
         ('Cartucho Esquecido', '/categoria/cartucho-esquecido/'), ('Histórias', '/categoria/historias/'),
         ('Listas', '/categoria/listas/'), ('Wallpapers', '/wallpapers/')]
 
@@ -200,6 +200,9 @@ def carregar():
             pars = [x for x in pars if len(x) > 80]
             if pars: p['resumo'] = pars[0][:220]
         p['console'] = console_de(p)
+        if not p.get('nota'):
+            m = re.search(r'Avalia\w+ (?:Retr\w+|Cr\w+tica):?\s*Nota\s+([A-F][+-]?)', re.sub('<[^>]+>', '', p['html']))
+            if m: p['nota'] = m.group(1)
         if p['titulo'].lower().startswith('cartucho esquecido'): p['categoria'] = 'cartucho-esquecido'
         p['min'] = leitura(p['html'])
     posts.sort(key=lambda p: (p['data'], -p.get('ordem', 0)), reverse=True)
@@ -217,7 +220,7 @@ c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
 # ---------- layout ----------
 CSS = open(os.path.join(AQUI, 'estilo.css'), encoding='utf8').read()
 
-def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho='/'):
+def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho='/', extra_head='', og_tipo='website'):
     menu = ''.join(f'<a href="{u}"{" class=on" if u == ativo else ""}>{n}</a>' for n, u in MENU)
     titulo_full = f'{titulo} | O Último Checkpoint' if titulo else 'O Último Checkpoint — jogos retrô, reviews e dicas'
     desc = desc or 'Reviews, dicas, histórias e curiosidades de jogos clássicos do SNES, Mega Drive, NES e muito mais.'
@@ -226,7 +229,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <title>{esc(titulo_full)}</title><meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{SITE}{caminho}">
 <meta property="og:title" content="{esc(titulo_full)}"><meta property="og:description" content="{esc(desc)}">
-<meta property="og:image" content="{SITE}{og_img}"><meta property="og:type" content="website">
+<meta property="og:image" content="{SITE}{og_img}"><meta property="og:type" content="{og_tipo}"><meta name="twitter:card" content="summary_large_image">{extra_head}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="O Último Checkpoint" href="/rss.xml">
@@ -300,7 +303,7 @@ def home(posts):
              + secao('REVIEW', por('review'), '/categoria/review/') + secao('DICAS', por('dicas'), '/categoria/dicas/')
              + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/')
              + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
-    return pagina('', corpo)
+    return pagina('', corpo, extra_head=LD_SITE)
 
 def bloco_wallpapers_home():
     return '''<section class="sec wpp"><div><span class="tag">GRÁTIS</span><h2>Wallpapers <em>retrô</em></h2>
@@ -383,7 +386,8 @@ def pagina_post(p, posts):
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE ▶</a></div>
 </article>{lado}</div>
 {secao("LEIA TAMBÉM", rel, f"/console/{slugify(p['console'])}/" if mesmo else f"/categoria/{p['categoria']}/", sobre)}'''
-    return pagina(p['titulo'], corpo, p['resumo'][:155], f'/categoria/{p["categoria"]}/', p['capa'] or '/img/quarto.jpg', f'/post/{p["slug"]}/')
+    og = gerar_og(p)
+    return pagina(p['titulo'], corpo, p['resumo'][:155], f'/categoria/{p["categoria"]}/', og, f'/post/{p["slug"]}/', ld_post(p, og), 'article')
 
 def pagina_wallpapers():
     itens = []
@@ -536,6 +540,102 @@ def pagina_calendario(posts=()):
              + ''.join(blocos) + f'<p class="fonte">{esc(d["fonte"])}</p>')
     return pagina('Calendário gamer', corpo, 'Calendário de lançamentos de jogos e aniversários dos clássicos dos videogames.', '/calendario-gamer/', caminho='/calendario-gamer/')
 
+
+NOTA_NUM = {'A+': 10, 'A': 9.5, 'A-': 9, 'B+': 8.5, 'B': 8, 'B-': 7.5, 'C+': 7, 'C': 6.5, 'C-': 6, 'D+': 5.5, 'D': 5, 'D-': 4.5, 'F': 3}
+
+def json_ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace('</', '<\\/') + '</script>'
+
+ORG = {'@type': 'Organization', 'name': 'O Último Checkpoint', 'url': SITE, 'logo': SITE + '/img/favicon.png',
+       'sameAs': ['https://www.youtube.com/@o_ultimocheckpoint', 'https://www.instagram.com/oultimocheckpoint_/', 'https://www.tiktok.com/@oultimocheckpoint_']}
+
+def nome_do_jogo(titulo):
+    t = re.sub(r'^cartucho esquecido:\s*', '', titulo, flags=re.I)
+    return re.split(r'\s*\(|\s+-\s+|\s+\|', t)[0].strip()
+
+def ld_post(p, og):
+    url = f'{SITE}/post/{p["slug"]}/'
+    base = {'@context': 'https://schema.org', 'headline': p['titulo'][:110], 'image': [SITE + og], 'datePublished': p['data'][:10],
+            'dateModified': p['data'][:10], 'author': ORG, 'publisher': ORG, 'mainEntityOfPage': url, 'description': p['resumo'][:200], 'inLanguage': 'pt-BR'}
+    if p.get('nota') in NOTA_NUM:
+        item = {'@type': 'VideoGame', 'name': nome_do_jogo(p['titulo'])}
+        if p.get('console') and p['console'] != 'Vários': item['gamePlatform'] = p['console']
+        if p.get('dev'): item['author'] = {'@type': 'Organization', 'name': p['dev']}
+        if p.get('ano'): item['datePublished'] = str(p['ano'])[:4]
+        base.update({'@type': 'Review', 'name': p['titulo'], 'itemReviewed': item,
+                     'reviewRating': {'@type': 'Rating', 'ratingValue': NOTA_NUM[p['nota']], 'bestRating': 10, 'worstRating': 0}})
+    else:
+        base['@type'] = 'BlogPosting'
+    trilha = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': SITE + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': CATEGORIAS[p['categoria']][0], 'item': f'{SITE}/categoria/{p["categoria"]}/'},
+        {'@type': 'ListItem', 'position': 3, 'name': p['titulo'], 'item': url}]}
+    return json_ld(base) + json_ld(trilha)
+
+LD_SITE = json_ld({'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'O Último Checkpoint', 'url': SITE + '/', 'inLanguage': 'pt-BR',
+                   'potentialAction': {'@type': 'SearchAction', 'target': SITE + '/busca/?q={q}', 'query-input': 'required name=q'}}) + json_ld({'@context': 'https://schema.org', **ORG})
+
+def gerar_og(p):
+    """Imagem de compartilhamento 1200x630 com o título do post."""
+    from PIL import ImageFilter, ImageDraw, ImageFont, ImageEnhance
+    destino = os.path.join(SAIDA, 'og', p['slug'] + '.jpg')
+    os.makedirs(os.path.dirname(destino), exist_ok=True)
+    capa = os.path.join(SAIDA, (p.get('capa') or '/img/quarto.jpg').lstrip('/'))
+    if not os.path.exists(capa): capa = os.path.join(SAIDA, 'img', 'quarto.jpg')
+    W, H = 1200, 630
+    im = Image.open(capa).convert('RGB')
+    esc_ = max(W / im.width, H / im.height)
+    fundo = im.resize((int(im.width * esc_) + 1, int(im.height * esc_) + 1))
+    fundo = fundo.crop(((fundo.width - W) // 2, (fundo.height - H) // 2, (fundo.width - W) // 2 + W, (fundo.height - H) // 2 + H))
+    fundo = ImageEnhance.Brightness(fundo.filter(ImageFilter.GaussianBlur(18))).enhance(0.35)
+    lado = im.copy(); lado.thumbnail((440, 500))
+    fundo.paste(lado, (W - lado.width - 50, (H - 70 - lado.height) // 2))
+    d = ImageDraw.Draw(fundo)
+    fonte = os.path.join(AQUI, 'fontes', 'PixelifySans.ttf')
+    f_tag, f_tit, f_marca = ImageFont.truetype(fonte, 26), ImageFont.truetype(fonte, 58), ImageFont.truetype(fonte, 30)
+    ambar, ciano = (242, 169, 59), (92, 225, 230)
+    tag = CATEGORIAS[p['categoria']][0].upper() + (f'  ·  {p["console"].upper()}' if p.get('console') and p['console'] != 'Vários' else '')
+    d.rectangle((50, 50, 50 + d.textlength(tag, font=f_tag) + 28, 94), fill=(43, 32, 65)); d.text((64, 55), tag, font=f_tag, fill=ciano)
+    largura = W - lado.width - 150
+    linhas, atual = [], ''
+    for w in p['titulo'].split():
+        teste = (atual + ' ' + w).strip()
+        if d.textlength(teste, font=f_tit) <= largura: atual = teste
+        else: linhas.append(atual); atual = w
+    linhas.append(atual)
+    if len(linhas) > 6: linhas = linhas[:6]; linhas[-1] = linhas[-1].rstrip('.,:;') + '…'
+    y = 125
+    for l in linhas: d.text((50, y), l, font=f_tit, fill=(245, 242, 250)); y += 66
+    d.rectangle((0, H - 70, W, H), fill=ambar)
+    d.text((50, H - 56), 'O ÚLTIMO CHECKPOINT', font=f_marca, fill=(17, 17, 17))
+    site = 'oultimocheckpoint.com.br'
+    d.text((W - 50 - d.textlength(site, font=f_tag), H - 52), site, font=f_tag, fill=(17, 17, 17))
+    if p.get('nota'):
+        n = 'NOTA ' + p['nota']; x = W - lado.width - 50
+        d.rectangle((x, 30, x + d.textlength(n, font=f_marca) + 30, 78), fill=ambar); d.text((x + 15, 37), n, font=f_marca, fill=(17, 17, 17))
+    fundo.save(destino, quality=86)
+    return f'/og/{p["slug"]}.jpg'
+
+def pagina_ranking(posts):
+    com_nota = sorted([p for p in posts if p.get('nota') in NOTA_NUM], key=lambda p: (-NOTA_NUM[p['nota']], p['titulo']))
+    def lista(ps):
+        out = ''
+        for i, p in enumerate(ps, 1):
+            info = esc(p.get('console') or '') + (' · ' + esc(str(p['ano'])) if p.get('ano') else '')
+            out += (f'<a class="rk" href="/post/{p["slug"]}/"><span class="rk-pos">{i:02d}</span><img src="{p["capa"]}" alt="" loading="lazy">'
+                    f'<div><b>{esc(nome_do_jogo(p["titulo"]))}</b><small>{info}</small></div><span class="rk-nota">{esc(p["nota"])}</span></a>')
+        return out
+    por_console = {}
+    for p in com_nota:
+        if p.get('console'): por_console.setdefault(p['console'], []).append(p)
+    blocos = ''.join(f'<section class="sec"><div class="cab"><h2>TOP {esc(c.upper())}</h2><a class="mais" href="/console/{slugify(c)}/">{len(ps)} JOGOS ▶</a></div><div class="rk-lista">{lista(ps[:10])}</div></section>'
+                     for c, ps in sorted(por_console.items(), key=lambda kv: -len(kv[1])) if len(ps) >= 2)
+    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>RANKING</span></div><div class="topo-cat"><span class="tag">▸ RANKING</span><h1>Os melhores jogos retrô</h1>'
+             f'<p>Todos os jogos que já analisamos, do maior para o menor, pela nota das nossas reviews. A lista cresce a cada review nova.</p><span class="itens">{len(com_nota)} JOGOS AVALIADOS</span></div>'
+             f'<section class="sec"><div class="cab"><h2>RANKING GERAL</h2></div><div class="rk-lista">{lista(com_nota)}</div></section>{blocos}')
+    return pagina('Ranking: os melhores jogos retrô', corpo, 'Ranking dos melhores jogos retrô pelas notas das reviews do O Último Checkpoint.', '/melhores/', caminho='/melhores/')
+
+
 def pagina_404(posts):
     corpo = ('<section class="sec erro"><div class="topo-cat"><span class="tag">ERRO 404</span><h1>GAME OVER</h1>'
              '<p>Essa página não existe (ou mudou de endereço). Mas o jogo continua: tente a busca ou volte para o início.</p>'
@@ -624,7 +724,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/calendario-gamer/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/melhores/', '/calendario-gamer/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def escrever(rel, conteudo):
@@ -653,6 +753,7 @@ def main():
     escrever('404.html', pagina_404(posts))
     for cam, htm in paginas_institucionais(): escrever(cam, htm)
     escrever('/calendario-gamer/', pagina_calendario(posts))
+    escrever('/melhores/', pagina_ranking(posts))
     escrever('rss.xml', rss(posts)); escrever('sitemap.xml', sitemap(posts))
     escrever('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     # endereços antigos do Wix -> novos (Cloudflare Pages / Netlify)

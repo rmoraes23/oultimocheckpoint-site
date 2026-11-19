@@ -195,3 +195,12 @@ footer{border-top:1px solid var(--borda);margin-top:70px;padding:34px 0;color:va
 .institucional h1{font-family:Anton;font-size:50px;text-transform:uppercase;margin:12px 0 20px}
 @media(max-width:900px){.article-wrap{grid-template-columns:1fr}.aside-single{display:none}.mo-grade{grid-template-columns:1fr}.slide h1,.ah-txt h1{font-size:32px}.hero-slider{aspect-ratio:auto;min-height:420px}}
 .cal-lista li > div{flex:1}.cl-ler{flex:none;font-size:8px;color:var(--ambar);border-color:var(--ambar)}
+/* ranking */
+.rk-lista{display:flex;flex-direction:column;gap:8px}
+.rk{display:grid;grid-template-columns:52px 90px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid #23202b;border-radius:8px;padding:8px 14px 8px 8px;transition:.15s}
+.rk:hover{border-color:var(--ambar);transform:translateX(3px)}
+.rk-pos{font-family:'Press Start 2P';font-size:14px;color:var(--ambar);text-align:center}
+.rk img{width:90px;height:56px;object-fit:cover;border-radius:4px}
+.rk b{font-family:Anton;font-size:20px;text-transform:uppercase;display:block}
+.rk small{color:var(--sub)}
+.rk-nota{font-family:Anton;font-size:26px;background:var(--ambar);color:#111;border-radius:6px;min-width:56px;text-align:center;padding:4px 8px}

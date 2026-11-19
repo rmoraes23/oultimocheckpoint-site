@@ -23,7 +23,7 @@ CATEGORIAS = {
     'listas': ('Listas', 'Seleções de jogos para cada momento: curtos, esquecidos, para jogar a dois.'),
 }
 CANAL_ID = 'UCprtQO7hmIF7GStn6zCsXgA'
-MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Consoles', '/consoles/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
+MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Calendário gamer', '/calendario-gamer/'), ('Consoles', '/consoles/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
         ('Cartucho Esquecido', '/categoria/cartucho-esquecido/'), ('Histórias', '/categoria/historias/'),
         ('Listas', '/categoria/listas/'), ('Wallpapers', '/wallpapers/')]
 
@@ -497,6 +497,42 @@ def paginas_institucionais():
             ('/contato/', pagina_texto('Contato', '/contato/', contato, 'Fale com o O Último Checkpoint.')),
             ('/politica-de-privacidade/', pagina_texto('Política de privacidade', '/politica-de-privacidade/', priv, 'Como o site O Último Checkpoint trata seus dados.'))]
 
+
+MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
+
+def pagina_calendario():
+    import calendar
+    from datetime import datetime, timezone, timedelta
+    d = json.load(open(os.path.join(AQUI, 'conteudo', 'calendario.json'), encoding='utf8'))
+    hoje = datetime.now(timezone(timedelta(hours=-3))).date()
+    def eventos_do_mes(ano, mes):
+        ev = {}
+        for data, tit, plat, tipo in d['lancamentos']:
+            a, m, dia = map(int, data.split('-'))
+            if (a, m) == (ano, mes): ev.setdefault(dia, []).append(('JOGO', tit, plat, tipo))
+        for md, ano_orig, txt in d['aniversarios']:
+            m, dia = map(int, md.split('-'))
+            if m == mes: ev.setdefault(dia, []).append(('RETRÔ', txt, f'{ano - ano_orig} anos ({ano_orig})', ''))
+        return ev
+    blocos = []
+    for k in range(2):
+        mes = (hoje.month - 1 + k) % 12 + 1; ano = hoje.year + (hoje.month - 1 + k) // 12
+        ev = eventos_do_mes(ano, mes)
+        cel = ''.join('<div class="cd vazio"></div>' for _ in range((calendar.monthrange(ano, mes)[0] + 1) % 7))
+        for dia in range(1, calendar.monthrange(ano, mes)[1] + 1):
+            itens = ''.join(f'<span class="ce {"jogo" if t == "JOGO" else "retro"}">{esc(x)}</span>' for t, x, _, _ in ev.get(dia, []))
+            cls = ' hoje' if (ano, mes, dia) == (hoje.year, hoje.month, hoje.day) else (' passado' if (ano, mes, dia) < (hoje.year, hoje.month, hoje.day) else '')
+            cel += f'<div class="cd{cls}"><b>{dia}</b>{itens}</div>'
+        lista = ''.join(f'<li class="{"retro" if t != "JOGO" else "jogo"}"><span class="cl-data">{dia:02d}/{mes:02d}</span><span class="tag">{t}</span><div><b>{esc(x)}</b><small>{esc(p)}{" · " + esc(tp) if tp else ""}</small></div></li>'
+                        for dia in sorted(ev) for t, x, p, tp in ev[dia])
+        blocos.append(f'''<section class="sec cal"><div class="cab"><h2>{MESES[mes - 1].upper()} DE {ano}</h2><span class="mais">{len([1 for v in ev.values() for e in v if e[0] == "JOGO"])} LANÇAMENTOS</span></div>
+<div class="cal-grid"><div class="cs">DOM</div><div class="cs">SEG</div><div class="cs">TER</div><div class="cs">QUA</div><div class="cs">QUI</div><div class="cs">SEX</div><div class="cs">SÁB</div>{cel}</div>
+<ul class="cal-lista">{lista or '<li>Nenhum evento cadastrado.</li>'}</ul></section>''')
+    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>CALENDÁRIO GAMER</span></div><div class="topo-cat"><span class="tag">▸ AGENDA</span><h1>Calendário gamer</h1>'
+             f'<p>Os lançamentos de jogos do mês e as datas que marcaram a história dos videogames. <span class="leg jogo">JOGO</span> lançamento · <span class="leg retro">RETRÔ</span> aniversário.</p></div>'
+             + ''.join(blocos) + f'<p class="fonte">{esc(d["fonte"])}</p>')
+    return pagina('Calendário gamer', corpo, 'Calendário de lançamentos de jogos e aniversários dos clássicos dos videogames.', '/calendario-gamer/', caminho='/calendario-gamer/')
+
 def pagina_404(posts):
     corpo = ('<section class="sec erro"><div class="topo-cat"><span class="tag">ERRO 404</span><h1>GAME OVER</h1>'
              '<p>Essa página não existe (ou mudou de endereço). Mas o jogo continua: tente a busca ou volte para o início.</p>'
@@ -585,7 +621,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/calendario-gamer/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def escrever(rel, conteudo):
@@ -613,6 +649,7 @@ def main():
     escrever('/busca/', pagina_busca()); escrever('busca.json', indice_busca(posts))
     escrever('404.html', pagina_404(posts))
     for cam, htm in paginas_institucionais(): escrever(cam, htm)
+    escrever('/calendario-gamer/', pagina_calendario())
     escrever('rss.xml', rss(posts)); escrever('sitemap.xml', sitemap(posts))
     escrever('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     # endereços antigos do Wix -> novos (Cloudflare Pages / Netlify)

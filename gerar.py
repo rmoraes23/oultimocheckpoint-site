@@ -81,7 +81,7 @@ def carregar_dicas():
             if os.path.exists(pronta):
                 capa = f'/img/dicas/{chave}.jpg'
         posts.append({'titulo': titulo, 'slug': slugify(titulo), 'data': f'2026-11-18', 'ordem': i,
-                      'categoria': 'dicas', 'capa': capa, 'resumo': partes[0].strip()[:200],
+                      'categoria': 'dicas', 'dica': chave, 'capa': capa, 'resumo': partes[0].strip()[:200],
                       'html': '\n'.join(corpo)})
     return posts
 
@@ -169,6 +169,23 @@ def ja_publicado(p):
         return True
     return datetime.now(timezone.utc) >= quando
 
+# nomes únicos de console (as páginas /console/ dependem disso)
+CONSOLE_ALIAS = {'snes': 'Super Nintendo', 'super nes': 'Super Nintendo', 'super nintendo (snes)': 'Super Nintendo',
+                 'nes': 'NES', 'nintendo (nes)': 'NES', 'nintendinho': 'NES', 'genesis': 'Mega Drive',
+                 'mega drive (genesis)': 'Mega Drive', 'n64': 'Nintendo 64', 'ps1': 'PlayStation', 'playstation (ps1)': 'PlayStation'}
+CONSOLE_DICA = {'super-mario-world': 'Super Nintendo', 'sonic-2': 'Mega Drive', 'super-mario-bros-3': 'NES',
+                'super-metroid': 'Super Nintendo', 'super-castlevania-iv': 'Super Nintendo', 'konami-code': 'NES'}
+CONSOLE_NO_TITULO = [(r'super nintendo|snes', 'Super Nintendo'), (r'nes|nintendinho', 'NES'), (r'mega drive|genesis', 'Mega Drive'),
+                     (r'game boy', 'Game Boy'), (r'nintendo 64|n64', 'Nintendo 64'), (r'playstation|ps1', 'PlayStation')]
+
+def console_de(p):
+    c = (p.get('console') or '').strip()
+    if c: return CONSOLE_ALIAS.get(c.lower(), c)
+    if p.get('dica'): return CONSOLE_DICA.get(p['dica'], '')
+    for padrao, nome in CONSOLE_NO_TITULO:
+        if re.search(padrao, p['titulo'], re.I): return nome
+    return ''
+
 def carregar():
     posts = [json.load(open(f, encoding='utf8')) for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.json'))]
     posts = [p for p in posts if not p['slug'].startswith('bem-vindo')]
@@ -182,7 +199,8 @@ def carregar():
             pars = [re.sub('<[^>]+>', '', x).strip() for x in re.findall(r'<p>(.*?)</p>', p['html'])]
             pars = [x for x in pars if len(x) > 80]
             if pars: p['resumo'] = pars[0][:220]
-        p['console'] = {'SNES': 'Super Nintendo', 'Super NES': 'Super Nintendo', 'Genesis': 'Mega Drive', 'N64': 'Nintendo 64'}.get(p.get('console', ''), p.get('console', ''))
+        p['console'] = console_de(p)
+        if p['titulo'].lower().startswith('cartucho esquecido'): p['categoria'] = 'cartucho-esquecido'
         p['min'] = leitura(p['html'])
     posts.sort(key=lambda p: (p['data'], -p.get('ordem', 0)), reverse=True)
     return posts

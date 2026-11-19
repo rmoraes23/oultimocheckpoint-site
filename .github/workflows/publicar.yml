@@ -1,9 +1,11 @@
 name: Publicar posts agendados
-# Todo dia 12h05 de Brasília (15h05 UTC): dispara um novo build na Cloudflare Pages,
+# Todo dia 12h05, 12h35 e 13h05 de Brasília (o GitHub às vezes atrasa ou pula a execução): dispara um novo build na Cloudflare Pages,
 # que passa a mostrar os posts cuja data chegou e os vídeos novos do canal.
 on:
   schedule:
     - cron: '5 15 * * *'
+    - cron: '35 15 * * *'
+    - cron: '5 16 * * *'
   workflow_dispatch:
 permissions:
   contents: write

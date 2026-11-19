@@ -95,3 +95,15 @@ footer{border-top:1px solid var(--borda);margin-top:70px;padding:34px 0;color:va
 .nota{position:absolute;top:10px;right:10px;font-family:'Press Start 2P';font-size:9px;background:var(--ambar);color:#111;padding:7px 8px;border-radius:3px;box-shadow:0 2px 0 #000}
 .nota.inline{position:static;margin-left:8px;font-size:8px;padding:4px 6px;box-shadow:none}
 .conteudo hr{border:0;border-top:1px dashed #3a3644;margin:30px 0}
+.btn.busca{margin-right:8px}
+.lista-consoles{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.lk{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid #2b2733;border-radius:10px;padding:14px 16px;transition:.15s}
+.lk:hover{border-color:var(--ambar);transform:translateY(-2px)}
+.lk .ic{width:42px;height:42px;flex:none;border-radius:8px;background:var(--ambar);color:#111;display:grid;place-items:center;font-weight:700;font-size:18px}
+.lk b{display:block;font-family:'Press Start 2P';font-size:10px;margin-bottom:6px}
+.lk small{color:var(--sub);font-size:14px;line-height:1.35;display:block}
+#q{width:100%;max-width:640px;margin-top:16px;padding:14px 16px;font-size:17px;background:var(--card);color:inherit;border:2px solid #3a3644;border-radius:8px}
+#q:focus{outline:none;border-color:var(--ambar)}
+.vtit{margin:16px 0 4px}
+.erro h1{font-family:'Press Start 2P';color:var(--ambar)}
+.meta .tag{margin-right:4px}

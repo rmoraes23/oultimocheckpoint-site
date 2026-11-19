@@ -22,7 +22,8 @@ CATEGORIAS = {
     'historias': ('Histórias', 'A história por trás dos games e das empresas.'),
     'listas': ('Listas', 'Seleções de jogos para cada momento: curtos, esquecidos, para jogar a dois.'),
 }
-MENU = [('Início', '/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
+CANAL_ID = 'UCprtQO7hmIF7GStn6zCsXgA'
+MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Consoles', '/consoles/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
         ('Cartucho Esquecido', '/categoria/cartucho-esquecido/'), ('Histórias', '/categoria/historias/'),
         ('Listas', '/categoria/listas/'), ('Wallpapers', '/wallpapers/')]
 
@@ -181,6 +182,7 @@ def carregar():
             pars = [re.sub('<[^>]+>', '', x).strip() for x in re.findall(r'<p>(.*?)</p>', p['html'])]
             pars = [x for x in pars if len(x) > 80]
             if pars: p['resumo'] = pars[0][:220]
+        p['console'] = {'SNES': 'Super Nintendo', 'Super NES': 'Super Nintendo', 'Genesis': 'Mega Drive', 'N64': 'Nintendo 64'}.get(p.get('console', ''), p.get('console', ''))
         p['min'] = leitura(p['html'])
     posts.sort(key=lambda p: (p['data'], -p.get('ordem', 0)), reverse=True)
     return posts
@@ -203,7 +205,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <link rel="alternate" type="application/rss+xml" title="O Último Checkpoint" href="/rss.xml">
 <!-- gerado em {date.today().isoformat()} --><link rel="icon" href="/img/favicon.png"><style>{CSS}</style></head><body>
 <header><div class="wrap top"><a class="logo" href="/">O ULTIMO <span>CHECKPOINT</span></a>
-<div class="acoes"><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE ▶</a></div></div>
+<div class="acoes"><a class="btn busca" href="/busca/" aria-label="Buscar">⌕ BUSCAR</a><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE ▶</a></div></div>
 <div class="wrap"><nav>{menu}</nav></div></header>
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap rod"><div><div class="logo">O ULTIMO <span>CHECKPOINT</span></div>
@@ -272,10 +274,11 @@ def video_ou_capa(p):
     return f'<img class="capa" src="{p["capa"] or "/img/quarto.jpg"}" alt="">'
 
 def pagina_post(p, posts):
-    rel = [x for x in posts if x['categoria'] == p['categoria'] and x is not p][:3]
+    mesmo = [x for x in posts if x is not p and p.get('console') and x.get('console') == p['console']]
+    rel = (mesmo + [x for x in posts if x['categoria'] == p['categoria'] and x is not p and x not in mesmo])[:3]
     nome = CATEGORIAS[p['categoria']][0]
     corpo = f'''<article class="post"><a class="tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a>
-<h1>{esc(p["titulo"])}</h1><div class="meta">{data_br(p["data"])} · {p["min"]} min de leitura{ficha_curta(p)}</div>
+<h1>{esc(p["titulo"])}</h1><div class="meta">{link_console(p)}{data_br(p["data"])} · {p["min"]} min de leitura{ficha_curta(p)}</div>
 {video_ou_capa(p)}
 <div class="conteudo">{p["html"]}</div>
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE ▶</a></div>
@@ -326,16 +329,120 @@ body.links{background:var(--bg) url(/img/quarto.jpg) center/cover fixed}
 <a class="logo" href="/">O ULTIMO <span>CHECKPOINT</span></a><p class="sub">Jogos retrô, nostalgia e histórias dos games. Salve o seu jogo!</p>
 {botoes}<footer>oultimocheckpoint.com.br</footer></div></body></html>'''
 
+def link_console(p):
+    return f'<a class="tag" href="/console/{slugify(p["console"])}/">{esc(p["console"])}</a> ' if p.get('console') and p['console'] != 'Vários' else ''
+
+def consoles(posts):
+    c = {}
+    for p in posts:
+        if p.get('console') and p['console'] != 'Vários': c.setdefault(p['console'], []).append(p)
+    return dict(sorted(c.items(), key=lambda kv: -len(kv[1])))
+
+def pagina_consoles(posts):
+    itens = ''.join(f'<a class="lk" href="/console/{slugify(n)}/"><span class="ic">▶</span><span><b>{esc(n)}</b><small>{len(l)} matéria{"s" if len(l) > 1 else ""}</small></span></a>' for n, l in consoles(posts).items())
+    corpo = f'<section class="sec"><div class="topo-cat"><span class="tag">ACERVO</span><h1>Consoles</h1><p>Escolha o videogame e veja tudo o que já saiu sobre ele.</p></div><div class="lista-consoles">{itens}</div></section>'
+    return pagina('Consoles', corpo, 'Reviews e histórias de jogos retrô separados por console: Super Nintendo, Mega Drive, NES e mais.', '/consoles/', caminho='/consoles/')
+
+def pagina_console(nome, lista):
+    s = slugify(nome)
+    corpo = f'<section class="sec"><div class="topo-cat"><span class="tag">CONSOLE</span><h1>{esc(nome)}</h1><p>Reviews, histórias e curiosidades de jogos de {esc(nome)}.</p></div><div class="grade">{"".join(card(p) for p in lista)}</div></section>'
+    return pagina(nome, corpo, f'Reviews, histórias e curiosidades de jogos de {nome} no O Último Checkpoint.', '/consoles/', caminho=f'/console/{s}/')
+
+def indice_busca(posts):
+    return json.dumps([{'t': p['titulo'], 'u': f'/post/{p["slug"]}/', 'c': p.get('console', ''), 'g': CATEGORIAS[p['categoria']][0],
+                        'r': p['resumo'][:160], 'i': p['capa']} for p in posts], ensure_ascii=False)
+
+BUSCA_JS = r"""<script>
+const tira=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let dados=[];const q=document.getElementById('q'),res=document.getElementById('res');
+function mostra(){const t=tira(q.value.trim()).split(/\s+/).filter(Boolean);
+ const l=t.length?dados.filter(d=>{const b=tira(d.t+' '+d.c+' '+d.g+' '+d.r);return t.every(x=>b.includes(x))}):[];
+ res.innerHTML=l.map(d=>`<a class="card" href="${d.u}"><div class="img"><img src="${d.i||'/img/quarto.jpg'}" alt="" loading="lazy"></div><div class="txt"><span class="tag">${esc(d.g.toUpperCase())}</span><h3>${esc(d.t)}</h3><small>${esc(d.c)}</small></div></a>`).join('')||(t.length?'<p class="vazio">Nada encontrado. Tente outro nome.</p>':'');
+ history.replaceState(null,'',t.length?'?q='+encodeURIComponent(q.value):location.pathname)}
+fetch('/busca.json').then(r=>r.json()).then(j=>{dados=j;q.value=new URLSearchParams(location.search).get('q')||'';mostra()});
+q.addEventListener('input',mostra);
+</script>"""
+
+def pagina_busca():
+    corpo = ('<section class="sec"><div class="topo-cat"><span class="tag">BUSCA</span><h1>Buscar no blog</h1>'
+             '<input id="q" type="search" placeholder="Nome do jogo, console, assunto..." autofocus></div><div class="grade" id="res"></div></section>' + BUSCA_JS)
+    return pagina('Buscar', corpo, 'Busque reviews, dicas e histórias de jogos retrô.', '/busca/', caminho='/busca/')
+
+def pagina_404(posts):
+    corpo = ('<section class="sec erro"><div class="topo-cat"><span class="tag">ERRO 404</span><h1>GAME OVER</h1>'
+             '<p>Essa página não existe (ou mudou de endereço). Mas o jogo continua: tente a busca ou volte para o início.</p>'
+             '<p><a class="btn cheio" href="/">CONTINUAR ▶</a> <a class="btn" href="/busca/">BUSCAR</a></p></div></section>'
+             + secao('MATÉRIAS RECENTES', [p for p in posts if p['categoria'] != 'dicas'][:4]))
+    return pagina('Página não encontrada', corpo)
+
+def carregar_videos():
+    """Vídeos longos do canal (sem Shorts), pelo feed RSS do YouTube; guarda cópia para builds sem internet."""
+    import urllib.request, xml.etree.ElementTree as ET
+    cache = os.path.join(AQUI, 'conteudo', 'videos.json')
+    antigos = json.load(open(cache, encoding='utf8')) if os.path.exists(cache) else []
+    try:
+        xml = urllib.request.urlopen(f'https://www.youtube.com/feeds/videos.xml?channel_id={CANAL_ID}', timeout=20).read()
+        ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015', 'm': 'http://search.yahoo.com/mrss/'}
+        novos = []
+        for e in ET.fromstring(xml).findall('a:entry', ns):
+            if '/shorts/' in e.find('a:link', ns).get('href'): continue
+            novos.append({'id': e.find('yt:videoId', ns).text, 'titulo': e.find('a:title', ns).text, 'data': e.find('a:published', ns).text[:10]})
+        vistos = {v['id'] for v in novos}
+        videos = novos + [v for v in antigos if v['id'] not in vistos]
+        json.dump(videos, open(cache, 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+    except Exception as ex:
+        print('feed do YouTube indisponível, usando cópia:', ex)
+        videos = antigos
+    return sorted(videos, key=lambda v: v['data'], reverse=True)
+
+def pagina_videos(videos):
+    if not videos:
+        return pagina('Vídeos', '<section class="sec"><p class="vazio">Em breve.</p></section>', ativo='/videos/', caminho='/videos/')
+    d = videos[0]
+    destaque = (f'<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{d["id"]}" title="{esc(d["titulo"])}" '
+                f'allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>'
+                f'<h2 class="vtit">{esc(d["titulo"])}</h2><small>{data_br(d["data"])}</small>')
+    grade = ''.join(f'<a class="card" href="https://www.youtube.com/watch?v={v["id"]}" target="_blank" rel="noopener"><div class="img"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" loading="lazy"></div>'
+                    f'<div class="txt"><span class="tag">VÍDEO</span><h3>{esc(v["titulo"])}</h3><small>{data_br(v["data"])}</small></div></a>' for v in videos[1:])
+    corpo = (f'<section class="sec"><div class="topo-cat"><span class="tag">YOUTUBE</span><h1>Vídeos do canal</h1><p>O vídeo mais recente e os anteriores. A página se atualiza sozinha quando sai vídeo novo.</p></div>{destaque}</section>'
+             + (f'<section class="sec"><div class="cab"><h2>ANTERIORES</h2></div><div class="grade">{grade}</div></section>' if grade else ''))
+    return pagina('Vídeos', corpo, 'Vídeos do canal O Último Checkpoint: documentários, listas e histórias de jogos retrô.', '/videos/', caminho='/videos/')
+
+def para_webp():
+    """Cria .webp das imagens de /images e troca o src nas páginas (og:image continua jpg/png)."""
+    trocas = {}
+    for f in glob.glob(os.path.join(SAIDA, 'images', '**', '*.*'), recursive=True):
+        if not f.lower().endswith(('.jpg', '.jpeg', '.png')): continue
+        w = os.path.splitext(f)[0] + '.webp'
+        try:
+            im = Image.open(f)
+            if im.mode not in ('RGB', 'RGBA'): im = im.convert('RGBA')
+            im.save(w, 'WEBP', quality=80, method=4)
+        except Exception:
+            continue
+        if os.path.getsize(w) < os.path.getsize(f):
+            rel = '/' + os.path.relpath(f, SAIDA).replace(os.sep, '/')
+            trocas[rel] = os.path.splitext(rel)[0] + '.webp'
+        else:
+            os.remove(w)
+    alvos = glob.glob(os.path.join(SAIDA, '**', '*.html'), recursive=True) + [os.path.join(SAIDA, 'busca.json')]
+    for h in alvos:
+        t = open(h, encoding='utf8').read()
+        n = re.sub(r'(src="|"i": ")(/images/[^"]+)"', lambda m: f'{m.group(1)}{trocas.get(m.group(2), m.group(2))}"', t)
+        if n != t: open(h, 'w', encoding='utf8').write(n)
+    print(len(trocas), 'imagens em WebP')
+
 def rss(posts):
     itens = ''.join(f'<item><title>{esc(p["titulo"])}</title><link>{SITE}/post/{p["slug"]}/</link><guid>{SITE}/post/{p["slug"]}/</guid><pubDate>{p["data"]}</pubDate><description>{esc(p["resumo"])}</description></item>' for p in posts[:20])
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/wallpapers/'] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def escrever(rel, conteudo):
-    destino = os.path.join(SAIDA, rel.strip('/'), 'index.html') if not rel.endswith(('.xml', '.txt')) and '_redirects' not in rel else os.path.join(SAIDA, rel.strip('/'))
+    destino = os.path.join(SAIDA, rel.strip('/'), 'index.html') if not rel.endswith(('.xml', '.txt', '.json', '.html')) and '_redirects' not in rel else os.path.join(SAIDA, rel.strip('/'))
     os.makedirs(os.path.dirname(destino), exist_ok=True)
     open(destino, 'w', encoding='utf8').write(conteudo)
 
@@ -349,6 +456,13 @@ def main():
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))
     escrever('/wallpapers/', pagina_wallpapers())
     escrever('/links/', pagina_links(posts))
+    videos = carregar_videos(); ids = {v['id'] for v in videos}
+    videos += [{'id': p['youtube'], 'titulo': p['titulo'], 'data': p['data'][:10]} for p in posts if p.get('youtube') and p['youtube'] not in ids]
+    escrever('/videos/', pagina_videos(sorted(videos, key=lambda v: v['data'], reverse=True)))
+    escrever('/consoles/', pagina_consoles(posts))
+    for n, l in consoles(posts).items(): escrever(f'/console/{slugify(n)}/', pagina_console(n, l))
+    escrever('/busca/', pagina_busca()); escrever('busca.json', indice_busca(posts))
+    escrever('404.html', pagina_404(posts))
     escrever('rss.xml', rss(posts)); escrever('sitemap.xml', sitemap(posts))
     escrever('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     # endereços antigos do Wix -> novos (Cloudflare Pages / Netlify)
@@ -358,6 +472,7 @@ def main():
             antigo = p['origem'].replace(SITE, '').replace('https://www.oultimocheckpoint.com.br', '')
             red.append(f'{antigo} /post/{p["slug"]}/ 301')
     escrever('_redirects', '\n'.join(red) + '\n')
+    para_webp()
     print(len(posts), 'posts gerados em', SAIDA)
 
 if __name__ == '__main__':

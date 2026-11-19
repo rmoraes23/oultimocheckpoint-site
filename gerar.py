@@ -219,7 +219,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap rod"><div><div class="logo">O ULTIMO <span>CHECKPOINT</span></div>
 <p>Salve o seu jogo e até a próxima viagem no tempo.</p></div>
-<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a></div>
+<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a></div>
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
 {CONSENTIMENTO}</body></html>'''
 
@@ -261,7 +261,7 @@ def home(posts):
     por = lambda c, n=4: [p for p in posts if p['categoria'] == c][:n]
     corpo = ticker(posts) + hero + secao('ÚLTIMAS MATÉRIAS', [p for p in posts if p is not d and p not in lado and p['categoria'] != 'dicas'][:4]) + secao('REVIEW', por('review'), '/categoria/review/') \
         + secao('DICAS', por('dicas'), '/categoria/dicas/') + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/') \
-        + bloco_wallpapers_home() + bloco_youtube()
+        + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube()
     return pagina('', corpo)
 
 def bloco_wallpapers_home():
@@ -315,6 +315,7 @@ def pagina_links(posts):
     botoes = ''.join(f'<a class="lk" href="{u}" target="_blank" rel="noopener"><span class="ic">{i}</span><span><b>{n}</b><small>{d}</small></span></a>' for i, n, d, u in REDES)
     botoes += f'<a class="lk destaque" href="/post/{ult["slug"]}/"><span class="ic">★</span><span><b>Novo no blog</b><small>{esc(ult["titulo"][:60])}</small></span></a>'
     botoes += '<a class="lk" href="/"><span class="ic">⌂</span><span><b>Blog do canal</b><small>Reviews, dicas e histórias</small></span></a>'
+    botoes += f'<a class="lk" href="{AFILIADO}" target="_blank" rel="sponsored noopener"><span class="ic">%</span><span><b>Jogos com desconto</b><small>Instant Gaming (link de afiliado)</small></span></a>'
     botoes += '<a class="lk" href="/wallpapers/"><span class="ic">▣</span><span><b>Wallpapers grátis</b><small>Para PC e celular</small></span></a>'
     css = CSS + """
 body.links{background:var(--bg) url(/img/quarto.jpg) center/cover fixed}
@@ -385,6 +386,23 @@ def pagina_404(posts):
              + secao('MATÉRIAS RECENTES', [p for p in posts if p['categoria'] != 'dicas'][:4]))
     return pagina('Página não encontrada', corpo)
 
+YT_SHORTS = []
+INSTAGRAM = 'https://www.instagram.com/oultimocheckpoint_/'
+AFILIADO = 'https://www.instant-gaming.com/?igr=oultimocheckpoint'
+
+def bloco_shorts():
+    retro = [v for v in YT_SHORTS if not re.search(r'alanzoka|gta', v['titulo'], re.I)][:5]
+    if not retro: return ''
+    itens = ''.join(f'<a class="sh" href="https://www.youtube.com/shorts/{v["id"]}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="{esc(v["titulo"])}" loading="lazy"></a>' for v in retro)
+    return (f'<section class="sec shorts"><div class="cab"><h2>ÚLTIMOS SHORTS</h2><span class="mais">INSTAGRAM · TIKTOK · YOUTUBE</span></div>'
+            f'<div class="faixa">{itens}</div><div class="acoes-sh"><a class="btn cheio" href="{INSTAGRAM}" target="_blank" rel="noopener">SEGUIR NO INSTAGRAM</a>'
+            f'<a class="btn" href="{YOUTUBE}/shorts" target="_blank" rel="noopener">VER TODOS NO YOUTUBE</a></div></section>')
+
+def bloco_afiliado():
+    return (f'<section class="sec afil"><div><span class="tag">ECONOMIZE</span><h2>Jogos com <em>desconto</em></h2>'
+            f'<p>Compre suas chaves de jogos na Instant Gaming com preço menor que nas lojas oficiais. Comprando pelo nosso link, você ajuda o canal sem pagar nada a mais.</p>'
+            f'<a class="btn cheio ler" href="{AFILIADO}" target="_blank" rel="sponsored noopener">VER OFERTAS ▶</a><small>Link de afiliado.</small></div></section>')
+
 def carregar_videos():
     """Vídeos longos do canal (sem Shorts), pelo feed RSS do YouTube; guarda cópia para builds sem internet."""
     import urllib.request, xml.etree.ElementTree as ET
@@ -395,7 +413,9 @@ def carregar_videos():
         ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015', 'm': 'http://search.yahoo.com/mrss/'}
         novos = []
         for e in ET.fromstring(xml).findall('a:entry', ns):
-            if '/shorts/' in e.find('a:link', ns).get('href'): continue
+            if '/shorts/' in e.find('a:link', ns).get('href'):
+                YT_SHORTS.append({'id': e.find('yt:videoId', ns).text, 'titulo': e.find('a:title', ns).text})
+                continue
             novos.append({'id': e.find('yt:videoId', ns).text, 'titulo': e.find('a:title', ns).text, 'data': e.find('a:published', ns).text[:10]})
         vistos = {v['id'] for v in novos}
         videos = novos + [v for v in antigos if v['id'] not in vistos]
@@ -460,12 +480,13 @@ def main():
     if os.path.exists(SAIDA): shutil.rmtree(SAIDA)
     shutil.copytree(os.path.join(AQUI, 'static'), SAIDA)
     shutil.copytree(os.path.join(AQUI, 'wallpapers'), os.path.join(SAIDA, 'wallpapers'))
+    videos = carregar_videos()
     escrever('/', home(posts))
     for c in CATEGORIAS: escrever(f'/categoria/{c}/', pagina_categoria(c, posts))
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))
     escrever('/wallpapers/', pagina_wallpapers())
     escrever('/links/', pagina_links(posts))
-    videos = carregar_videos(); ids = {v['id'] for v in videos}
+    ids = {v['id'] for v in videos}
     videos += [{'id': p['youtube'], 'titulo': p['titulo'], 'data': p['data'][:10]} for p in posts if p.get('youtube') and p['youtube'] not in ids]
     escrever('/videos/', pagina_videos(sorted(videos, key=lambda v: v['data'], reverse=True)))
     escrever('/consoles/', pagina_consoles(posts))

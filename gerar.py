@@ -509,14 +509,16 @@ def pagina_calendario(posts=()):
     from datetime import datetime, timezone, timedelta
     d = json.load(open(os.path.join(AQUI, 'conteudo', 'calendario.json'), encoding='utf8'))
     hoje = datetime.now(timezone(timedelta(hours=-3))).date()
-    def materia(busca):
+    def materia(busca, titulo=''):
+        # busca explícita (5º campo do json) ou, para lançamentos, o próprio nome do jogo
+        if not busca and titulo: busca = re.escape(re.split(r'[:–(]', titulo)[0].strip())
         if not busca: return None
         return next((p for p in posts if re.search(busca, p['titulo'], re.I)), None)
     def eventos_do_mes(ano, mes):
         ev = {}
         for data, tit, plat, tipo, *b in d['lancamentos']:
             a, m, dia = map(int, data.split('-'))
-            if (a, m) == (ano, mes): ev.setdefault(dia, []).append(('JOGO', tit, plat, tipo, materia(b[0] if b else '')))
+            if (a, m) == (ano, mes): ev.setdefault(dia, []).append(('JOGO', tit, plat, tipo, materia(b[0] if b else '', tit)))
         for md, ano_orig, txt, *b in d['aniversarios']:
             m, dia = map(int, md.split('-'))
             if m == mes: ev.setdefault(dia, []).append(('RETRÔ', txt, f'{ano - ano_orig} anos ({ano_orig})', '', materia(b[0] if b else '')))
@@ -527,11 +529,19 @@ def pagina_calendario(posts=()):
         ev = eventos_do_mes(ano, mes)
         cel = ''.join('<div class="cd vazio"></div>' for _ in range((calendar.monthrange(ano, mes)[0] + 1) % 7))
         for dia in range(1, calendar.monthrange(ano, mes)[1] + 1):
-            itens = ''.join(f'<span class="ce {"jogo" if t == "JOGO" else "retro"}">{esc(x)}</span>' for t, x, _, _, _ in ev.get(dia, []))
+            itens = ''.join((f'<a class="ce {"jogo" if t == "JOGO" else "retro"}" href="/post/{mt["slug"]}/">{esc(x)}</a>' if mt else f'<span class="ce {"jogo" if t == "JOGO" else "retro"}">{esc(x)}</span>') for t, x, _, _, mt in ev.get(dia, []))
             cls = ' hoje' if (ano, mes, dia) == (hoje.year, hoje.month, hoje.day) else (' passado' if (ano, mes, dia) < (hoje.year, hoje.month, hoje.day) else '')
             cel += f'<div class="cd{cls}"><b>{dia}</b>{itens}</div>'
         lista = ''.join(f'<li class="{"retro" if t != "JOGO" else "jogo"}"><span class="cl-data">{dia:02d}/{mes:02d}</span><span class="tag">{t}</span><div><b>{esc(x)}</b><small>{esc(p)}{" · " + esc(tp) if tp else ""}</small></div>{f'<a class="btn cl-ler" href="/post/{mt["slug"]}/">LEIA A MATÉRIA ▶</a>' if mt else ''}</li>'
                         for dia in sorted(ev) for t, x, p, tp, mt in ev[dia])
+        if k == 0:
+            aniv = [(dia, x, p, mt) for dia in sorted(ev) for t, x, p, _, mt in ev[dia] if t != 'JOGO']
+            if aniv:
+                blocos.append('<section class="sec cal"><div class="cab"><h2>🎂 ANIVERSARIANTES DE ' + MESES[mes - 1].upper() + '</h2>'
+                              f'<span class="mais">{len(aniv)} DATAS</span></div><ul class="cal-lista">'
+                              + ''.join(f'<li class="retro{" hoje" if dia == hoje.day else ""}"><span class="cl-data">{dia:02d}/{mes:02d}</span><span class="tag">{esc(p.split(" (")[0].upper())}</span><div><b>{esc(x)}</b><small>{"É HOJE! · " if dia == hoje.day else ""}{esc(p)}</small></div>'
+                                        + (f'<a class="btn cl-ler" href="/post/{mt["slug"]}/">LEIA A MATÉRIA ▶</a>' if mt else '') + '</li>' for dia, x, p, mt in aniv)
+                              + '</ul></section>')
         blocos.append(f'''<section class="sec cal"><div class="cab"><h2>{MESES[mes - 1].upper()} DE {ano}</h2><span class="mais">{len([1 for v in ev.values() for e in v if e[0] == "JOGO"])} LANÇAMENTOS</span></div>
 <div class="cal-grid"><div class="cs">DOM</div><div class="cs">SEG</div><div class="cs">TER</div><div class="cs">QUA</div><div class="cs">QUI</div><div class="cs">SEX</div><div class="cs">SÁB</div>{cel}</div>
 <ul class="cal-lista">{lista or '<li>Nenhum evento cadastrado.</li>'}</ul></section>''')

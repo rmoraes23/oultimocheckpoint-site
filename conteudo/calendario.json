@@ -70,6 +70,12 @@
    ""
   ],
   [
+   "2026-12-02",
+   "The Ascent Ultimate Edition",
+   "Switch 2",
+   "port"
+  ],
+  [
    "2026-12-03",
    "Dragon Quest Monsters: The Withered World",
    "PC, Switch, Switch 2, PS5, Xbox Series",
@@ -112,6 +118,30 @@
    ""
   ],
   [
+   "2026-12-04",
+   "Petit Planet",
+   "PC, iOS, Android",
+   ""
+  ],
+  [
+   "2026-12-08",
+   "Ancestors: The Humankind Odyssey",
+   "Switch 2, PS5, Xbox Series",
+   "remaster"
+  ],
+  [
+   "2026-12-09",
+   "Riders Republic",
+   "Switch 2",
+   "port"
+  ],
+  [
+   "2026-12-09",
+   "Dispatch",
+   "iOS, Android",
+   "port"
+  ],
+  [
    "2026-12-10",
    "Attack on Titan 3",
    "PC, Switch 2, PS5, Xbox Series",
@@ -125,15 +155,33 @@
   ],
   [
    "2026-12-10",
-   "Ninja Baseball Bat Man: Bases Loaded",
+   "Ninja Baseball League-Man: Bases Loaded",
    "PC, Switch 2, PS5, Xbox Series",
    "remaster"
+  ],
+  [
+   "2026-12-10",
+   "Stage Tour",
+   "PC, Switch 2, PS5, Xbox Series",
+   ""
   ],
   [
    "2026-12-11",
    "Path of Exile 2 (versão completa)",
    "PC, PS5, Xbox Series",
    ""
+  ],
+  [
+   "2026-12-14",
+   "Dome Keeper",
+   "Switch, PS5",
+   "port"
+  ],
+  [
+   "2026-12-15",
+   "Commandos: Origins Deluxe Edition",
+   "Switch 2",
+   "port"
   ],
   [
    "2026-12-17",
@@ -235,6 +283,11 @@
    "Donkey Kong Country"
   ],
   [
+   "11-22",
+   1994,
+   "Sega Saturn é lançado no Japão"
+  ],
+  [
    "11-23",
    1998,
    "The Legend of Zelda: Ocarina of Time é lançado nos Estados Unidos",
@@ -247,6 +300,11 @@
    "Sonic 2"
   ],
   [
+   "11-27",
+   1998,
+   "Dreamcast é lançado no Japão"
+  ],
+  [
    "12-03",
    1994,
    "PlayStation é lançado no Japão",
@@ -256,6 +314,24 @@
    "12-10",
    1993,
    "Doom é lançado para PC"
+  ],
+  [
+   "12-17",
+   1993,
+   "Mega Man X é lançado no Japão",
+   "Mega Man X"
+  ],
+  [
+   "12-21",
+   1990,
+   "Final Fight chega ao Super Famicom no Japão",
+   "Final Fight(?! 2)"
+  ],
+  [
+   "12-24",
+   1988,
+   "Mega Man 2 é lançado no Japão",
+   "Mega Man 2"
   ]
  ]
 }

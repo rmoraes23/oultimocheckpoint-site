@@ -5,6 +5,7 @@ console: "Vários"
 coverImage: "/images/historia-de-todos-os-gta.jpg"
 tags: ["História", "GTA", "Rockstar"]
 category: "historias"
+youtube: "4zcqTlNp0us"
 description: "Do joguinho de carros visto de cima, feito na Escócia, ao jogo mais esperado da história: a trajetória completa de Grand Theft Auto."
 ---
 

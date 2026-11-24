@@ -1,0 +1,7 @@
+name = "oultimocheckpoint-agendador"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[triggers]
+# 15h05 UTC = 12h05 de Brasília (sem horário de verão desde 2019)
+crons = ["5 15 * * *"]

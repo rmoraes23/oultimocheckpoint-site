@@ -369,7 +369,7 @@ def bio_autor():
             f'<a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">SEGUIR</a></div></div></aside>')
 
 def pagina_post(p, posts):
-    mesmo = [x for x in posts if x is not p and p.get('console') and x.get('console') == p['console']]
+    mesmo = [x for x in posts if x is not p and p.get('console') and p['console'] != 'Vários' and x.get('console') == p['console']]
     rel = (mesmo + [x for x in posts if x['categoria'] == p['categoria'] and x is not p and x not in mesmo])[:4]
     nome = CATEGORIAS[p['categoria']][0]
     htm, toc = com_ancoras(p['html'])

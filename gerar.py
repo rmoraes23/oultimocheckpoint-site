@@ -737,6 +737,32 @@ def sitemap(posts):
     urls = ['/', '/melhores/', '/calendario-gamer/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
+def checar_links():
+    """Confere se todo link/imagem interno das páginas geradas aponta para um arquivo que existe em publico/.
+    Links externos não são testados (o build não depende de internet). Devolve {destino: {páginas}}."""
+    from urllib.parse import unquote, urljoin
+    def existe(caminho):
+        f = os.path.join(SAIDA, unquote(caminho).lstrip('/'))
+        return os.path.isfile(f) or os.path.isfile(os.path.join(f, 'index.html'))
+    quebrados = {}
+    def confere(pagina, url):
+        if url.startswith(SITE): url = url[len(SITE):] or '/'
+        if not url or '${' in url or re.match(r'^([a-z][a-z0-9+.-]*:|//|#)', url, re.I): return  # externo, âncora ou template JS
+        caminho = urljoin(pagina, url).split('#')[0].split('?')[0]
+        if not existe(caminho): quebrados.setdefault(caminho, set()).add(pagina)
+    for h in glob.glob(os.path.join(SAIDA, '**', '*.html'), recursive=True):
+        rel = '/' + os.path.relpath(h, SAIDA).replace(os.sep, '/')
+        pagina = rel[:-len('index.html')] if rel.endswith('/index.html') else rel
+        for attr, url in re.findall(r'\b(href|src|content)="([^"]+)"', open(h, encoding='utf8').read()):
+            if attr == 'content' and not url.startswith(('/', SITE)): continue  # meta content só conta se for caminho (og:image)
+            confere(pagina, html.unescape(url))
+    for d in json.load(open(os.path.join(SAIDA, 'busca.json'), encoding='utf8')):
+        confere('/busca/', d['u']); confere('/busca/', d['i'])
+    for linha in open(os.path.join(SAIDA, '_redirects'), encoding='utf8'):
+        partes = linha.split()
+        if len(partes) >= 2: confere('/_redirects', partes[1])
+    return quebrados
+
 def escrever(rel, conteudo):
     destino = os.path.join(SAIDA, rel.strip('/'), 'index.html') if not rel.endswith(('.xml', '.txt', '.json', '.html')) and '_redirects' not in rel else os.path.join(SAIDA, rel.strip('/'))
     os.makedirs(os.path.dirname(destino), exist_ok=True)
@@ -775,6 +801,13 @@ def main():
     escrever('_redirects', '\n'.join(red) + '\n')
     para_webp()
     print(len(posts), 'posts gerados em', SAIDA)
+    quebrados = checar_links()
+    if quebrados:
+        print(f'\nERRO: {len(quebrados)} link(s)/imagem(ns) interno(s) quebrado(s) — o site não será publicado:')
+        for destino, paginas in sorted(quebrados.items()):
+            print(f'  {destino}  (em {len(paginas)} página(s): {", ".join(sorted(paginas)[:5])}{" ..." if len(paginas) > 5 else ""})')
+        raise SystemExit(1)
+    print('links e imagens internos ok')
 
 if __name__ == '__main__':
     main()

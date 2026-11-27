@@ -23,7 +23,7 @@ CATEGORIAS = {
     'listas': ('Listas', 'Seleções de jogos para cada momento: curtos, esquecidos, para jogar a dois.'),
 }
 CANAL_ID = 'UCprtQO7hmIF7GStn6zCsXgA'
-MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Calendário gamer', '/calendario-gamer/'), ('Ranking', '/melhores/'), ('Consoles', '/consoles/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
+MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Calendário gamer', '/calendario-gamer/'), ('Quiz', '/quiz/'), ('Ranking', '/melhores/'), ('Consoles', '/consoles/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
         ('Cartucho Esquecido', '/categoria/cartucho-esquecido/'), ('Histórias', '/categoria/historias/'),
         ('Listas', '/categoria/listas/'), ('Wallpapers', '/wallpapers/')]
 
@@ -341,18 +341,56 @@ def bloco_instagram(posts):
     return (f'<section class="sec insta"><div class="cab"><h2>HISTÓRIAS NO INSTAGRAM</h2><span class="mais">@OULTIMOCHECKPOINT_</span></div>'
             f'<div class="ig-grade">{itens}</div><div class="acoes-sh"><a class="btn cheio" href="{INSTAGRAM}" target="_blank" rel="noopener">SEGUIR NO INSTAGRAM</a></div></section>')
 
+def hoje_na_historia(posts):
+    """faixa com o aniversário de hoje (ou o próximo), escolhido no navegador para mudar todo dia sem rebuild"""
+    cal = json.load(open(os.path.join(AQUI, 'conteudo', 'calendario.json'), encoding='utf8'))
+    itens = []
+    for md, ano, txt, *b in cal['aniversarios']:
+        busca = b[0] if b else ''
+        p = next((p for p in posts if busca and re.search(busca, p['titulo'], re.I)), None)
+        itens.append([md, ano, txt, f'/post/{p["slug"]}/' if p else ''])
+    dados = json.dumps(sorted(itens), ensure_ascii=False)
+    return ('<section class="hoje"><span class="hj-tag">HOJE NA HISTÓRIA</span><span class="hj-txt"></span><a class="hj-link" hidden>LER ▶</a></section>'
+            '<script>(function(){var A=' + dados + ',d=new Date(Date.now()-3*36e5),m=("0"+(d.getUTCMonth()+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2),'
+            'y=d.getUTCFullYear(),h=A.filter(function(a){return a[0]==m}),tag=document.querySelector(".hj-tag"),e,pre;'
+            'if(h.length){e=h[Math.floor(Math.random()*h.length)];pre="Há "+(y-e[1])+" anos: "}'
+            'else{e=A.find(function(a){return a[0]>m})||A[0];tag.textContent="EM BREVE NA HISTÓRIA";'
+            'var ya=e[0]>m?y:y+1;pre=e[0].slice(3)+"/"+e[0].slice(0,2)+", "+(ya-e[1])+" anos: "}'
+            'document.querySelector(".hj-txt").textContent=pre+e[2]+" ("+e[1]+")";'
+            'if(e[3]){var l=document.querySelector(".hj-link");l.href=e[3];l.hidden=false}})();</script>')
+
+def bloco_quiz_home():
+    return ('<section class="sec wpp quiz-home"><div><span class="tag">JOGUE AGORA</span><h2>Adivinhe o jogo <em>pelo pixel</em></h2>'
+            '<p>A imagem começa toda quadriculada e vai ficando nítida. Quanto antes você acertar, mais pontos. Clássicos de SNES, Mega Drive, NES e GBA.</p>'
+            '<a class="btn cheio ler" href="/quiz/">JOGAR ▶</a></div><img src="/img/quiz/capa.jpg" alt="Imagem pixelada de um jogo clássico" loading="lazy"></section>')
+
+QUIZ_JS = open(os.path.join(AQUI, 'modelos', 'quiz.js'), encoding='utf8').read()
+
+def pagina_quiz():
+    dados = open(os.path.join(AQUI, 'conteudo', 'quiz.json'), encoding='utf8').read()
+    corpo = ('<div class="breadcrumb"><a href="/">HOME</a> › <span>QUIZ</span></div><section class="sec quiz">'
+             '<div class="topo-cat"><span class="tag">▸ QUIZ</span><h1>Adivinhe o jogo pelo pixel</h1>'
+             '<p>10 rodadas. A imagem começa quadriculada: acerte logo de cara e ganhe 5 pontos. Cada erro ou cada "mais nítido" vale um ponto a menos.</p></div>'
+             '<div class="qz"><div class="qz-topo"><span class="qz-rod"></span><span class="qz-pts"></span></div>'
+             '<canvas class="qz-tela" width="640" height="480"></canvas><div class="qz-info"></div><div class="qz-opcoes"></div>'
+             '<div class="qz-acoes"><button class="btn qz-nitido">MAIS NÍTIDO ▲</button><button class="btn cheio qz-prox" hidden>PRÓXIMO ▶</button></div>'
+             '<div class="qz-fim" hidden><h2></h2><p></p><div class="acoes-sh"><button class="btn cheio qz-denovo">JOGAR DE NOVO</button>'
+             '<button class="btn qz-share">COMPARTILHAR</button><a class="btn" href="' + YOUTUBE + '/shorts" target="_blank" rel="noopener">QUIZ NO YOUTUBE</a></div></div></div></section>'
+             '<script>var QUIZ=' + dados + ';' + QUIZ_JS + '</script>')
+    return pagina('Quiz: adivinhe o jogo pelo pixel', corpo, 'Quiz de games retrô: adivinhe o jogo clássico pela imagem pixelada. SNES, Mega Drive, NES e Game Boy Advance.', '/quiz/', caminho='/quiz/')
+
 def home(posts):
     materias = [p for p in posts if p['categoria'] != 'dicas']
     destaques = materias[:5]
     notas = sorted([p for p in posts if p.get('nota') and p not in destaques], key=lambda p: (p['nota'].rstrip('+-'), -len(p['nota']), p['data']))
     por = lambda c, n=4: [p for p in posts if p['categoria'] == c][:n]
     pool = notas + [p for p in materias[5:] if p not in notas]
-    corpo = (ticker(posts) + carrossel(destaques) + mosaico(pool[:5])
+    corpo = (ticker(posts) + carrossel(destaques) + hoje_na_historia(posts) + mosaico(pool[:5])
              + '<section class="sec rec-wrap"><div>' + lista_recentes([p for p in materias if p not in destaques and p not in pool[:5]][:32], len(posts))
              + '</div>' + lateral(posts) + '</section>'
              + secao('DICAS', por('dicas'), '/categoria/dicas/')
              + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/')
-             + bloco_instagram(posts) + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
+             + bloco_quiz_home() + bloco_instagram(posts) + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
     return pagina('', corpo, extra_head=LD_SITE)
 
 def bloco_wallpapers_home():
@@ -784,7 +822,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/melhores/', '/calendario-gamer/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def checar_links():
@@ -840,6 +878,7 @@ def main():
     for cam, htm in paginas_institucionais(): escrever(cam, htm)
     escrever('/calendario-gamer/', pagina_calendario(posts))
     escrever('/melhores/', pagina_ranking(posts))
+    escrever('/quiz/', pagina_quiz())
     escrever('rss.xml', rss(posts)); escrever('sitemap.xml', sitemap(posts))
     escrever('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
     # endereços antigos do Wix -> novos (Cloudflare Pages / Netlify)

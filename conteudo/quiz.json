@@ -1,0 +1,167 @@
+[
+ {
+  "img": "/img/quiz/q01.jpg",
+  "nome": "Gunstar Heroes",
+  "console": "Mega Drive"
+ },
+ {
+  "img": "/img/quiz/q02.jpg",
+  "nome": "Super Castlevania IV",
+  "console": "Super Nintendo"
+ },
+ {
+  "img": "/img/quiz/q03.jpg",
+  "nome": "Super Mario Bros. 3",
+  "console": "NES"
+ },
+ {
+  "img": "/img/quiz/q04.jpg",
+  "nome": "ToeJam & Earl",
+  "console": "Mega Drive"
+ },
+ {
+  "img": "/img/quiz/q05.jpg",
+  "nome": "Contra III: The Alien Wars",
+  "console": "Super Nintendo"
+ },
+ {
+  "img": "/img/quiz/q06.jpg",
+  "nome": "Lunar: The Silver Star",
+  "console": "Sega CD"
+ },
+ {
+  "img": "/img/quiz/q07.jpg",
+  "nome": "F-Zero",
+  "console": "Super Nintendo"
+ },
+ {
+  "img": "/img/quiz/q08.jpg",
+  "nome": "Ninja Gaiden",
+  "console": "NES"
+ },
+ {
+  "img": "/img/quiz/q09.jpg",
+  "nome": "The Legend of Zelda",
+  "console": "NES"
+ },
+ {
+  "img": "/img/quiz/q10.jpg",
+  "nome": "ActRaiser",
+  "console": "Super Nintendo"
+ },
+ {
+  "img": "/img/quiz/q11.jpg",
+  "nome": "Shinobi III: Return of the Ninja Master",
+  "console": "Mega Drive"
+ },
+ {
+  "img": "/img/quiz/q12.jpg",
+  "nome": "Kirby's Adventure",
+  "console": "NES"
+ },
+ {
+  "img": "/img/quiz/q13.jpg",
+  "nome": "Metroid",
+  "console": "NES"
+ },
+ {
+  "img": "/img/quiz/q14.jpg",
+  "nome": "Super Mario Bros. 2",
+  "console": "NES"
+ },
+ {
+  "img": "/img/quiz/q15.jpg",
+  "nome": "Streets of Rage 2",
+  "console": "Mega Drive"
+ },
+ {
+  "img": "/img/quiz/q16.jpg",
+  "nome": "The Legend of Zelda: The Minish Cap",
+  "console": "Game Boy Advance"
+ },
+ {
+  "img": "/img/quiz/q17.jpg",
+  "nome": "Metroid Fusion",
+  "console": "Game Boy Advance"
+ },
+ {
+  "img": "/img/quiz/q18.jpg",
+  "nome": "Super Mario World",
+  "console": "Super Nintendo"
+ },
+ {
+  "img": "/img/quiz/q19.jpg",
+  "nome": "Sonic the Hedgehog 2",
+  "console": "Mega Drive"
+ },
+ {
+  "img": "/img/quiz/q20.jpg",
+  "nome": "Final Fight CD",
+  "console": "Sega CD"
+ },
+ {
+  "img": "/img/quiz/q21.jpg",
+  "nome": "Punch-Out!!",
+  "console": "NES"
+ },
+ {
+  "img": "/img/quiz/q22.jpg",
+  "nome": "Super Metroid",
+  "console": "Super Nintendo"
+ },
+ {
+  "img": "/img/quiz/q23.jpg",
+  "nome": "Rocket Knight Adventures",
+  "console": "Mega Drive"
+ },
+ {
+  "img": "/img/quiz/q24.jpg",
+  "nome": "Mario Kart: Super Circuit",
+  "console": "Game Boy Advance"
+ },
+ {
+  "img": "/img/quiz/q25.jpg",
+  "nome": "Comix Zone",
+  "console": "Mega Drive"
+ },
+ {
+  "img": "/img/quiz/q26.jpg",
+  "nome": "Ristar",
+  "console": "Mega Drive"
+ },
+ {
+  "img": "/img/quiz/q27.jpg",
+  "nome": "Super Mario Kart",
+  "console": "Super Nintendo"
+ },
+ {
+  "img": "/img/quiz/q28.jpg",
+  "nome": "Castlevania",
+  "console": "NES"
+ },
+ {
+  "img": "/img/quiz/q29.jpg",
+  "nome": "Castlevania: Aria of Sorrow",
+  "console": "Game Boy Advance"
+ },
+ {
+  "img": "/img/quiz/q30.jpg",
+  "nome": "Zombies Ate My Neighbors",
+  "console": "Super Nintendo"
+ },
+ {
+  "img": "/img/quiz/q31.jpg",
+  "nome": "Mega Man 2",
+  "console": "NES"
+ },
+ {
+  "img": "/img/quiz/q32.jpg",
+  "nome": "Kirby Super Star",
+  "console": "Super Nintendo"
+ },
+ {
+  "img": "/img/quiz/q33.jpg",
+  "nome": "Sonic CD",
+  "console": "Sega CD"
+ }
+]

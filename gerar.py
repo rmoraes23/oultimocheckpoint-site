@@ -292,6 +292,55 @@ def mosaico(posts):
 <h3>{esc(p["titulo"])}</h3></div>{selo(p)}</a>''' for p in resto)
     return f'<section class="sec mosaic"><div class="cab"><h2>DESTAQUES</h2><span class="mais">ESCOLHA DO EDITOR</span></div><div class="mo-grade">{grande}<div class="mo-lado">{peq}</div></div></section>'
 
+TIKTOK = 'https://www.tiktok.com/@oultimocheckpoint_'
+FACEBOOK = 'https://www.facebook.com/profile.php?id=61596147265465'
+# capas dos carrosséis no Instagram: (imagem em /img/insta/, slug do post no site ou '')
+INSTA = [('zelda', 'zelda-a-link-to-the-past-a-historia-completa'), ('megaman-x', 'mega-man-x-a-historia-completa'),
+         ('super-metroid', 'super-metroid-a-historia-completa'), ('dkc3', 'donkey-kong-country-3-a-historia-completa'),
+         ('dkc2', 'donkey-kong-country-2-a-historia-completa'), ('dkc', '')]
+
+def titulo_destacado(t):
+    # destaca em âmbar a parte depois dos dois-pontos (ou a última palavra)
+    t = esc(t)
+    if ':' in t:
+        a, b = t.split(':', 1); return f'{a}:<em>{b}</em>'
+    return t
+
+def lista_recentes(posts, total):
+    linhas = ''.join(f'''<a class="rec{' oculto' if i >= 8 else ''}" href="/post/{p["slug"]}/"><div class="rec-data">{p["data"][8:10]}/{p["data"][5:7]}</div>
+<div class="rec-img"><img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy"></div>
+<div class="rec-txt"><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span> <small>{p["min"]} min de leitura</small>
+<h3>{titulo_destacado(p["titulo"])}</h3><p>{esc(p["resumo"][:150])}</p></div>{selo(p)}</a>''' for i, p in enumerate(posts))
+    botao = '<button class="btn mais-rec">CARREGAR MAIS ▼</button>' if len(posts) > 8 else ''
+    js = ('<script>(function(){var b=document.querySelector(".mais-rec");if(!b)return;b.onclick=function(){'
+          'var o=document.querySelectorAll(".rec.oculto");for(var i=0;i<8&&i<o.length;i++)o[i].classList.remove("oculto");'
+          'if(o.length<=8)b.remove()}})();</script>') if botao else ''
+    return (f'<div class="cab"><h2>MATÉRIAS RECENTES</h2><span class="mais">{total} PUBLICADAS</span></div>'
+            f'<div class="rec-lista">{linhas}</div>{botao}{js}')
+
+def lateral(posts):
+    from datetime import datetime, timezone, timedelta
+    revs = [p for p in posts if p['categoria'] == 'review' and p.get('nota')][:5]
+    r = ''.join(f'''<a class="lt-rev" href="/post/{p["slug"]}/"><img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy">
+<span><b>{esc(p["titulo"])}</b><small>{esc(p.get("console") or "")}</small></span><em>{esc(p["nota"])}</em></a>''' for p in revs)
+    hoje = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
+    cal = json.load(open(os.path.join(AQUI, 'conteudo', 'calendario.json'), encoding='utf8'))
+    prox = [l for l in cal['lancamentos'] if l[0] >= hoje][:5]
+    lanc = ''.join(f'<li><b>{l[0][8:10]}/{l[0][5:7]}</b><span>{esc(l[1])}<small>{esc(l[2])}</small></span></li>' for l in prox)
+    redes = [('▶', 'YouTube', YOUTUBE), ('◎', 'Instagram', INSTAGRAM), ('♪', 'TikTok', TIKTOK), ('f', 'Facebook', FACEBOOK)]
+    com = ''.join(f'<a href="{u}" target="_blank" rel="noopener"><i>{ic}</i>{n}</a>' for ic, n, u in redes)
+    return (f'<aside class="lateral"><div class="lt-box"><div class="lt-cab">▸ REVIEWS <a href="/categoria/review/">VER TODAS</a></div>{r}</div>'
+            f'<div class="lt-box"><div class="lt-cab">▸ PRÓXIMOS LANÇAMENTOS</div><ul class="lt-lanc">{lanc}</ul>'
+            f'<a class="btn lt-btn" href="/calendario-gamer/">CALENDÁRIO COMPLETO</a></div>'
+            f'<div class="lt-box"><div class="lt-cab">▸ COMUNIDADE</div><div class="lt-redes">{com}</div></div></aside>')
+
+def bloco_instagram(posts):
+    no_ar = {p['slug'] for p in posts}
+    itens = ''.join(f'<a href="{"/post/" + s + "/" if s in no_ar else INSTAGRAM}"{"" if s in no_ar else " target=_blank rel=noopener"}>'
+                    f'<img src="/img/insta/{img}.jpg" alt="Carrossel: a história completa" loading="lazy"></a>' for img, s in INSTA)
+    return (f'<section class="sec insta"><div class="cab"><h2>HISTÓRIAS NO INSTAGRAM</h2><span class="mais">@OULTIMOCHECKPOINT_</span></div>'
+            f'<div class="ig-grade">{itens}</div><div class="acoes-sh"><a class="btn cheio" href="{INSTAGRAM}" target="_blank" rel="noopener">SEGUIR NO INSTAGRAM</a></div></section>')
+
 def home(posts):
     materias = [p for p in posts if p['categoria'] != 'dicas']
     destaques = materias[:5]
@@ -299,10 +348,11 @@ def home(posts):
     por = lambda c, n=4: [p for p in posts if p['categoria'] == c][:n]
     pool = notas + [p for p in materias[5:] if p not in notas]
     corpo = (ticker(posts) + carrossel(destaques) + mosaico(pool[:5])
-             + secao('MATÉRIAS RECENTES', [p for p in materias if p not in destaques and p not in pool[:5]][:8], None, f'{len(posts)} PUBLICADAS')
-             + secao('REVIEW', por('review'), '/categoria/review/') + secao('DICAS', por('dicas'), '/categoria/dicas/')
+             + '<section class="sec rec-wrap"><div>' + lista_recentes([p for p in materias if p not in destaques and p not in pool[:5]][:32], len(posts))
+             + '</div>' + lateral(posts) + '</section>'
+             + secao('DICAS', por('dicas'), '/categoria/dicas/')
              + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/')
-             + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
+             + bloco_instagram(posts) + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
     return pagina('', corpo, extra_head=LD_SITE)
 
 def bloco_wallpapers_home():

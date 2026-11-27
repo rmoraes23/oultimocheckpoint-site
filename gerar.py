@@ -89,7 +89,10 @@ def carregar_dicas():
 def _inline(t):
     t = esc(t)
     t = re.sub(r'!\[([^\]]*)\]\(([^)\s]+)\)', r'<img src="\2" alt="\1" loading="lazy">', t)
-    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', r'<a href="\2" target="_blank" rel="noopener">\1</a>', t)
+    # links de afiliado (Mercado Livre, Shopee, Instant Gaming) levam rel="sponsored"
+    t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'<a href="{m.group(2)}" target="_blank" rel="'
+               + ('sponsored noopener' if re.search(r'meli\.la|s\.shopee|shope\.ee|instant-gaming', m.group(2)) else 'noopener')
+               + f'">{m.group(1)}</a>', t)
     t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)\*(?!\w)', r'<em>\1</em>', t)
     return t

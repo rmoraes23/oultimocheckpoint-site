@@ -47,6 +47,18 @@ Do pior para o melhor:
 
 Super Scope (Super Nintendo) e Menacer (Mega Drive) dependem do jeito que a TV de tubo desenha a imagem. Em TV de LCD ou OLED eles simplesmente não funcionam, nem com upscaler. Para esses jogos, só uma TV de tubo mesmo.
 
+## 🛒 Onde comprar
+
+Separamos opções no Mercado Livre para cada caminho. Confira sempre se o cabo é para o **modelo** do seu console antes de comprar.
+
+- **Cabo S-Video para Super Nintendo:** [ver no Mercado Livre](https://meli.la/1vwHLP6)
+- **Cabo SCART RGB para Super Nintendo** (também serve no OSSC): [ver no Mercado Livre](https://meli.la/1dU8xWh)
+- **Cabo SCART RGB para Mega Drive 1** (o modelo grandão, com saída de fone): [ver no Mercado Livre](https://meli.la/2ZKd6xj)
+- **Cabo SCART RGB para Mega Drive 2** (o modelo menor): [ver no Mercado Livre](https://meli.la/2Y9dbte)
+- **Conversor AV/S-Video para HDMI que aceita PAL-M:** [ver no Mercado Livre](https://meli.la/2b4pidq)
+
+*Estes são links de afiliado: se você comprar por eles, o canal recebe uma pequena comissão, sem custo extra para você. Isso ajuda a manter o site no ar.*
+
 ## 💡 Resumo rápido
 
 - **Gastar pouco:** cabo S-Video no Super Nintendo, TV no Modo Jogo e formato 4:3.

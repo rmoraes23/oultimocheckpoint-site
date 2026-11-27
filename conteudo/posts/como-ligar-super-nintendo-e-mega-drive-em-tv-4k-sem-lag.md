@@ -49,13 +49,15 @@ Super Scope (Super Nintendo) e Menacer (Mega Drive) dependem do jeito que a TV d
 
 ## 🛒 Onde comprar
 
-Separamos opções no Mercado Livre para cada caminho. Confira sempre se o cabo é para o **modelo** do seu console antes de comprar.
+Separamos opções no Mercado Livre e na Shopee para cada caminho. Confira sempre se o cabo é para o **modelo** do seu console antes de comprar.
 
-- **Cabo S-Video para Super Nintendo:** [ver no Mercado Livre](https://meli.la/1vwHLP6)
-- **Cabo SCART RGB para Super Nintendo** (também serve no OSSC): [ver no Mercado Livre](https://meli.la/1dU8xWh)
-- **Cabo SCART RGB para Mega Drive 1** (o modelo grandão, com saída de fone): [ver no Mercado Livre](https://meli.la/2ZKd6xj)
-- **Cabo SCART RGB para Mega Drive 2** (o modelo menor): [ver no Mercado Livre](https://meli.la/2Y9dbte)
-- **Conversor AV/S-Video para HDMI que aceita PAL-M:** [ver no Mercado Livre](https://meli.la/2b4pidq)
+- **Cabo S-Video para Super Nintendo:** [Mercado Livre](https://meli.la/1vwHLP6) · [Shopee](https://s.shopee.com.br/1W15Vv1ALK)
+- **Cabo SCART RGB para Super Nintendo** (também serve no OSSC): [Mercado Livre](https://meli.la/1dU8xWh) · [Shopee](https://s.shopee.com.br/7VIIewdyqw)
+- **Cabo SCART C-Sync para Super Nintendo** (versão do RGB com sinal mais estável): [Shopee](https://s.shopee.com.br/20xM6q3jL3)
+- **Cabo SCART RGB para Mega Drive 1** (o modelo grandão, com saída de fone): [Mercado Livre](https://meli.la/2ZKd6xj)
+- **Cabo SCART RGB para Mega Drive 2** (o modelo menor): [Mercado Livre](https://meli.la/2Y9dbte) · [Shopee](https://s.shopee.com.br/9076Rhd9TC)
+- **Conversor AV/S-Video para HDMI que aceita PAL-M:** [Mercado Livre](https://meli.la/2b4pidq)
+- **Conversor AV para HDMI simples** (barato, serve para ver a imagem; o anúncio não garante PAL-M): [Shopee](https://s.shopee.com.br/8KrPeUwkN0)
 
 *Estes são links de afiliado: se você comprar por eles, o canal recebe uma pequena comissão, sem custo extra para você. Isso ajuda a manter o site no ar.*
 

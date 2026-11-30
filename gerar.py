@@ -14,7 +14,7 @@ SAIDA = os.path.join(AQUI, 'publico')
 SHORTS = os.path.join(BLOG, '..', 'shorts-gameplay', 'saida')
 SITE = 'https://www.oultimocheckpoint.com.br'
 YOUTUBE = 'https://www.youtube.com/@o_ultimocheckpoint'
-ADSENSE = ''  # ID do AdSense, ex.: 'ca-pub-1234567890123456'. Vazio = sem anúncios.
+ADSENSE = 'ca-pub-4787770968608170'  # ID do AdSense, ex.: 'ca-pub-1234567890123456'. Vazio = sem anúncios.
 ADS_HEAD = (f'<meta name="google-adsense-account" content="{ADSENSE}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>' if ADSENSE else '')
 
 CATEGORIAS = {

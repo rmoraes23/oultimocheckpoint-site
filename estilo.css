@@ -171,8 +171,8 @@ footer{border-top:1px solid var(--borda);margin-top:70px;padding:34px 0;color:va
 .conteudo h2{scroll-margin-top:130px}
 .review-box{display:flex;gap:22px;align-items:center;margin:36px 0 26px;padding:22px;border-radius:10px;border:2px solid var(--ambar);background:linear-gradient(90deg,#1d1810,var(--card))}
 .rb-nota{flex:none;width:96px;height:96px;display:grid;place-items:center;border-radius:10px;background:var(--ambar);color:#111;font-family:Anton;font-size:46px}
-.review-box.bom{border-color:var(--ciano)}.review-box.bom .rb-nota{background:var(--ciano)}
-.review-box.med,.review-box.ruim{border-color:#e0605e}.review-box.med .rb-nota,.review-box.ruim .rb-nota{background:#e0605e}
+.review-box.rb-bom{border-color:var(--ciano)}.review-box.rb-bom .rb-nota{background:var(--ciano)}
+.review-box.rb-med,.review-box.rb-ruim{border-color:#e0605e}.review-box.rb-med .rb-nota,.review-box.rb-ruim .rb-nota{background:#e0605e}
 .rb-rot{display:block;font-family:Anton;font-size:28px;text-transform:uppercase}
 .rb-kick{display:block;font-family:'Press Start 2P';font-size:8px;color:var(--sub);margin:4px 0 8px}
 .review-box p{color:#d6d1e0;margin:0}

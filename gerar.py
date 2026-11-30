@@ -434,7 +434,7 @@ def caixa_nota(p):
     rot, cls = NOTA_ROTULO.get(p['nota'], ('NOTA', 'bom'))
     veredito = re.search(r'<blockquote>(.*?)</blockquote>', p['html'], re.S)
     frase = re.sub('<[^>]+>', '', veredito.group(1)).strip().strip('"“”') if veredito else p['resumo']
-    return (f'<section class="review-box {cls}"><div class="rb-nota">{esc(p["nota"])}</div><div><span class="rb-rot">{rot}</span>'
+    return (f'<section class="review-box rb-{cls}"><div class="rb-nota">{esc(p["nota"])}</div><div><span class="rb-rot">{rot}</span>'
             f'<span class="rb-kick">REVIEW O ÚLTIMO CHECKPOINT</span><p>{esc(frase)}</p></div></section>')
 
 def barra_compartilhar(p):

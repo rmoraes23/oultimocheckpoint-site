@@ -890,6 +890,11 @@ def main():
         if p.get('origem'):
             antigo = p['origem'].replace(SITE, '').replace('https://www.oultimocheckpoint.com.br', '')
             red.append(f'{antigo} /post/{p["slug"]}/ 301')
+    # links curtos /r/<nome> (QR codes da revista Checkpoint): trocar o destino aqui sem reimprimir
+    curtos = os.path.join(AQUI, 'conteudo', 'links-curtos.json')
+    if os.path.exists(curtos):
+        for nome, destino in json.load(open(curtos, encoding='utf8')).items():
+            red.append(f'/r/{nome} {destino} 302')
     escrever('_redirects', '\n'.join(red) + '\n')
     para_webp()
     print(len(posts), 'posts gerados em', SAIDA)

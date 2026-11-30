@@ -269,9 +269,9 @@ def ticker(posts):
     itens = ' ★ '.join(esc(p['titulo'].upper()) for p in posts[:6])
     return f'<div class="ticker"><div>★ {itens} ★ {itens} ★</div></div>'
 
-def secao(titulo, posts, link=None, direita='VER TUDO ▶'):
+def secao(titulo, posts, link=None, direita='VER TUDO'):
     if not posts: return ''
-    mais = f'<a class="mais" href="{link}">{direita}</a>' if link else f'<span class="mais">{direita}</span>' if direita != 'VER TUDO ▶' else ''
+    mais = f'<a class="mais" href="{link}">{direita}</a>' if link else f'<span class="mais">{direita}</span>' if direita != 'VER TUDO' else ''
     return f'<section class="sec"><div class="cab"><h2>{titulo}</h2>{mais}</div><div class="grade">{"".join(card(p) for p in posts)}</div></section>'
 
 def bloco_youtube():
@@ -395,11 +395,17 @@ def home(posts):
     pool = notas + [p for p in materias[5:] if p not in notas]
     corpo = (ticker(posts) + carrossel(destaques) + hoje_na_historia(posts) + mosaico(pool[:5])
              + '<section class="sec rec-wrap"><div>' + lista_recentes([p for p in materias if p not in destaques and p not in pool[:5]][:32], len(posts))
-             + '</div>' + lateral(posts) + '</section>'
+             + '</div>' + lateral(posts) + '</section>' + bloco_revista_home()
              + secao('DICAS', por('dicas'), '/categoria/dicas/')
              + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/')
              + bloco_quiz_home() + bloco_instagram(posts) + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
     return pagina('', corpo, extra_head=LD_SITE)
+
+def bloco_revista_home():
+    return '''<section class="sec wpp revista-home"><div><h2>Revista <em>Checkpoint</em> Nº 01</h2>
+<p>A revista do canal, no estilo das revistas de videogame dos anos 90: Horizon, os truques impossíveis do SNES, os jogos mais longos e Zelda. 24 páginas, grátis em PDF.</p>
+<a class="btn cheio ler" href="/revista/checkpoint-01.pdf" download>BAIXAR PDF</a> <a class="btn ler" href="/revista/">VER A REVISTA</a></div>
+<a href="/revista/"><img src="/revista/checkpoint-01-capa.jpg" alt="Capa da revista Checkpoint Nº 01" loading="lazy"></a></section>'''
 
 def bloco_wallpapers_home():
     return '''<section class="sec wpp"><div><h2>Wallpapers <em>retrô</em></h2>

@@ -243,7 +243,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <link rel="alternate" type="application/rss+xml" title="O Último Checkpoint" href="/rss.xml">
 <!-- gerado em {date.today().isoformat()} --><link rel="icon" href="/img/favicon.png"><style>{CSS}</style></head><body>
 <header><div class="wrap top"><a class="logo" href="/"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></a>
-<div class="acoes"><a class="btn busca" href="/busca/" aria-label="Buscar">⌕ BUSCAR</a><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE ▶</a></div></div>
+<div class="acoes"><a class="btn busca" href="/busca/" aria-label="Buscar">⌕ BUSCAR</a><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE</a></div></div>
 <div class="wrap"><nav>{menu}</nav></div></header>
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap rod"><div><div class="logo"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></div>
@@ -275,9 +275,9 @@ def secao(titulo, posts, link=None, direita='VER TUDO ▶'):
     return f'<section class="sec"><div class="cab"><h2>{titulo}</h2>{mais}</div><div class="grade">{"".join(card(p) for p in posts)}</div></section>'
 
 def bloco_youtube():
-    return f'''<section class="sec yt"><div><span class="tag">YOUTUBE</span><h2>Assista no <em>canal</em></h2>
+    return f'''<section class="sec yt"><div><h2>Assista no <em>canal</em></h2>
 <p>Vídeos novos toda semana sobre jogos clássicos, curiosidades e histórias dos games.</p>
-<a class="btn cheio ler" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE ▶</a></div>
+<a class="btn cheio ler" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE</a></div>
 <img src="/img/quarto.jpg" alt="O quarto retrô do canal O Último Checkpoint" loading="lazy"></section>'''
 
 def carrossel(destaques):
@@ -298,7 +298,7 @@ def mosaico(posts):
 <h3>{esc(curto(g["titulo"]))}</h3><small>{data_br(g["data"])}</small></div>{selo(g)}</a>'''
     peq = ''.join(f'''<a class="mo-p" href="/post/{p["slug"]}/"><img src="{p["capa"]}" alt="" loading="lazy"><div class="sobre"><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span>
 <h3>{esc(curto(p["titulo"]))}</h3></div>{selo(p)}</a>''' for p in resto)
-    return f'<section class="sec mosaic"><div class="cab"><h2>DESTAQUES</h2><span class="mais">ESCOLHA DO EDITOR</span></div><div class="mo-grade">{grande}<div class="mo-lado">{peq}</div></div></section>'
+    return f'<section class="sec mosaic"><div class="cab"><h2>DESTAQUES</h2></div><div class="mo-grade">{grande}<div class="mo-lado">{peq}</div></div></section>'
 
 TIKTOK = 'https://www.tiktok.com/@oultimocheckpoint_'
 FACEBOOK = 'https://www.facebook.com/profile.php?id=61596147265465'
@@ -337,10 +337,10 @@ def lateral(posts):
     lanc = ''.join(f'<li><b>{l[0][8:10]}/{l[0][5:7]}</b><span>{esc(l[1])}<small>{esc(l[2])}</small></span></li>' for l in prox)
     redes = [('▶', 'YouTube', YOUTUBE), ('◎', 'Instagram', INSTAGRAM), ('♪', 'TikTok', TIKTOK), ('f', 'Facebook', FACEBOOK)]
     com = ''.join(f'<a href="{u}" target="_blank" rel="noopener"><i>{ic}</i>{n}</a>' for ic, n, u in redes)
-    return (f'<aside class="lateral"><div class="lt-box"><div class="lt-cab">▸ REVIEWS <a href="/categoria/review/">VER TODAS</a></div>{r}</div>'
-            f'<div class="lt-box"><div class="lt-cab">▸ PRÓXIMOS LANÇAMENTOS</div><ul class="lt-lanc">{lanc}</ul>'
+    return (f'<aside class="lateral"><div class="lt-box"><div class="lt-cab">REVIEWS <a href="/categoria/review/">VER TODAS</a></div>{r}</div>'
+            f'<div class="lt-box"><div class="lt-cab">PRÓXIMOS LANÇAMENTOS</div><ul class="lt-lanc">{lanc}</ul>'
             f'<a class="btn lt-btn" href="/calendario-gamer/">CALENDÁRIO COMPLETO</a></div>'
-            f'<div class="lt-box"><div class="lt-cab">▸ COMUNIDADE</div><div class="lt-redes">{com}</div></div></aside>')
+            f'<div class="lt-box"><div class="lt-cab">COMUNIDADE</div><div class="lt-redes">{com}</div></div></aside>')
 
 def bloco_instagram(posts):
     no_ar = {p['slug'] for p in posts}
@@ -358,7 +358,7 @@ def hoje_na_historia(posts):
         p = next((p for p in posts if busca and re.search(busca, p['titulo'], re.I)), None)
         itens.append([md, ano, txt, f'/post/{p["slug"]}/' if p else ''])
     dados = json.dumps(sorted(itens), ensure_ascii=False)
-    return ('<section class="hoje"><span class="hj-tag">HOJE NA HISTÓRIA</span><span class="hj-txt"></span><a class="hj-link" hidden>LER ▶</a></section>'
+    return ('<section class="hoje"><span class="hj-tag">HOJE NA HISTÓRIA</span><span class="hj-txt"></span><a class="hj-link" hidden>LER</a></section>'
             '<script>(function(){var A=' + dados + ',d=new Date(Date.now()-3*36e5),m=("0"+(d.getUTCMonth()+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2),'
             'y=d.getUTCFullYear(),h=A.filter(function(a){return a[0]==m}),tag=document.querySelector(".hj-tag"),e,pre;'
             'if(h.length){e=h[Math.floor(Math.random()*h.length)];pre="Há "+(y-e[1])+" anos: "}'
@@ -368,20 +368,20 @@ def hoje_na_historia(posts):
             'if(e[3]){var l=document.querySelector(".hj-link");l.href=e[3];l.hidden=false}})();</script>')
 
 def bloco_quiz_home():
-    return ('<section class="sec wpp quiz-home"><div><span class="tag">JOGUE AGORA</span><h2>Adivinhe o jogo <em>pelo pixel</em></h2>'
+    return ('<section class="sec wpp quiz-home"><div><h2>Adivinhe o jogo <em>pelo pixel</em></h2>'
             '<p>A imagem começa toda quadriculada e vai ficando nítida. Quanto antes você acertar, mais pontos. Clássicos de SNES, Mega Drive, NES e GBA.</p>'
-            '<a class="btn cheio ler" href="/quiz/">JOGAR ▶</a></div><img src="/img/quiz/capa.jpg" alt="Imagem pixelada de um jogo clássico" loading="lazy"></section>')
+            '<a class="btn cheio ler" href="/quiz/">JOGAR</a></div><img src="/img/quiz/capa.jpg" alt="Imagem pixelada de um jogo clássico" loading="lazy"></section>')
 
 QUIZ_JS = open(os.path.join(AQUI, 'modelos', 'quiz.js'), encoding='utf8').read()
 
 def pagina_quiz():
     dados = open(os.path.join(AQUI, 'conteudo', 'quiz.json'), encoding='utf8').read()
     corpo = ('<div class="breadcrumb"><a href="/">HOME</a> › <span>QUIZ</span></div><section class="sec quiz">'
-             '<div class="topo-cat"><span class="tag">▸ QUIZ</span><h1>Adivinhe o jogo pelo pixel</h1>'
+             '<div class="topo-cat"><h1>Adivinhe o jogo pelo pixel</h1>'
              '<p>10 rodadas. A imagem começa quadriculada: acerte logo de cara e ganhe 5 pontos. Cada erro ou cada "mais nítido" vale um ponto a menos.</p></div>'
              '<div class="qz"><div class="qz-topo"><span class="qz-rod"></span><span class="qz-pts"></span></div>'
              '<canvas class="qz-tela" width="640" height="480"></canvas><div class="qz-info"></div><div class="qz-opcoes"></div>'
-             '<div class="qz-acoes"><button class="btn qz-nitido">MAIS NÍTIDO ▲</button><button class="btn cheio qz-prox" hidden>PRÓXIMO ▶</button></div>'
+             '<div class="qz-acoes"><button class="btn qz-nitido">MAIS NÍTIDO ▲</button><button class="btn cheio qz-prox" hidden>PRÓXIMO</button></div>'
              '<div class="qz-fim" hidden><h2></h2><p></p><div class="acoes-sh"><button class="btn cheio qz-denovo">JOGAR DE NOVO</button>'
              '<button class="btn qz-share">COMPARTILHAR</button><a class="btn" href="' + YOUTUBE + '/shorts" target="_blank" rel="noopener">QUIZ NO YOUTUBE</a></div></div></div></section>'
              '<script>var QUIZ=' + dados + ';' + QUIZ_JS + '</script>')
@@ -402,15 +402,15 @@ def home(posts):
     return pagina('', corpo, extra_head=LD_SITE)
 
 def bloco_wallpapers_home():
-    return '''<section class="sec wpp"><div><span class="tag">GRÁTIS</span><h2>Wallpapers <em>retrô</em></h2>
-<p>Leve o quarto do canal para a tela do seu PC ou celular.</p><a class="btn cheio ler" href="/wallpapers/">BAIXAR ▶</a></div>
+    return '''<section class="sec wpp"><div><h2>Wallpapers <em>retrô</em></h2>
+<p>Leve o quarto do canal para a tela do seu PC ou celular.</p><a class="btn cheio ler" href="/wallpapers/">BAIXAR</a></div>
 <img src="/wallpapers/quarto-retro-celular-1080x1920.jpg" alt="" loading="lazy"></section>'''
 
 def pagina_categoria(cat, posts):
     nome, desc = CATEGORIAS[cat]
     lista = [p for p in posts if p['categoria'] == cat]
     grade = ''.join(card(p) for p in lista) or '<p class="vazio">Em breve novos posts por aqui.</p>'
-    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>{nome.upper()}</span></div><section class="sec archive"><div class="topo-cat"><span class="tag">▸ ARQUIVO</span>'
+    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>{nome.upper()}</span></div><section class="sec archive"><div class="topo-cat">'
              f'<h1>{nome}</h1><p>{desc}</p><span class="itens">{len(lista)} {"ITEM" if len(lista) == 1 else "ITENS"}</span></div><div class="grade">{grade}</div></section>')
     return pagina(nome, corpo, desc, f'/categoria/{cat}/', caminho=f'/categoria/{cat}/')
 
@@ -449,7 +449,7 @@ def barra_compartilhar(p):
              ('◉', 'WHATSAPP', f'https://api.whatsapp.com/send?text={t}%20{u}'), ('✈', 'TELEGRAM', f'https://t.me/share/url?url={u}&text={t}'),
              ('◆', 'REDDIT', f'https://www.reddit.com/submit?url={u}&title={t}')]
     bts = ''.join(f'<a href="{l}" target="_blank" rel="noopener"><b>{i}</b>{n}</a>' for i, n, l in redes)
-    return (f'<div class="share-bar"><div class="sb-head">▸ COMPARTILHE ESTA MATÉRIA</div><div class="sb-bts">{bts}'
+    return (f'<div class="share-bar"><div class="sb-head">COMPARTILHE ESTA MATÉRIA</div><div class="sb-bts">{bts}'
             f'<button onclick="navigator.clipboard.writeText(location.href);this.lastChild.textContent=\'COPIADO!\'"><b>⎘</b><span>COPIAR LINK</span></button></div></div>')
 
 def linha_tags(p):
@@ -461,7 +461,7 @@ TOTAL_POSTS = [0]
 def bio_autor():
     return (f'<aside class="author-bio"><div class="ab-av">UC</div><div><div class="ab-kick">SOBRE O AUTOR</div><b>O Último Checkpoint</b>'
             f'<div class="ab-role">Canal e blog · {TOTAL_POSTS[0]} matérias</div><p>Um quarto retrô, uma TV de tubo e muita história de videogame. '
-            f'Reviews, curiosidades e nostalgia dos jogos que marcaram a gente.</p><div class="ab-acoes"><a class="btn" href="/sobre/">SOBRE O CANAL →</a>'
+            f'Reviews, curiosidades e nostalgia dos jogos que marcaram a gente.</p><div class="ab-acoes"><a class="btn" href="/sobre/">SOBRE O CANAL</a>'
             f'<a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">SEGUIR</a></div></div></aside>')
 
 def pagina_post(p, posts):
@@ -470,7 +470,7 @@ def pagina_post(p, posts):
     nome = CATEGORIAS[p['categoria']][0]
     htm, toc = com_ancoras(p['html'])
     indice = ''.join(f'<li><a href="#{a}"><span>{i:02d}</span>{esc(x)}</a></li>' for i, (a, x) in enumerate(toc, 1))
-    lado = f'<aside class="aside-single"><div class="as-head">▸ NESTA MATÉRIA</div><ol class="toc">{indice}</ol></aside>' if len(toc) > 1 else ''
+    lado = f'<aside class="aside-single"><div class="as-head">NESTA MATÉRIA</div><ol class="toc">{indice}</ol></aside>' if len(toc) > 1 else ''
     detalhes = ' · '.join(esc(x) for x in (p.get('console'), p.get('ano'), p.get('dev')) if x and x != 'Vários')
     sobre = 'MAIS DE ' + (esc(p['console']).upper() if mesmo else nome.upper())
     corpo = f'''<div class="breadcrumb"><a href="/">HOME</a> › <a href="/categoria/{p["categoria"]}/">{nome.upper()}</a> › <span>{esc(curto(p["titulo"]))}</span></div>
@@ -479,7 +479,7 @@ def pagina_post(p, posts):
 <div class="meta-bar"><span class="mb-av">UC</span><b>O Último Checkpoint</b><span>{data_br(p["data"])} · {p["min"]} min de leitura{(" · " + detalhes) if detalhes else ""}</span>{selo(p)}</div></div></section>
 <div class="article-wrap"><article class="post"><div class="conteudo">{htm}</div>
 {caixa_nota(p)}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}
-<div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE ▶</a></div>
+<div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE</a></div>
 </article>{lado}</div>
 {secao("LEIA TAMBÉM", rel, f"/console/{slugify(p['console'])}/" if mesmo else f"/categoria/{p['categoria']}/", sobre)}'''
     og = gerar_og(p)
@@ -491,14 +491,14 @@ def pagina_wallpapers():
         n = os.path.basename(f); w, h = Image.open(f).size
         tipo = 'CELULAR' if h > w else 'PC'
         itens.append(f'<div class="wp {"v" if h > w else "h"}"><img src="/wallpapers/{n}" alt="" loading="lazy"><div><span class="tag">{tipo} · {w}×{h}</span><a class="btn cheio" href="/wallpapers/{n}" download>BAIXAR</a></div></div>')
-    corpo = f'<section class="sec"><div class="topo-cat"><span class="tag">GRÁTIS</span><h1>Wallpapers</h1><p>Artes do canal para usar no PC e no celular. Uso pessoal liberado.</p></div><div class="galeria">{"".join(itens)}</div></section>'
+    corpo = f'<section class="sec"><div class="topo-cat"><h1>Wallpapers</h1><p>Artes do canal para usar no PC e no celular. Uso pessoal liberado.</p></div><div class="galeria">{"".join(itens)}</div></section>'
     return pagina('Wallpapers', corpo, 'Wallpapers retrô grátis do canal O Último Checkpoint para PC e celular.', '/wallpapers/', caminho='/wallpapers/')
 
 def pagina_revista():
     ed = '/revista/checkpoint-01'
     tam = os.path.getsize(os.path.join(AQUI, 'static', 'revista', 'checkpoint-01.pdf')) / 1e6
     miolo = ''.join(f'<img src="{ed}-{p}.jpg" alt="Página da revista" loading="lazy" style="width:100%;border-radius:6px">' for p in ('p04', 'p08', 'p12'))
-    corpo = f'''<section class="sec"><div class="topo-cat"><span class="tag">GRÁTIS</span><h1>Revista Checkpoint</h1><p>A revista do canal, no estilo das revistas de videogame dos anos 90. Baixe, leia e compartilhe.</p></div>
+    corpo = f'''<section class="sec"><div class="topo-cat"><h1>Revista Checkpoint</h1><p>A revista do canal, no estilo das revistas de videogame dos anos 90. Baixe, leia e compartilhe.</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
 <a href="{ed}.pdf" style="flex:0 1 340px"><img src="{ed}-capa.jpg" alt="Capa da revista Checkpoint Nº 01" style="width:100%;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.4)"></a>
 <div style="flex:1 1 300px"><span class="tag">Nº 01 · DEZEMBRO 2026 · 24 PÁGINAS</span>
@@ -555,12 +555,12 @@ def consoles(posts):
 
 def pagina_consoles(posts):
     itens = ''.join(f'<a class="lk" href="/console/{slugify(n)}/"><span class="ic">▶</span><span><b>{esc(n)}</b><small>{len(l)} matéria{"s" if len(l) > 1 else ""}</small></span></a>' for n, l in consoles(posts).items())
-    corpo = f'<section class="sec"><div class="topo-cat"><span class="tag">ACERVO</span><h1>Consoles</h1><p>Escolha o videogame e veja tudo o que já saiu sobre ele.</p></div><div class="lista-consoles">{itens}</div></section>'
+    corpo = f'<section class="sec"><div class="topo-cat"><h1>Consoles</h1><p>Escolha o videogame e veja tudo o que já saiu sobre ele.</p></div><div class="lista-consoles">{itens}</div></section>'
     return pagina('Consoles', corpo, 'Reviews e histórias de jogos retrô separados por console: Super Nintendo, Mega Drive, NES e mais.', '/consoles/', caminho='/consoles/')
 
 def pagina_console(nome, lista):
     s = slugify(nome)
-    corpo = f'<section class="sec"><div class="topo-cat"><span class="tag">CONSOLE</span><h1>{esc(nome)}</h1><p>Reviews, histórias e curiosidades de jogos de {esc(nome)}.</p></div><div class="grade">{"".join(card(p) for p in lista)}</div></section>'
+    corpo = f'<section class="sec"><div class="topo-cat"><h1>{esc(nome)}</h1><p>Reviews, histórias e curiosidades de jogos de {esc(nome)}.</p></div><div class="grade">{"".join(card(p) for p in lista)}</div></section>'
     return pagina(nome, corpo, f'Reviews, histórias e curiosidades de jogos de {nome} no O Último Checkpoint.', '/consoles/', caminho=f'/console/{s}/')
 
 def indice_busca(posts):
@@ -580,13 +580,13 @@ q.addEventListener('input',mostra);
 </script>"""
 
 def pagina_busca():
-    corpo = ('<section class="sec"><div class="topo-cat"><span class="tag">BUSCA</span><h1>Buscar no blog</h1>'
+    corpo = ('<section class="sec"><div class="topo-cat"><h1>Buscar no blog</h1>'
              '<input id="q" type="search" placeholder="Nome do jogo, console, assunto..." autofocus></div><div class="grade" id="res"></div></section>' + BUSCA_JS)
     return pagina('Buscar', corpo, 'Busque reviews, dicas e histórias de jogos retrô.', '/busca/', caminho='/busca/')
 
 def pagina_texto(titulo, caminho, html_corpo, desc):
     corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>{titulo.upper()}</span></div><article class="post institucional">'
-             f'<span class="tag">O ÚLTIMO CHECKPOINT</span><h1>{titulo}</h1><div class="conteudo">{html_corpo}</div></article>')
+             f'<h1>{titulo}</h1><div class="conteudo">{html_corpo}</div></article>')
     return pagina(titulo, corpo, desc, caminho, caminho=caminho)
 
 def paginas_institucionais():
@@ -642,7 +642,7 @@ def pagina_calendario(posts=()):
             itens = ''.join((f'<a class="ce {"jogo" if t == "JOGO" else "retro"}" href="/post/{mt["slug"]}/">{esc(x)}</a>' if mt else f'<span class="ce {"jogo" if t == "JOGO" else "retro"}">{esc(x)}</span>') for t, x, _, _, mt in ev.get(dia, []))
             cls = ' hoje' if (ano, mes, dia) == (hoje.year, hoje.month, hoje.day) else (' passado' if (ano, mes, dia) < (hoje.year, hoje.month, hoje.day) else '')
             cel += f'<div class="cd{cls}"><b>{dia}</b>{itens}</div>'
-        lista = ''.join(f'<li class="{"retro" if t != "JOGO" else "jogo"}"><span class="cl-data">{dia:02d}/{mes:02d}</span><span class="tag">{t}</span><div><b>{esc(x)}</b><small>{esc(p)}{" · " + esc(tp) if tp else ""}</small></div>{f'<a class="btn cl-ler" href="/post/{mt["slug"]}/">LEIA A MATÉRIA ▶</a>' if mt else ''}</li>'
+        lista = ''.join(f'<li class="{"retro" if t != "JOGO" else "jogo"}"><span class="cl-data">{dia:02d}/{mes:02d}</span><span class="tag">{t}</span><div><b>{esc(x)}</b><small>{esc(p)}{" · " + esc(tp) if tp else ""}</small></div>{f'<a class="btn cl-ler" href="/post/{mt["slug"]}/">LEIA A MATÉRIA</a>' if mt else ''}</li>'
                         for dia in sorted(ev) for t, x, p, tp, mt in ev[dia])
         if k == 0:
             aniv = [(dia, x, p, mt) for dia in sorted(ev) for t, x, p, _, mt in ev[dia] if t != 'JOGO']
@@ -650,12 +650,12 @@ def pagina_calendario(posts=()):
                 blocos.append('<section class="sec cal"><div class="cab"><h2>🎂 ANIVERSARIANTES DE ' + MESES[mes - 1].upper() + '</h2>'
                               f'<span class="mais">{len(aniv)} DATAS</span></div><ul class="cal-lista">'
                               + ''.join(f'<li class="retro{" hoje" if dia == hoje.day else ""}"><span class="cl-data">{dia:02d}/{mes:02d}</span><span class="tag">{esc(p.split(" (")[0].upper())}</span><div><b>{esc(x)}</b><small>{"É HOJE! · " if dia == hoje.day else ""}{esc(p)}</small></div>'
-                                        + (f'<a class="btn cl-ler" href="/post/{mt["slug"]}/">LEIA A MATÉRIA ▶</a>' if mt else '') + '</li>' for dia, x, p, mt in aniv)
+                                        + (f'<a class="btn cl-ler" href="/post/{mt["slug"]}/">LEIA A MATÉRIA</a>' if mt else '') + '</li>' for dia, x, p, mt in aniv)
                               + '</ul></section>')
         blocos.append(f'''<section class="sec cal"><div class="cab"><h2>{MESES[mes - 1].upper()} DE {ano}</h2><span class="mais">{len([1 for v in ev.values() for e in v if e[0] == "JOGO"])} LANÇAMENTOS</span></div>
 <div class="cal-grid"><div class="cs">DOM</div><div class="cs">SEG</div><div class="cs">TER</div><div class="cs">QUA</div><div class="cs">QUI</div><div class="cs">SEX</div><div class="cs">SÁB</div>{cel}</div>
 <ul class="cal-lista">{lista or '<li>Nenhum evento cadastrado.</li>'}</ul></section>''')
-    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>CALENDÁRIO GAMER</span></div><div class="topo-cat"><span class="tag">▸ AGENDA</span><h1>Calendário gamer</h1>'
+    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>CALENDÁRIO GAMER</span></div><div class="topo-cat"><h1>Calendário gamer</h1>'
              f'<p>Os lançamentos de jogos do mês e as datas que marcaram a história dos videogames. <span class="leg jogo">JOGO</span> lançamento · <span class="leg retro">RETRÔ</span> aniversário.</p></div>'
              + ''.join(blocos) + f'<p class="fonte">{esc(d["fonte"])}</p>')
     return pagina('Calendário gamer', corpo, 'Calendário de lançamentos de jogos e aniversários dos clássicos dos videogames.', '/calendario-gamer/', caminho='/calendario-gamer/')
@@ -748,9 +748,9 @@ def pagina_ranking(posts):
     por_console = {}
     for p in com_nota:
         if p.get('console'): por_console.setdefault(p['console'], []).append(p)
-    blocos = ''.join(f'<section class="sec"><div class="cab"><h2>TOP {esc(c.upper())}</h2><a class="mais" href="/console/{slugify(c)}/">{len(ps)} JOGOS ▶</a></div><div class="rk-lista">{lista(ps[:10])}</div></section>'
+    blocos = ''.join(f'<section class="sec"><div class="cab"><h2>TOP {esc(c.upper())}</h2><a class="mais" href="/console/{slugify(c)}/">{len(ps)} JOGOS</a></div><div class="rk-lista">{lista(ps[:10])}</div></section>'
                      for c, ps in sorted(por_console.items(), key=lambda kv: -len(kv[1])) if len(ps) >= 2)
-    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>RANKING</span></div><div class="topo-cat"><span class="tag">▸ RANKING</span><h1>Os melhores jogos retrô</h1>'
+    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>RANKING</span></div><div class="topo-cat"><h1>Os melhores jogos retrô</h1>'
              f'<p>Todos os jogos que já analisamos, do maior para o menor, pela nota das nossas reviews. A lista cresce a cada review nova.</p><span class="itens">{len(com_nota)} JOGOS AVALIADOS</span></div>'
              f'<section class="sec"><div class="cab"><h2>RANKING GERAL</h2></div><div class="rk-lista">{lista(com_nota)}</div></section>{blocos}')
     return pagina('Ranking: os melhores jogos retrô', corpo, 'Ranking dos melhores jogos retrô pelas notas das reviews do O Último Checkpoint.', '/melhores/', caminho='/melhores/')
@@ -759,7 +759,7 @@ def pagina_ranking(posts):
 def pagina_404(posts):
     corpo = ('<section class="sec erro"><div class="topo-cat"><span class="tag">ERRO 404</span><h1>GAME OVER</h1>'
              '<p>Essa página não existe (ou mudou de endereço). Mas o jogo continua: tente a busca ou volte para o início.</p>'
-             '<p><a class="btn cheio" href="/">CONTINUAR ▶</a> <a class="btn" href="/busca/">BUSCAR</a></p></div></section>'
+             '<p><a class="btn cheio" href="/">CONTINUAR</a> <a class="btn" href="/busca/">BUSCAR</a></p></div></section>'
              + secao('MATÉRIAS RECENTES', [p for p in posts if p['categoria'] != 'dicas'][:4]))
     return pagina('Página não encontrada', corpo)
 
@@ -771,14 +771,14 @@ def bloco_shorts():
     retro = [v for v in YT_SHORTS if not re.search(r'alanzoka|gta', v['titulo'], re.I)][:5]
     if not retro: return ''
     itens = ''.join(f'<a class="sh" href="https://www.youtube.com/shorts/{v["id"]}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="{esc(v["titulo"])}" loading="lazy"></a>' for v in retro)
-    return (f'<section class="sec shorts"><div class="cab"><h2>ÚLTIMOS SHORTS</h2><span class="mais">INSTAGRAM · TIKTOK · YOUTUBE</span></div>'
+    return (f'<section class="sec shorts"><div class="cab"><h2>ÚLTIMOS SHORTS</h2></div>'
             f'<div class="faixa">{itens}</div><div class="acoes-sh"><a class="btn cheio" href="{INSTAGRAM}" target="_blank" rel="noopener">SEGUIR NO INSTAGRAM</a>'
             f'<a class="btn" href="{YOUTUBE}/shorts" target="_blank" rel="noopener">VER TODOS NO YOUTUBE</a></div></section>')
 
 def bloco_afiliado():
-    return (f'<section class="sec afil"><div><span class="tag">ECONOMIZE</span><h2>Jogos com <em>desconto</em></h2>'
+    return (f'<section class="sec afil"><div><h2>Jogos com <em>desconto</em></h2>'
             f'<p>Compre suas chaves de jogos na Instant Gaming com preço menor que nas lojas oficiais. Comprando pelo nosso link, você ajuda o canal sem pagar nada a mais.</p>'
-            f'<a class="btn cheio ler" href="{AFILIADO}" target="_blank" rel="sponsored noopener">VER OFERTAS ▶</a><small>Link de afiliado.</small></div></section>')
+            f'<a class="btn cheio ler" href="{AFILIADO}" target="_blank" rel="sponsored noopener">VER OFERTAS</a><small>Link de afiliado.</small></div></section>')
 
 def carregar_videos():
     """Vídeos longos do canal (sem Shorts), pelo feed RSS do YouTube; guarda cópia para builds sem internet."""
@@ -811,7 +811,7 @@ def pagina_videos(videos):
                 f'<h2 class="vtit">{esc(d["titulo"])}</h2><small>{data_br(d["data"])}</small>')
     grade = ''.join(f'<a class="card" href="https://www.youtube.com/watch?v={v["id"]}" target="_blank" rel="noopener"><div class="img"><img src="https://i.ytimg.com/vi/{v["id"]}/hqdefault.jpg" alt="" loading="lazy"></div>'
                     f'<div class="txt"><span class="tag">VÍDEO</span><h3>{esc(v["titulo"])}</h3><small>{data_br(v["data"])}</small></div></a>' for v in videos[1:])
-    corpo = (f'<section class="sec"><div class="topo-cat"><span class="tag">YOUTUBE</span><h1>Vídeos do canal</h1><p>O vídeo mais recente e os anteriores. A página se atualiza sozinha quando sai vídeo novo.</p></div>{destaque}</section>'
+    corpo = (f'<section class="sec"><div class="topo-cat"><h1>Vídeos do canal</h1><p>O vídeo mais recente e os anteriores. A página se atualiza sozinha quando sai vídeo novo.</p></div>{destaque}</section>'
              + (f'<section class="sec"><div class="cab"><h2>ANTERIORES</h2></div><div class="grade">{grade}</div></section>' if grade else ''))
     return pagina('Vídeos', corpo, 'Vídeos do canal O Último Checkpoint: documentários, listas e histórias de jogos retrô.', '/videos/', caminho='/videos/')
 

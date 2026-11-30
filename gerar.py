@@ -14,6 +14,8 @@ SAIDA = os.path.join(AQUI, 'publico')
 SHORTS = os.path.join(BLOG, '..', 'shorts-gameplay', 'saida')
 SITE = 'https://www.oultimocheckpoint.com.br'
 YOUTUBE = 'https://www.youtube.com/@o_ultimocheckpoint'
+ADSENSE = ''  # ID do AdSense, ex.: 'ca-pub-1234567890123456'. Vazio = sem anúncios.
+ADS_HEAD = (f'<meta name="google-adsense-account" content="{ADSENSE}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>' if ADSENSE else '')
 
 CATEGORIAS = {
     'review': ('Review', 'Análises de clássicos com ficha técnica, história e nota.'),
@@ -241,7 +243,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="O Último Checkpoint" href="/rss.xml">
-<!-- gerado em {date.today().isoformat()} --><link rel="icon" href="/img/favicon.png"><style>{CSS}</style></head><body>
+<!-- gerado em {date.today().isoformat()} --><link rel="icon" href="/img/favicon.png">{ADS_HEAD}<style>{CSS}</style></head><body>
 <header><div class="wrap top"><a class="logo" href="/"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></a>
 <div class="acoes"><a class="btn busca" href="/busca/" aria-label="Buscar">⌕ BUSCAR</a><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE</a></div></div>
 <div class="wrap"><nav>{menu}</nav></div></header>
@@ -546,7 +548,7 @@ body.links{background:var(--bg) url(/img/quarto.jpg) center/cover fixed}
 <title>Links | O Último Checkpoint</title><meta name="description" content="Todos os links do O Último Checkpoint: YouTube, TikTok, Instagram, Facebook e blog.">
 <meta property="og:title" content="O Último Checkpoint — links"><meta property="og:image" content="{SITE}/img/quarto.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="icon" href="/img/favicon.png"><style>{css}</style></head><body class="links"><div class="lkwrap">
+<link rel="icon" href="/img/favicon.png">{ADS_HEAD}<style>{css}</style></head><body class="links"><div class="lkwrap">
 <a class="logo" href="/"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></a><p class="sub">Jogos retrô, nostalgia e histórias dos games. Salve o seu jogo!</p>
 {botoes}<footer>oultimocheckpoint.com.br</footer></div>{CONSENTIMENTO}</body></html>'''
 
@@ -921,6 +923,7 @@ def main():
     if os.path.exists(curtos):
         for nome, destino in json.load(open(curtos, encoding='utf8')).items():
             red.append(f'/r/{nome} {destino} 302')
+    if ADSENSE: escrever('ads.txt', f'google.com, {ADSENSE.replace("ca-", "")}, DIRECT, f08c47fec0942fa0' + chr(10))
     escrever('_redirects', '\n'.join(red) + '\n')
     para_webp()
     print(len(posts), 'posts gerados em', SAIDA)

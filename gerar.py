@@ -223,6 +223,11 @@ c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
 # ---------- layout ----------
 CSS = open(os.path.join(AQUI, 'estilo.css'), encoding='utf8').read()
 
+def curto(t):
+    """Título para mostrar na página: sem o sufixo de SEO e sem o console repetido. O <title> continua completo."""
+    t = re.sub(r'\s+-\s+Análise Retrô.*$', '', t)
+    return t.replace('Super Nintendo (SNES)', 'SNES').replace('Nintendo (NES)', 'NES')
+
 def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho='/', extra_head='', og_tipo='website'):
     menu = ''.join(f'<a href="{u}"{" class=on" if u == ativo else ""}>{n}</a>' for n, u in MENU)
     titulo_full = f'{titulo} | O Último Checkpoint' if titulo else 'O Último Checkpoint — jogos retrô, reviews e dicas'
@@ -234,14 +239,14 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <meta property="og:title" content="{esc(titulo_full)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:type" content="{og_tipo}"><meta name="twitter:card" content="summary_large_image">{extra_head}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="alternate" type="application/rss+xml" title="O Último Checkpoint" href="/rss.xml">
 <!-- gerado em {date.today().isoformat()} --><link rel="icon" href="/img/favicon.png"><style>{CSS}</style></head><body>
-<header><div class="wrap top"><a class="logo" href="/">O ULTIMO <span>CHECKPOINT</span></a>
+<header><div class="wrap top"><a class="logo" href="/"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></a>
 <div class="acoes"><a class="btn busca" href="/busca/" aria-label="Buscar">⌕ BUSCAR</a><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE ▶</a></div></div>
 <div class="wrap"><nav>{menu}</nav></div></header>
 <main class="wrap">{corpo}</main>
-<footer><div class="wrap rod"><div><div class="logo">O ULTIMO <span>CHECKPOINT</span></div>
+<footer><div class="wrap rod"><div><div class="logo"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></div>
 <p>Salve o seu jogo e até a próxima viagem no tempo.</p></div>
 <div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/revista/">Revista</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
@@ -258,7 +263,7 @@ def ficha_curta(p):
 def card(p, vertical=False):
     nome = CATEGORIAS[p['categoria']][0]
     return f'''<a class="card" href="/post/{p["slug"]}/"><div class="img"><img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy"></div>
-<div class="txt"><span class="tag">{nome.upper()}</span><h3>{esc(p["titulo"])}</h3><small>{data_br(p["data"])} · {p["min"]} min de leitura</small></div>{selo(p)}</a>'''
+<div class="txt"><span class="tag">{nome.upper()}</span><h3>{esc(curto(p["titulo"]))}</h3><small>{data_br(p["data"])} · {p["min"]} min de leitura</small></div>{selo(p)}</a>'''
 
 def ticker(posts):
     itens = ' ★ '.join(esc(p['titulo'].upper()) for p in posts[:6])
@@ -277,7 +282,7 @@ def bloco_youtube():
 
 def carrossel(destaques):
     slides = ''.join(f'''<a class="slide{" on" if i == 0 else ""}" href="/post/{p["slug"]}/"><img src="{p["capa"] or "/img/quarto.jpg"}" alt=""{"" if i == 0 else " loading=lazy"}>
-<div class="sobre"><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span> <small>{data_br(p["data"])} · {p["min"]} min</small><h1>{esc(p["titulo"])}</h1>
+<div class="sobre"><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span> <small>{data_br(p["data"])} · {p["min"]} min</small><h1>{esc(curto(p["titulo"]))}</h1>
 <p>{esc(p["resumo"][:170])}</p></div></a>''' for i, p in enumerate(destaques))
     n = len(destaques)
     return f'''<section class="hero-slider"><div class="slides">{slides}</div><div class="hs-cont"><b>01</b> / {n:02d}</div>
@@ -290,9 +295,9 @@ def mosaico(posts):
     if len(posts) < 3: return ''
     g, resto = posts[0], posts[1:5]
     grande = f'''<a class="mo-g" href="/post/{g["slug"]}/"><img src="{g["capa"]}" alt="" loading="lazy"><div class="sobre"><span class="tag">{CATEGORIAS[g["categoria"]][0].upper()}</span>
-<h3>{esc(g["titulo"])}</h3><small>{data_br(g["data"])}</small></div>{selo(g)}</a>'''
+<h3>{esc(curto(g["titulo"]))}</h3><small>{data_br(g["data"])}</small></div>{selo(g)}</a>'''
     peq = ''.join(f'''<a class="mo-p" href="/post/{p["slug"]}/"><img src="{p["capa"]}" alt="" loading="lazy"><div class="sobre"><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span>
-<h3>{esc(p["titulo"])}</h3></div>{selo(p)}</a>''' for p in resto)
+<h3>{esc(curto(p["titulo"]))}</h3></div>{selo(p)}</a>''' for p in resto)
     return f'<section class="sec mosaic"><div class="cab"><h2>DESTAQUES</h2><span class="mais">ESCOLHA DO EDITOR</span></div><div class="mo-grade">{grande}<div class="mo-lado">{peq}</div></div></section>'
 
 TIKTOK = 'https://www.tiktok.com/@oultimocheckpoint_'
@@ -313,7 +318,7 @@ def lista_recentes(posts, total):
     linhas = ''.join(f'''<a class="rec{' oculto' if i >= 8 else ''}" href="/post/{p["slug"]}/"><div class="rec-data">{p["data"][8:10]}/{p["data"][5:7]}</div>
 <div class="rec-img"><img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy"></div>
 <div class="rec-txt"><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span> <small>{p["min"]} min de leitura</small>
-<h3>{titulo_destacado(p["titulo"])}</h3><p>{esc(p["resumo"][:150])}</p></div>{selo(p)}</a>''' for i, p in enumerate(posts))
+<h3>{titulo_destacado(curto(p["titulo"]))}</h3><p>{esc(p["resumo"][:150])}</p></div>{selo(p)}</a>''' for i, p in enumerate(posts))
     botao = '<button class="btn mais-rec">CARREGAR MAIS ▼</button>' if len(posts) > 8 else ''
     js = ('<script>(function(){var b=document.querySelector(".mais-rec");if(!b)return;b.onclick=function(){'
           'var o=document.querySelectorAll(".rec.oculto");for(var i=0;i<8&&i<o.length;i++)o[i].classList.remove("oculto");'
@@ -325,7 +330,7 @@ def lateral(posts):
     from datetime import datetime, timezone, timedelta
     revs = [p for p in posts if p['categoria'] == 'review' and p.get('nota')][:5]
     r = ''.join(f'''<a class="lt-rev" href="/post/{p["slug"]}/"><img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy">
-<span><b>{esc(p["titulo"])}</b><small>{esc(p.get("console") or "")}</small></span><em>{esc(p["nota"])}</em></a>''' for p in revs)
+<span><b>{esc(curto(p["titulo"]))}</b><small>{esc(p.get("console") or "")}</small></span><em>{esc(p["nota"])}</em></a>''' for p in revs)
     hoje = datetime.now(timezone(timedelta(hours=-3))).date().isoformat()
     cal = json.load(open(os.path.join(AQUI, 'conteudo', 'calendario.json'), encoding='utf8'))
     prox = [l for l in cal['lancamentos'] if l[0] >= hoje][:5]
@@ -468,9 +473,9 @@ def pagina_post(p, posts):
     lado = f'<aside class="aside-single"><div class="as-head">▸ NESTA MATÉRIA</div><ol class="toc">{indice}</ol></aside>' if len(toc) > 1 else ''
     detalhes = ' · '.join(esc(x) for x in (p.get('console'), p.get('ano'), p.get('dev')) if x and x != 'Vários')
     sobre = 'MAIS DE ' + (esc(p['console']).upper() if mesmo else nome.upper())
-    corpo = f'''<div class="breadcrumb"><a href="/">HOME</a> › <a href="/categoria/{p["categoria"]}/">{nome.upper()}</a> › <span>{esc(p["titulo"])}</span></div>
+    corpo = f'''<div class="breadcrumb"><a href="/">HOME</a> › <a href="/categoria/{p["categoria"]}/">{nome.upper()}</a> › <span>{esc(curto(p["titulo"]))}</span></div>
 <section class="article-hero"><div class="ah-media">{video_ou_capa(p)}<a class="tag ah-tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a></div>
-<div class="ah-txt"><span class="ah-cat">{link_console(p) or nome.upper()}</span><h1>{esc(p["titulo"])}</h1>
+<div class="ah-txt"><span class="ah-cat">{link_console(p) or nome.upper()}</span><h1>{esc(curto(p["titulo"]))}</h1>
 <div class="meta-bar"><span class="mb-av">UC</span><b>O Último Checkpoint</b><span>{data_br(p["data"])} · {p["min"]} min de leitura{(" · " + detalhes) if detalhes else ""}</span>{selo(p)}</div></div></section>
 <div class="article-wrap"><article class="post"><div class="conteudo">{htm}</div>
 {caixa_nota(p)}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}
@@ -520,12 +525,12 @@ def pagina_links(posts):
     css = CSS + """
 body.links{background:var(--bg) url(/img/quarto.jpg) center/cover fixed}
 .lkwrap{max-width:460px;margin:0 auto;padding:44px 18px;min-height:100vh;background:rgba(14,13,18,.86)}
-.lkwrap .logo{display:block;text-align:center;font-size:18px;line-height:1.6;margin:10px 0 6px}
+.lkwrap .logo{justify-content:center;font-size:30px;margin:10px 0 14px}.lkwrap .logo img{width:56px;height:56px}
 .lkwrap p.sub{text-align:center;color:var(--sub);margin-bottom:26px}
 .lk{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid #2b2733;border-radius:10px;padding:14px 16px;margin-bottom:12px;transition:.15s}
 .lk:hover{border-color:var(--ambar);transform:translateY(-2px)}
 .lk .ic{width:42px;height:42px;flex:none;border-radius:8px;background:var(--ambar);color:#111;display:grid;place-items:center;font-weight:700;font-size:18px}
-.lk b{display:block;font-family:'Press Start 2P';font-size:10px;margin-bottom:6px}
+.lk b{display:block;font-family:var(--pix);font-size:16px;margin-bottom:6px}
 .lk small{color:var(--sub);font-size:14px;font-family:Inter,sans-serif;line-height:1.35;display:block}
 .lkwrap p.sub{font-family:Inter,sans-serif;font-size:14px}
 .lk.destaque{border-color:var(--ciano)} .lk.destaque .ic{background:var(--ciano)}
@@ -534,9 +539,9 @@ body.links{background:var(--bg) url(/img/quarto.jpg) center/cover fixed}
     return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Links | O Último Checkpoint</title><meta name="description" content="Todos os links do O Último Checkpoint: YouTube, TikTok, Instagram, Facebook e blog.">
 <meta property="og:title" content="O Último Checkpoint — links"><meta property="og:image" content="{SITE}/img/quarto.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="/img/favicon.png"><style>{css}</style></head><body class="links"><div class="lkwrap">
-<a class="logo" href="/">O ULTIMO <span>CHECKPOINT</span></a><p class="sub">Jogos retrô, nostalgia e histórias dos games. Salve o seu jogo!</p>
+<a class="logo" href="/"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></a><p class="sub">Jogos retrô, nostalgia e histórias dos games. Salve o seu jogo!</p>
 {botoes}<footer>oultimocheckpoint.com.br</footer></div>{CONSENTIMENTO}</body></html>'''
 
 def link_console(p):

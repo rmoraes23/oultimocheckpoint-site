@@ -243,7 +243,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap rod"><div><div class="logo">O ULTIMO <span>CHECKPOINT</span></div>
 <p>Salve o seu jogo e até a próxima viagem no tempo.</p></div>
-<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
+<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/revista/">Revista</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
 {CONSENTIMENTO}</body></html>'''
 
@@ -488,6 +488,20 @@ def pagina_wallpapers():
         itens.append(f'<div class="wp {"v" if h > w else "h"}"><img src="/wallpapers/{n}" alt="" loading="lazy"><div><span class="tag">{tipo} · {w}×{h}</span><a class="btn cheio" href="/wallpapers/{n}" download>BAIXAR</a></div></div>')
     corpo = f'<section class="sec"><div class="topo-cat"><span class="tag">GRÁTIS</span><h1>Wallpapers</h1><p>Artes do canal para usar no PC e no celular. Uso pessoal liberado.</p></div><div class="galeria">{"".join(itens)}</div></section>'
     return pagina('Wallpapers', corpo, 'Wallpapers retrô grátis do canal O Último Checkpoint para PC e celular.', '/wallpapers/', caminho='/wallpapers/')
+
+def pagina_revista():
+    ed = '/revista/checkpoint-01'
+    tam = os.path.getsize(os.path.join(AQUI, 'static', 'revista', 'checkpoint-01.pdf')) / 1e6
+    miolo = ''.join(f'<img src="{ed}-{p}.jpg" alt="Página da revista" loading="lazy" style="width:100%;border-radius:6px">' for p in ('p04', 'p08', 'p12'))
+    corpo = f'''<section class="sec"><div class="topo-cat"><span class="tag">GRÁTIS</span><h1>Revista Checkpoint</h1><p>A revista do canal, no estilo das revistas de videogame dos anos 90. Baixe, leia e compartilhe.</p></div>
+<div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
+<a href="{ed}.pdf" style="flex:0 1 340px"><img src="{ed}-capa.jpg" alt="Capa da revista Checkpoint Nº 01" style="width:100%;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.4)"></a>
+<div style="flex:1 1 300px"><span class="tag">Nº 01 · DEZEMBRO 2026 · 24 PÁGINAS</span>
+<h2>Horizon, os truques impossíveis do SNES e os jogos mais longos</h2>
+<ul><li>Horizon: o fim do mundo que parece real demais</li><li>SNES: 7 jogos que pareciam impossíveis no console</li><li>Ranking: os jogos de SNES que mais demoram pra zerar</li><li>Zelda: A Link to the Past — história e análise</li><li>Seu save sumiu? A bateria dos cartuchos</li><li>Versus, calendário de dezembro, quiz e pôster</li></ul>
+<p><a class="btn cheio" href="{ed}.pdf" download>BAIXAR PDF ({tam:.0f} MB)</a> <a class="btn" href="{ed}.pdf" target="_blank">LER NO NAVEGADOR</a></p></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px">{miolo}</div></section>'''
+    return pagina('Revista Checkpoint', corpo, 'Revista Checkpoint Nº 01 grátis em PDF: Horizon, truques do SNES, ranking de jogos longos e Zelda.', '/revista/', og_img=f'{ed}-capa.jpg', caminho='/revista/')
 
 REDES = [
     ('▶', 'YouTube', 'Vídeos e documentários retrô', YOUTUBE),
@@ -825,7 +839,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def checar_links():
@@ -870,6 +884,7 @@ def main():
     for c in CATEGORIAS: escrever(f'/categoria/{c}/', pagina_categoria(c, posts))
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))
     escrever('/wallpapers/', pagina_wallpapers())
+    escrever('/revista/', pagina_revista())
     escrever('/links/', pagina_links(posts))
     ids = {v['id'] for v in videos}
     videos += [{'id': p['youtube'], 'titulo': p['titulo'], 'data': p['data'][:10]} for p in posts if p.get('youtube') and p['youtube'] not in ids]

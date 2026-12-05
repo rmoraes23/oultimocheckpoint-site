@@ -11,7 +11,7 @@ Marca a pasta do jogo como " - postado" com: python ferramentas/acervo.py marcar
 import os, sys, re
 from PIL import Image
 
-ACERVO = os.path.expanduser(r'~/OneDrive/Projetos Python/BAIXATUDO_v3.0_LINKS/BLOG_ULTIMO_CHECKPOINT/workspace/acervo_consoles')
+ACERVO = os.environ.get("ACERVO_CONSOLES", r"D:\AutoVideoStudio\acervo_consoles")
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESTINO = os.path.join(SITE, 'static', 'images', 'posts')
 TIPOS = ['boxart', 'box_3d', 'cartucho', 'titulo_screen', 'gameplay_01', 'gameplay_02', 'logo_wheel']

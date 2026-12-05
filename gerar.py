@@ -287,11 +287,16 @@ def carrossel(destaques):
 <div class="sobre"><span class="tag">{CATEGORIAS[p["categoria"]][0].upper()}</span> <small>{data_br(p["data"])} · {p["min"]} min</small><h1>{esc(curto(p["titulo"]))}</h1>
 <p>{esc(p["resumo"][:170])}</p></div></a>''' for i, p in enumerate(destaques))
     n = len(destaques)
+    dots = ''.join(f'<button class="hs-dot{" on" if i == 0 else ""}" data-i="{i}" aria-label="Ir para o slide {i + 1}"></button>' for i in range(n))
     return f'''<section class="hero-slider"><div class="slides">{slides}</div><div class="hs-cont"><b>01</b> / {n:02d}</div>
+<div class="hs-dots">{dots}</div>
 <button class="hs-ant" aria-label="Anterior">‹</button><button class="hs-prox" aria-label="Próximo">›</button></section>
-<script>(function(){{var s=document.querySelectorAll('.slide'),c=document.querySelector('.hs-cont b'),i=0,t;
-function vai(k){{s[i].classList.remove('on');i=(k+s.length)%s.length;s[i].classList.add('on');c.textContent=String(i+1).padStart(2,'0');clearInterval(t);t=setInterval(function(){{vai(i+1)}},7000)}}
-document.querySelector('.hs-ant').onclick=function(){{vai(i-1)}};document.querySelector('.hs-prox').onclick=function(){{vai(i+1)}};t=setInterval(function(){{vai(i+1)}},7000)}})();</script>'''
+<script>(function(){{var s=document.querySelectorAll('.slide'),c=document.querySelector('.hs-cont b'),d=document.querySelectorAll('.hs-dot'),sl=document.querySelector('.hero-slider'),i=0,t;
+function vai(k){{s[i].classList.remove('on');d[i].classList.remove('on');i=(k+s.length)%s.length;s[i].classList.add('on');d[i].classList.add('on');c.textContent=String(i+1).padStart(2,'0');reinicia()}}
+function reinicia(){{clearInterval(t);t=setInterval(function(){{vai(i+1)}},7000)}}
+document.querySelector('.hs-ant').onclick=function(){{vai(i-1)}};document.querySelector('.hs-prox').onclick=function(){{vai(i+1)}};
+d.forEach(function(b,j){{b.onclick=function(){{vai(j)}}}});
+sl.addEventListener('mouseenter',function(){{clearInterval(t)}});sl.addEventListener('mouseleave',reinicia);reinicia()}})();</script>'''
 
 def mosaico(posts):
     if len(posts) < 3: return ''
@@ -328,6 +333,16 @@ def lista_recentes(posts, total):
     return (f'<div class="cab"><h2>MATÉRIAS RECENTES</h2><span class="mais">{total} PUBLICADAS</span></div>'
             f'<div class="rec-lista">{linhas}</div>{botao}{js}')
 
+def form_newsletter():
+    # TODO: plugar provedor de newsletter (ex.: Buttondown ou Mailchimp) — action="#" é placeholder e não envia nada
+    return ('<!-- TODO: plugar provedor de newsletter (ex.: Buttondown ou Mailchimp) — action="#" é placeholder e não envia nada -->'
+            '<form class="nl-form" action="#" method="post"><input type="email" name="email" placeholder="Seu melhor e-mail" required aria-label="Seu e-mail">'
+            '<button class="btn cheio" type="submit">ASSINAR</button></form>')
+
+SCRIPT_PROGRESSO = ('<div id="progresso-leitura"></div><script>(function(){var b=document.getElementById("progresso-leitura");'
+                    'function u(){var h=document.documentElement,s=h.scrollTop,m=h.scrollHeight-h.clientHeight;'
+                    'b.style.width=(m>0?100*s/m:0)+"%"}addEventListener("scroll",u,{passive:true});u()})();</script>')
+
 def lateral(posts):
     from datetime import datetime, timezone, timedelta
     revs = [p for p in posts if p['categoria'] == 'review' and p.get('nota')][:5]
@@ -342,7 +357,8 @@ def lateral(posts):
     return (f'<aside class="lateral"><div class="lt-box"><div class="lt-cab">REVIEWS <a href="/categoria/review/">VER TODAS</a></div>{r}</div>'
             f'<div class="lt-box"><div class="lt-cab">PRÓXIMOS LANÇAMENTOS</div><ul class="lt-lanc">{lanc}</ul>'
             f'<a class="btn lt-btn" href="/calendario-gamer/">CALENDÁRIO COMPLETO</a></div>'
-            f'<div class="lt-box"><div class="lt-cab">COMUNIDADE</div><div class="lt-redes">{com}</div></div></aside>')
+            f'<div class="lt-box"><div class="lt-cab">COMUNIDADE</div><div class="lt-redes">{com}</div></div>'
+            f'<div class="lt-box"><div class="lt-cab">NEWSLETTER</div><p>Receba as matérias por e-mail. Sem spam.</p>{form_newsletter()}</div></aside>')
 
 def bloco_instagram(posts):
     no_ar = {p['slug'] for p in posts}
@@ -395,12 +411,12 @@ def home(posts):
     notas = sorted([p for p in posts if p.get('nota') and p not in destaques], key=lambda p: (p['nota'].rstrip('+-'), -len(p['nota']), p['data']))
     por = lambda c, n=4: [p for p in posts if p['categoria'] == c][:n]
     pool = notas + [p for p in materias[5:] if p not in notas]
-    corpo = (ticker(posts) + carrossel(destaques) + hoje_na_historia(posts) + mosaico(pool[:5])
+    corpo = (ticker(posts) + carrossel(destaques) + hoje_na_historia(posts) + mosaico(pool[:5]) + bloco_shorts()
              + '<section class="sec rec-wrap"><div>' + lista_recentes([p for p in materias if p not in destaques and p not in pool[:5]][:32], len(posts))
              + '</div>' + lateral(posts) + '</section>' + bloco_revista_home()
              + secao('DICAS', por('dicas'), '/categoria/dicas/')
              + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/')
-             + bloco_quiz_home() + bloco_instagram(posts) + bloco_shorts() + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
+             + bloco_quiz_home() + bloco_instagram(posts) + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
     return pagina('', corpo, extra_head=LD_SITE)
 
 def bloco_revista_home():
@@ -481,13 +497,14 @@ def pagina_post(p, posts):
     lado = f'<aside class="aside-single"><div class="as-head">NESTA MATÉRIA</div><ol class="toc">{indice}</ol></aside>' if len(toc) > 1 else ''
     detalhes = ' · '.join(esc(x) for x in (p.get('console'), p.get('ano'), p.get('dev')) if x and x != 'Vários')
     sobre = 'MAIS DE ' + (esc(p['console']).upper() if mesmo else nome.upper())
-    corpo = f'''<div class="breadcrumb"><a href="/">HOME</a> › <a href="/categoria/{p["categoria"]}/">{nome.upper()}</a> › <span>{esc(curto(p["titulo"]))}</span></div>
+    corpo = SCRIPT_PROGRESSO + f'''<div class="breadcrumb"><a href="/">HOME</a> › <a href="/categoria/{p["categoria"]}/">{nome.upper()}</a> › <span>{esc(curto(p["titulo"]))}</span></div>
 <section class="article-hero"><div class="ah-media">{video_ou_capa(p)}<a class="tag ah-tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a></div>
 <div class="ah-txt"><span class="ah-cat">{link_console(p) or nome.upper()}</span><h1>{esc(curto(p["titulo"]))}</h1>
 <div class="meta-bar"><span class="mb-av">UC</span><b>O Último Checkpoint</b><span>{data_br(p["data"])} · {p["min"]} min de leitura{(" · " + detalhes) if detalhes else ""}</span>{selo(p)}</div></div></section>
 <div class="article-wrap"><article class="post"><div class="conteudo">{htm}</div>
 {caixa_nota(p)}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE</a></div>
+<div class="nl-post"><h3>Receba as matérias por e-mail</h3><p>As novidades do blog, direto na sua caixa de entrada. Sem spam.</p>{form_newsletter()}</div>
 </article>{lado}</div>
 {secao("LEIA TAMBÉM", rel, f"/console/{slugify(p['console'])}/" if mesmo else f"/categoria/{p['categoria']}/", sobre)}'''
     og = gerar_og(p)

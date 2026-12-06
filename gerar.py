@@ -123,6 +123,12 @@ def markdown(md):
             out.append(f'<li>{_inline(m.group(2))}</li>'); continue
         if s.startswith('>'):
             fecha(); out.append(f'<blockquote>{_inline(s.lstrip("> "))}</blockquote>'); continue
+        m = re.match(r'^!\[([^\]]*)\]\(([^)\s]+)\)$', s)
+        if m:
+            fecha(); alt, src = m.group(1), m.group(2)
+            fig = f'<figure><img src="{src}" alt="{esc(alt)}" loading="lazy">'
+            if alt.strip(): fig += f'<figcaption>{esc(alt)}</figcaption>'
+            out.append(fig + '</figure>'); continue
         if lista: out.append(f'</{lista}>'); lista = None
         par.append(s)
     fecha()
@@ -488,19 +494,30 @@ def bio_autor():
             f'Reviews, curiosidades e nostalgia dos jogos que marcaram a gente.</p><div class="ab-acoes"><a class="btn" href="/sobre/">SOBRE O CANAL</a>'
             f'<a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">SEGUIR</a></div></div></aside>')
 
+def ficha_card(htm):
+    m = re.search(r'(<h2 id="[^"]*">[^<]*Ficha [Tt]écnica</h2>\s*<ul>.*?</ul>)', htm, re.S)
+    if m:
+        htm = htm.replace(m.group(1), '<div class="ficha-card">' + m.group(1) + '</div>', 1)
+    return htm
+
 def pagina_post(p, posts):
     mesmo = [x for x in posts if x is not p and p.get('console') and p['console'] != 'Vários' and x.get('console') == p['console']]
     rel = (mesmo + [x for x in posts if x['categoria'] == p['categoria'] and x is not p and x not in mesmo])[:4]
     nome = CATEGORIAS[p['categoria']][0]
     htm, toc = com_ancoras(p['html'])
+    htm = ficha_card(htm)
     indice = ''.join(f'<li><a href="#{a}"><span>{i:02d}</span>{esc(x)}</a></li>' for i, (a, x) in enumerate(toc, 1))
     lado = f'<aside class="aside-single"><div class="as-head">NESTA MATÉRIA</div><ol class="toc">{indice}</ol></aside>' if len(toc) > 1 else ''
     detalhes = ' · '.join(esc(x) for x in (p.get('console'), p.get('ano'), p.get('dev')) if x and x != 'Vários')
     sobre = 'MAIS DE ' + (esc(p['console']).upper() if mesmo else nome.upper())
+    hero_txt = (f'<div class="ah-txt"><span class="ah-cat">{link_console(p) or nome.upper()}</span><h1>{esc(curto(p["titulo"]))}</h1>'
+                f'<div class="meta-bar"><span class="mb-av">UC</span><b>O Último Checkpoint</b><span>{data_br(p["data"])} · {p["min"]} min de leitura{(" · " + detalhes) if detalhes else ""}</span>{selo(p)}</div></div>')
+    if p.get('youtube'):
+        hero = f'<section class="article-hero"><div class="ah-media">{video_ou_capa(p)}<a class="tag ah-tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a></div>{hero_txt}</section>'
+    else:
+        hero = f'<section class="article-hero hero-overlay"><div class="ah-media">{video_ou_capa(p)}<a class="tag ah-tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a>{hero_txt}</div></section>'
     corpo = SCRIPT_PROGRESSO + f'''<div class="breadcrumb"><a href="/">HOME</a> › <a href="/categoria/{p["categoria"]}/">{nome.upper()}</a> › <span>{esc(curto(p["titulo"]))}</span></div>
-<section class="article-hero"><div class="ah-media">{video_ou_capa(p)}<a class="tag ah-tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a></div>
-<div class="ah-txt"><span class="ah-cat">{link_console(p) or nome.upper()}</span><h1>{esc(curto(p["titulo"]))}</h1>
-<div class="meta-bar"><span class="mb-av">UC</span><b>O Último Checkpoint</b><span>{data_br(p["data"])} · {p["min"]} min de leitura{(" · " + detalhes) if detalhes else ""}</span>{selo(p)}</div></div></section>
+{hero}
 <div class="article-wrap"><article class="post"><div class="conteudo">{htm}</div>
 {caixa_nota(p)}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE</a></div>

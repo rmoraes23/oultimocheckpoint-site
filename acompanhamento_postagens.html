@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acompanhamento de Postagens — O Último Checkpoint</title>
+<style>
+  :root {
+    --bg: #0b0e17;
+    --card: #141927;
+    --border: #26304a;
+    --text: #eef2ff;
+    --muted: #94a3b8;
+    --accent: #facc15;
+    --cyan: #22d3ee;
+    --green: #22c55e;
+    --purple: #a855f7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(circle at top, #171e35 0%, var(--bg) 60%);
+    color: var(--text); padding: 24px;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px;
+  }
+  h1 { margin: 0; font-size: 1.65rem; color: var(--accent); }
+  .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px; margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+  }
+  .kpi .num { font-size: 1.7rem; font-weight: 700; color: var(--cyan); }
+  .kpi .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .panel {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px; margin-bottom: 20px;
+  }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 14px;
+  }
+  input[type=text] {
+    flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: #0d121f; color: var(--text); font-size: 0.95rem;
+  }
+  .btn {
+    padding: 8px 13px; border-radius: 8px; border: 1px solid var(--border);
+    background: #0d121f; color: var(--text); cursor: pointer; font-size: 0.85rem;
+  }
+  .btn.active { background: var(--cyan); color: #081018; border-color: var(--cyan); font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 6px 11px; border-radius: 999px; font-size: 0.82rem; cursor: pointer;
+    background: #0d121f; border: 1px solid var(--border); color: var(--text);
+  }
+  .chip.active { background: var(--accent); color: #111; border-color: var(--accent); font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 11px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  th { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: .04em; }
+  tr:hover { background: rgba(34, 211, 238, 0.05); }
+  .thumb { width: 54px; height: 54px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); background: #0b0e17; }
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 700;
+  }
+  .st-agendado { background: rgba(168, 85, 247, 0.2); color: #d8b4fe; border: 1px solid #7e22ce; }
+  .st-publicado { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid #15803d; }
+  .console-tag {
+    display: inline-block; padding: 3px 9px; border-radius: 6px; font-size: 0.78rem;
+    background: #1e293b; color: var(--cyan); border: 1px solid #334155;
+  }
+  .post-title { font-weight: 600; line-height: 1.35; }
+  .slug { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>🕹️ Acompanhamento de Postagens — O Último Checkpoint</h1>
+      <div class="sub">Blog na Cloudflare (oultimocheckpoint.com.br) • Atualizado em 05/12/2026 22:03</div>
+    </div>
+    <div class="sub">Total coberto até: <strong style="color:var(--accent)">31/12/2026</strong></div>
+  </header>
+
+  <section class="kpis">
+    <div class="kpi"><div class="num">53</div><div class="lbl">Total de Posts</div></div>
+    <div class="kpi"><div class="num" style="color:var(--purple)">23</div><div class="lbl">Agendados (Futuros)</div></div>
+    <div class="kpi"><div class="num" style="color:var(--green)">30</div><div class="lbl">Já Publicados</div></div>
+    <div class="kpi"><div class="num" style="color:var(--accent)">12</div><div class="lbl">Consoles / Categorias</div></div>
+  </section>
+
+  <section class="panel">
+    <div class="controls">
+      <input id="busca" type="text" placeholder="Buscar por jogo, título ou console...">
+      <button class="btn active" data-st="todos">Todos</button>
+      <button class="btn" data-st="agendado">Agendados</button>
+      <button class="btn" data-st="publicado">Publicados</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="panel" style="overflow-x:auto">
+    <table>
+      <thead>
+        <tr>
+          <th>Capa</th>
+          <th>Data</th>
+          <th>Status</th>
+          <th>Console</th>
+          <th>Título / Arquivo</th>
+          <th>Nota</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </section>
+</div>
+
+<script>
+const POSTS = [{"slug": "enduro-atari-2600", "arquivo": "enduro-atari-2600.md", "title": "Enduro (Atari 2600): chuva, neblina e noite cerrada para ultrapassar 200 carros", "date": "2027-01-23", "date_br": "23/01/2027", "weekday": "Sáb", "console": "Atari 2600", "year": "1983", "rating": "A-", "cover": "static/images/posts/enduro-atari-2600-boxart.jpg", "status": "agendado"}, {"slug": "nights-into-dreams-saturn", "arquivo": "nights-into-dreams-saturn.md", "title": "Nights into Dreams (Sega Saturn): voando pelos sonhos em 32 bits", "date": "2027-01-21", "date_br": "21/01/2027", "weekday": "Qui", "console": "Sega Saturn", "year": "1996", "rating": "A-", "cover": "static/images/posts/nights-into-dreams-saturn-boxart.jpg", "status": "agendado"}, {"slug": "metal-slug-neo-geo", "arquivo": "metal-slug-neo-geo.md", "title": "Metal Slug (Neo Geo): pixel art explosiva e fichas infinitas no fliperama", "date": "2027-01-19", "date_br": "19/01/2027", "weekday": "Ter", "console": "Neo Geo", "year": "1996", "rating": "A", "cover": "static/images/posts/metal-slug-neo-geo-boxart.jpg", "status": "agendado"}, {"slug": "castlevania-aria-of-sorrow-gba", "arquivo": "castlevania-aria-of-sorrow-gba.md", "title": "Castlevania: Aria of Sorrow (GBA): colecionando almas no bolso", "date": "2027-01-16", "date_br": "16/01/2027", "weekday": "Sáb", "console": "Game Boy Advance", "year": "2003", "rating": "A", "cover": "static/images/posts/castlevania-aria-of-sorrow-gba-boxart.jpg", "status": "agendado"}, {"slug": "crazy-taxi-dreamcast", "arquivo": "crazy-taxi-dreamcast.md", "title": "Crazy Taxi (Dreamcast): seta verde gigante, rock no talo e direção sem freio", "date": "2027-01-14", "date_br": "14/01/2027", "weekday": "Qui", "console": "Dreamcast", "year": "2000", "rating": "A-", "cover": "static/images/posts/crazy-taxi-dreamcast-boxart.jpg", "status": "agendado"}, {"slug": "goldeneye-007-n64", "arquivo": "goldeneye-007-n64.md", "title": "GoldenEye 007 (Nintendo 64): quatro amigos na mesma TV de tubo", "date": "2027-01-12", "date_br": "12/01/2027", "weekday": "Ter", "console": "Nintendo 64", "year": "1997", "rating": "A", "cover": "static/images/posts/goldeneye-007-n64-boxart.jpg", "status": "agendado"}, {"slug": "secret-of-mana-snes", "arquivo": "secret-of-mana-snes.md", "title": "Secret of Mana (Super Nintendo): o RPG de ação para jogar em três", "date": "2027-01-09", "date_br": "09/01/2027", "weekday": "Sáb", "console": "Super Nintendo", "year": "1993", "rating": "A", "cover": "static/images/posts/secret-of-mana-snes-boxart.jpg", "status": "agendado"}, {"slug": "alex-kidd-in-miracle-world-master-system", "arquivo": "alex-kidd-in-miracle-world-master-system.md", "title": "Alex Kidd in Miracle World (Master System): soco gigante, motinha e pedra-papel-tesoura", "date": "2027-01-07", "date_br": "07/01/2027", "weekday": "Qui", "console": "Master System", "year": "1986", "rating": "B", "cover": "static/images/posts/alex-kidd-in-miracle-world-master-system-boxart.jpg", "status": "agendado"}, {"slug": "metal-gear-solid-ps1", "arquivo": "metal-gear-solid-ps1.md", "title": "Metal Gear Solid (PlayStation): espionagem, codec e um chefe que lia seu Memory Card", "date": "2027-01-05", "date_br": "05/01/2027", "weekday": "Ter", "console": "PlayStation", "year": "1998", "rating": "A+", "cover": "static/images/posts/metal-gear-solid-ps1-boxart.jpg", "status": "agendado"}, {"slug": "comix-zone-mega-drive", "arquivo": "comix-zone-mega-drive.md", "title": "Comix Zone (Mega Drive): pancadaria dentro de uma revista em quadrinhos", "date": "2027-01-02", "date_br": "02/01/2027", "weekday": "Sáb", "console": "Mega Drive", "year": "1995", "rating": "B+", "cover": "static/images/posts/comix-zone-mega-drive-boxart.jpg", "status": "agendado"}, {"slug": "contra-nes", "arquivo": "contra-nes.md", "title": "Contra (NES): o código das 30 vidas e a melhor dupla do 8 bits", "date": "2026-12-31", "date_br": "31/12/2026", "weekday": "Qui", "console": "NES", "year": "1988", "rating": "A", "cover": "static/images/posts/contra-nes-boxart.jpg", "status": "agendado"}, {"slug": "street-fighter-ii-snes", "arquivo": "street-fighter-ii-snes.md", "title": "Street Fighter II (Super Nintendo): o fliperama dentro de casa", "date": "2026-12-29", "date_br": "29/12/2026", "weekday": "Ter", "console": "Super Nintendo", "year": "1992", "rating": "A", "cover": "static/images/posts/street-fighter-ii-snes-boxart.jpg", "status": "agendado"}, {"slug": "earthworm-jim-mega-drive", "arquivo": "earthworm-jim-mega-drive.md", "title": "Earthworm Jim (Mega Drive): uma minhoca, um supertraje e uma vaca voando", "date": "2026-12-26", "date_br": "26/12/2026", "weekday": "Sáb", "console": "Mega Drive", "year": "1994", "rating": "B+", "cover": "static/images/posts/earthworm-jim-mega-drive-boxart.jpg", "status": "agendado"}, {"slug": "ducktales-nes", "arquivo": "ducktales-nes.md", "title": "DuckTales (NES): Tio Patinhas pulando de bengala pela Lua", "date": "2026-12-24", "date_br": "24/12/2026", "weekday": "Qui", "console": "NES", "year": "1989", "rating": "A", "cover": "static/images/posts/ducktales-nes-boxart.jpg", "status": "agendado"}, {"slug": "top-gear-snes", "arquivo": "top-gear-snes.md", "title": "Top Gear (Super Nintendo): a música que todo brasileiro sabe cantarolar", "date": "2026-12-22", "date_br": "22/12/2026", "weekday": "Ter", "console": "Super Nintendo", "year": "1992", "rating": "B+", "cover": "static/images/posts/top-gear-snes-boxart.jpg", "status": "agendado"}, {"slug": "star-fox-snes", "arquivo": "star-fox-snes.md", "title": "Star Fox (Super Nintendo): o chip que levou o 3D ao 16 bits", "date": "2026-12-19", "date_br": "19/12/2026", "weekday": "Sáb", "console": "Super Nintendo", "year": "1993", "rating": "B+", "cover": "static/images/posts/star-fox-snes-boxart.jpg", "status": "agendado"}, {"slug": "castlevania-nes", "arquivo": "castlevania-nes.md", "title": "Castlevania (NES): um chicote, uma escada e o castelo do Drácula", "date": "2026-12-17", "date_br": "17/12/2026", "weekday": "Qui", "console": "NES", "year": "1986", "rating": "A-", "cover": "static/images/posts/castlevania-nes-boxart.jpg", "status": "agendado"}, {"slug": "super-metroid-snes", "arquivo": "super-metroid-snes.md", "title": "Super Metroid (Super Nintendo): a solidão mais bonita dos 16 bits", "date": "2026-12-15", "date_br": "15/12/2026", "weekday": "Ter", "console": "Super Nintendo", "year": "1994", "rating": "A+", "cover": "static/images/posts/super-metroid-snes-boxart.jpg", "status": "agendado"}, {"slug": "golden-axe-mega-drive", "arquivo": "golden-axe-mega-drive.md", "title": "Golden Axe (Mega Drive): machado, magia e os duendes das poções", "date": "2026-12-12", "date_br": "12/12/2026", "weekday": "Sáb", "console": "Mega Drive", "year": "1989", "rating": "B", "cover": "static/images/posts/golden-axe-mega-drive-boxart.jpg", "status": "agendado"}, {"slug": "mega-man-2-nes", "arquivo": "mega-man-2-nes.md", "title": "Mega Man 2 (NES): o jogo que transformou o robô azul em estrela", "date": "2026-12-10", "date_br": "10/12/2026", "weekday": "Qui", "console": "NES", "year": "1988", "rating": "A", "cover": "static/images/posts/mega-man-2-nes-boxart.jpg", "status": "agendado"}, {"slug": "mega-man-x-a-historia-completa", "arquivo": "mega-man-x-a-historia-completa.md", "title": "Mega Man X: a história completa do jogo", "date": "2026-12-08", "date_br": "08/12/2026", "weekday": "Ter", "console": "Super Nintendo", "year": "-", "rating": "-", "cover": "static/images/mega-man-x-a-historia-completa.jpg", "status": "agendado"}, {"slug": "mega-man-x-snes", "arquivo": "mega-man-x-snes.md", "title": "Mega Man X (Super Nintendo): o robô azul cresceu e aprendeu a escalar paredes", "date": "2026-12-08", "date_br": "08/12/2026", "weekday": "Ter", "console": "Super Nintendo", "year": "1993", "rating": "A-", "cover": "static/images/posts/mega-man-x-snes-boxart.jpg", "status": "agendado"}, {"slug": "como-ligar-super-nintendo-e-mega-drive-em-tv-4k-sem-lag", "arquivo": "como-ligar-super-nintendo-e-mega-drive-em-tv-4k-sem-lag.md", "title": "Como ligar Super Nintendo e Mega Drive numa TV 4K sem lag (e sem imagem borrada)", "date": "2026-12-07", "date_br": "07/12/2026", "weekday": "Seg", "console": "Super Nintendo", "year": "-", "rating": "-", "cover": "static/img/quarto.jpg", "status": "agendado"}, {"slug": "teenage-mutant-ninja-turtles-iv-turtles-in-time-snes", "arquivo": "teenage-mutant-ninja-turtles-iv-turtles-in-time-snes.md", "title": "Tartarugas Ninja IV: Turtles in Time (Super Nintendo): o fliperama em casa", "date": "2026-12-05", "date_br": "05/12/2026", "weekday": "Sáb", "console": "Super Nintendo", "year": "1992", "rating": "A-", "cover": "static/images/posts/teenage-mutant-ninja-turtles-iv-turtles-in-time-snes-boxart.jpg", "status": "publicado"}, {"slug": "donkey-kong-country-3-a-historia-completa", "arquivo": "donkey-kong-country-3-a-historia-completa.md", "title": "Donkey Kong Country 3: a história completa do jogo", "date": "2026-12-05", "date_br": "05/12/2026", "weekday": "Sáb", "console": "Super Nintendo", "year": "-", "rating": "-", "cover": "static/images/donkey-kong-country-3-a-historia-completa.jpg", "status": "publicado"}, {"slug": "super-star-wars-snes", "arquivo": "super-star-wars-snes.md", "title": "Super Star Wars (Super Nintendo): o filme de 1977 sem senha e sem dó", "date": "2026-12-04", "date_br": "04/12/2026", "weekday": "Sex", "console": "Super Nintendo", "year": "1992", "rating": "B+", "cover": "static/images/posts/super-star-wars-snes-boxart.jpg", "status": "publicado"}, {"slug": "super-r-type-snes", "arquivo": "super-r-type-snes.md", "title": "Super R-Type (Super Nintendo): morreu, volta para o começo da fase", "date": "2026-12-04", "date_br": "04/12/2026", "weekday": "Sex", "console": "Super Nintendo", "year": "1991", "rating": "B", "cover": "static/images/posts/super-r-type-snes-boxart.jpg", "status": "publicado"}, {"slug": "super-ghouls-n-ghosts-snes", "arquivo": "super-ghouls-n-ghosts-snes.md", "title": "Super Ghouls 'n Ghosts (Super Nintendo): para zerar, zere duas vezes", "date": "2026-12-04", "date_br": "04/12/2026", "weekday": "Sex", "console": "Super Nintendo", "year": "1991", "rating": "A", "cover": "static/images/posts/super-ghouls-n-ghosts-snes-capa.jpg", "status": "publicado"}, {"slug": "super-castlevania-iv-snes", "arquivo": "super-castlevania-iv-snes.md", "title": "Super Castlevania IV (Super Nintendo): o chicote que vai para todo lado", "date": "2026-12-04", "date_br": "04/12/2026", "weekday": "Sex", "console": "Super Nintendo", "year": "1991", "rating": "A+", "cover": "static/images/posts/super-castlevania-iv-snes-boxart.jpg", "status": "publicado"}, {"slug": "donkey-kong-country-2-snes", "arquivo": "donkey-kong-country-2-snes.md", "title": "Donkey Kong Country 2 (Super Nintendo): mais difícil, mais bonito e sem o Donkey", "date": "2026-12-04", "date_br": "04/12/2026", "weekday": "Sex", "console": "Super Nintendo", "year": "1995", "rating": "A+", "cover": "static/images/posts/donkey-kong-country-2-snes-capa.jpg", "status": "publicado"}, {"slug": "demons-crest-snes", "arquivo": "demons-crest-snes.md", "title": "Demon's Crest (Super Nintendo): o inimigo de Ghosts 'n Goblins virou protagonista", "date": "2026-12-04", "date_br": "04/12/2026", "weekday": "Sex", "console": "Super Nintendo", "year": "1994", "rating": "A", "cover": "static/images/posts/demons-crest-snes-boxart.jpg", "status": "publicado"}, {"slug": "contra-iii-snes", "arquivo": "contra-iii-snes.md", "title": "Contra III (Super Nintendo): o jogo que esconde o chefe final de quem joga no fácil", "date": "2026-12-04", "date_br": "04/12/2026", "weekday": "Sex", "console": "Super Nintendo", "year": "1992", "rating": "A+", "cover": "static/images/posts/contra-iii-snes-capa.jpg", "status": "publicado"}, {"slug": "battletoads-in-battlemaniacs-snes", "arquivo": "battletoads-in-battlemaniacs-snes.md", "title": "Battletoads in Battlemaniacs (Super Nintendo): a moto voadora voltou mais rápida", "date": "2026-12-04", "date_br": "04/12/2026", "weekday": "Sex", "console": "Super Nintendo", "year": "1993", "rating": "B+", "cover": "static/images/posts/battletoads-in-battlemaniacs-snes-capa.jpg", "status": "publicado"}, {"slug": "gradius-iii-snes", "arquivo": "gradius-iii-snes.md", "title": "Gradius III (Super Nintendo): a nave Vic Viper contra a lentidão", "date": "2026-12-03", "date_br": "03/12/2026", "weekday": "Qui", "console": "Super Nintendo", "year": "1991", "rating": "B", "cover": "static/images/posts/gradius-iii-snes-boxart.jpg", "status": "publicado"}, {"slug": "donkey-kong-country-2-a-historia-completa", "arquivo": "donkey-kong-country-2-a-historia-completa.md", "title": "Donkey Kong Country 2: a história completa do jogo", "date": "2026-12-03", "date_br": "03/12/2026", "weekday": "Qui", "console": "Super Nintendo", "year": "-", "rating": "-", "cover": "static/images/donkey-kong-country-2-a-historia-completa.jpg", "status": "publicado"}, {"slug": "super-metroid-a-historia-completa", "arquivo": "super-metroid-a-historia-completa.md", "title": "Super Metroid: a história completa do jogo", "date": "2026-12-01", "date_br": "01/12/2026", "weekday": "Ter", "console": "Super Nintendo", "year": "-", "rating": "-", "cover": "static/images/super-metroid-a-historia-completa.jpg", "status": "publicado"}, {"slug": "killer-instinct-snes", "arquivo": "killer-instinct-snes.md", "title": "Killer Instinct (Super Nintendo): o cartucho preto e os combos de 15 golpes", "date": "2026-12-01", "date_br": "01/12/2026", "weekday": "Ter", "console": "Super Nintendo", "year": "1995", "rating": "B+", "cover": "static/images/posts/killer-instinct-snes-boxart.jpg", "status": "publicado"}, {"slug": "mortal-kombat-ii-todos-os-codigos-fatalities", "arquivo": "mortal-kombat-ii-todos-os-codigos-fatalities.md", "title": "Mortal Kombat II: todos os códigos, Fatalities, Babalities e Friendships", "date": "2026-11-30", "date_br": "30/11/2026", "weekday": "Seg", "console": "Super Nintendo", "year": "1994", "rating": "-", "cover": "static/images/posts/mortal-kombat-ii-codigos-boxart.jpg", "status": "publicado"}, {"slug": "zelda-a-link-to-the-past-a-historia-completa", "arquivo": "zelda-a-link-to-the-past-a-historia-completa.md", "title": "Zelda: A Link to the Past, a história completa do jogo", "date": "2026-11-28", "date_br": "28/11/2026", "weekday": "Sáb", "console": "Super Nintendo", "year": "-", "rating": "-", "cover": "static/images/zelda-a-link-to-the-past-a-historia-completa.jpg", "status": "publicado"}, {"slug": "aladdin-mega-drive", "arquivo": "aladdin-mega-drive.md", "title": "Aladdin (Mega Drive): o desenho da Disney virou jogo de verdade", "date": "2026-11-28", "date_br": "28/11/2026", "weekday": "Sáb", "console": "Mega Drive", "year": "1993", "rating": "A-", "cover": "static/images/posts/aladdin-mega-drive-boxart.jpg", "status": "publicado"}, {"slug": "kirby-super-star-snes", "arquivo": "kirby-super-star-snes.md", "title": "Kirby Super Star (Super Nintendo): seis jogos num cartucho só", "date": "2026-11-26", "date_br": "26/11/2026", "weekday": "Qui", "console": "Super Nintendo", "year": "1996", "rating": "A", "cover": "static/images/posts/kirby-super-star-snes-boxart.jpg", "status": "publicado"}, {"slug": "donkey-kong-country-snes", "arquivo": "donkey-kong-country-snes.md", "title": "Donkey Kong Country (Super Nintendo): o jogo que parecia de outra geração", "date": "2026-11-24", "date_br": "24/11/2026", "weekday": "Ter", "console": "Super Nintendo", "year": "1994", "rating": "A", "cover": "static/images/posts/donkey-kong-country-snes-boxart.jpg", "status": "publicado"}, {"slug": "por-que-nenhum-jogo-consegue-copiar-gta", "arquivo": "por-que-nenhum-jogo-consegue-copiar-gta.md", "title": "Por que NENHUM jogo consegue copiar GTA?", "date": "2026-11-23", "date_br": "23/11/2026", "weekday": "Seg", "console": "Vários", "year": "-", "rating": "-", "cover": "static/images/por-que-nenhum-jogo-consegue-copiar-gta.jpg", "status": "publicado"}, {"slug": "super-mario-world-snes", "arquivo": "super-mario-world-snes.md", "title": "Super Mario World (Super Nintendo): o Yoshi, a capa e as 96 saídas", "date": "2026-11-21", "date_br": "21/11/2026", "weekday": "Sáb", "console": "Super Nintendo", "year": "1990", "rating": "A+", "cover": "static/images/posts/super-mario-world-snes-boxart.jpg", "status": "publicado"}, {"slug": "f-zero-snes", "arquivo": "f-zero-snes.md", "title": "F-Zero (Super Nintendo): a corrida do futuro que estreou o console", "date": "2026-11-19", "date_br": "19/11/2026", "weekday": "Qui", "console": "Super Nintendo", "year": "1991", "rating": "A-", "cover": "static/images/posts/f-zero-snes-boxart.jpg", "status": "publicado"}, {"slug": "historia-de-todos-os-gta", "arquivo": "historia-de-todos-os-gta.md", "title": "De 1997 ao GTA 6: a história de todos os GTA", "date": "2026-11-18", "date_br": "18/11/2026", "weekday": "Qua", "console": "Vários", "year": "-", "rating": "-", "cover": "static/images/historia-de-todos-os-gta.jpg", "status": "publicado"}, {"slug": "jogos-de-snes-que-pareciam-impossiveis", "arquivo": "jogos-de-snes-que-pareciam-impossiveis.md", "title": "Jogos de Super Nintendo que pareciam impossíveis (e como fizeram)", "date": "2026-11-17", "date_br": "17/11/2026", "weekday": "Ter", "console": "Super Nintendo", "year": "-", "rating": "-", "cover": "static/images/snes-impossiveis.jpg", "status": "publicado"}, {"slug": "donkey-kong-country-a-historia-completa", "arquivo": "donkey-kong-country-a-historia-completa.md", "title": "Donkey Kong Country: a história completa do jogo", "date": "2026-11-16", "date_br": "16/11/2026", "weekday": "Seg", "console": "Super Nintendo", "year": "-", "rating": "-", "cover": "static/images/donkey-kong-country-historia.jpg", "status": "publicado"}, {"slug": "fora-do-radar-3-joias-esquecidas", "arquivo": "fora-do-radar-3-joias-esquecidas.md", "title": "10 joias esquecidas que merecem uma segunda chance (Fora do Radar #3)", "date": "2026-11-14", "date_br": "14/11/2026", "weekday": "Sáb", "console": "Vários", "year": "-", "rating": "-", "cover": "static/images/fora-do-radar-3.jpg", "status": "publicado"}, {"slug": "nhl-94-mega-drive-genesis-analise-retro-historia-e-nota", "arquivo": "nhl-94-mega-drive-genesis-analise-retro-historia-e-nota.md", "title": "NHL '94 (Mega Drive) - Análise Retrô, História e Nota", "date": "2026-11-12", "date_br": "12/11/2026", "weekday": "Qui", "console": "Mega Drive", "year": "1993", "rating": "A", "cover": "static/img/posts/nhl-94-mega-drive-genesis-analise-retro-historia-e-nota-capa-046446.jpg", "status": "publicado"}, {"slug": "10-jogos-curtos-para-zerar-antes-do-gta-6", "arquivo": "10-jogos-curtos-para-zerar-antes-do-gta-6.md", "title": "10 jogos curtos para zerar antes do GTA 6", "date": "2026-11-11", "date_br": "11/11/2026", "weekday": "Qua", "console": "Vários", "year": "-", "rating": "-", "cover": "static/images/10-jogos-curtos-antes-do-gta-6.jpg", "status": "publicado"}, {"slug": "ocarina-of-time-a-importancia-real", "arquivo": "ocarina-of-time-a-importancia-real.md", "title": "Ocarina of Time: o jogo que ensinou os games a serem 3D", "date": "2026-11-04", "date_br": "04/11/2026", "weekday": "Qua", "console": "Nintendo 64", "year": "-", "rating": "-", "cover": "static/images/ocarina-of-time.jpg", "status": "publicado"}, {"slug": "the-legend-of-zelda-a-link-to-the-past-snes-analise-retro", "arquivo": "the-legend-of-zelda-a-link-to-the-past-snes-analise-retro.md", "title": "The Legend of Zelda: A Link to the Past (SNES) - Análise Retrô, História e Nota", "date": "2026-10-30", "date_br": "30/10/2026", "weekday": "Sex", "console": "Super Nintendo", "year": "1991", "rating": "A+", "cover": "static/images/posts/zelda-a-link-to-the-past-snes-titulo-screen.jpg", "status": "publicado"}];
+const CONSOLES = [["Super Nintendo", 31], ["Mega Drive", 5], ["NES", 4], ["Vários", 4], ["Nintendo 64", 2], ["Atari 2600", 1], ["Sega Saturn", 1], ["Neo Geo", 1], ["Game Boy Advance", 1], ["Dreamcast", 1], ["Master System", 1], ["PlayStation", 1]];
+let filtroStatus = 'todos';
+let filtroConsole = 'todos';
+let termo = '';
+
+const chipsEl = document.getElementById('chips');
+function renderChips() {
+  let html = `<span class="chip ${filtroConsole==='todos'?'active':''}" data-c="todos">Todos (${POSTS.length})</span>`;
+  for (const [c, qtd] of CONSOLES) {
+    html += `<span class="chip ${filtroConsole===c?'active':''}" data-c="${c}">${c} (${qtd})</span>`;
+  }
+  chipsEl.innerHTML = html;
+  chipsEl.querySelectorAll('.chip').forEach(el => el.onclick = () => {
+    filtroConsole = el.dataset.c;
+    renderChips();
+    renderTabela();
+  });
+}
+
+function renderTabela() {
+  const tb = document.getElementById('tbody');
+  const q = termo.toLowerCase();
+  const list = POSTS.filter(p => {
+    if (filtroStatus !== 'todos' && p.status !== filtroStatus) return false;
+    if (filtroConsole !== 'todos' && p.console !== filtroConsole) return false;
+    if (q && !(p.title.toLowerCase().includes(q) || p.console.toLowerCase().includes(q) || p.slug.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  tb.innerHTML = list.map(p => `
+    <tr>
+      <td><img class="thumb" src="${p.cover}" alt="" onerror="this.style.visibility='hidden'"></td>
+      <td><strong>${p.date_br}</strong><div class="slug">${p.weekday}</div></td>
+      <td><span class="badge st-${p.status}">${p.status === 'agendado' ? 'AGENDADO' : 'NO AR'}</span></td>
+      <td><span class="console-tag">${p.console}</span></td>
+      <td><div class="post-title">${p.title}</div><div class="slug">${p.arquivo}</div></td>
+      <td>${p.rating}</td>
+    </tr>
+  `).join('');
+}
+
+document.getElementById('busca').addEventListener('input', e => {
+  termo = e.target.value;
+  renderTabela();
+});
+document.querySelectorAll('.btn[data-st]').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('.btn[data-st]').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filtroStatus = btn.dataset.st;
+  renderTabela();
+});
+
+renderChips();
+renderTabela();
+</script>
+</body>
+</html>

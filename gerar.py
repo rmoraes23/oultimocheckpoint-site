@@ -240,10 +240,11 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
     menu = ''.join(f'<a href="{u}"{" class=on" if u == ativo else ""}>{n}</a>' for n, u in MENU)
     titulo_full = f'{titulo} | O Último Checkpoint' if titulo else 'O Último Checkpoint — jogos retrô, reviews e dicas'
     desc = desc or 'Reviews, dicas, histórias e curiosidades de jogos clássicos do SNES, Mega Drive, NES e muito mais.'
+    canon = f'<link rel="canonical" href="{SITE}{caminho}">' if caminho else ''
     return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(titulo_full)}</title><meta name="description" content="{esc(desc)}">
-<link rel="canonical" href="{SITE}{caminho}">
+{canon}
 <meta property="og:title" content="{esc(titulo_full)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:image" content="{SITE}{og_img}"><meta property="og:type" content="{og_tipo}"><meta name="twitter:card" content="summary_large_image">{extra_head}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -803,7 +804,7 @@ def pagina_404(posts):
              '<p>Essa página não existe (ou mudou de endereço). Mas o jogo continua: tente a busca ou volte para o início.</p>'
              '<p><a class="btn cheio" href="/">CONTINUAR</a> <a class="btn" href="/busca/">BUSCAR</a></p></div></section>'
              + secao('MATÉRIAS RECENTES', [p for p in posts if p['categoria'] != 'dicas'][:4]))
-    return pagina('Página não encontrada', corpo)
+    return pagina('Página não encontrada', corpo, caminho=None)
 
 YT_SHORTS = []
 INSTAGRAM = 'https://www.instagram.com/oultimocheckpoint_/'

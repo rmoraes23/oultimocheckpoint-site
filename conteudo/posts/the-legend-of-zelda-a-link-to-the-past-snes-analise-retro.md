@@ -43,7 +43,7 @@ As masmorras crescem aos poucos em tamanho e complexidade, cada uma com seu item
 
 ## 🎮 Veredito
 
-Poucos jogos de 16 bits envelheceram tão bem. A Link to the Past tem um mundo cheio de personalidade, masmorras muito bem desenhadas e uma trilha sonora de Koji Kondo que todo mundo reconhece. Para quem quer entender por que Zelda é Zelda, este é o ponto de partida ideal.
+> Poucos jogos de 16 bits envelheceram tão bem. A Link to the Past tem um mundo cheio de personalidade, masmorras muito bem desenhadas e uma trilha sonora de Koji Kondo que todo mundo reconhece. Para quem quer entender por que Zelda é Zelda, este é o ponto de partida ideal.
 
 ## 💡 Curiosidades
 

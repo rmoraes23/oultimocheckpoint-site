@@ -490,9 +490,9 @@ def linha_tags(p):
 TOTAL_POSTS = [0]
 
 def bio_autor():
-    return (f'<aside class="author-bio"><div class="ab-av">UC</div><div><div class="ab-kick">SOBRE O AUTOR</div><b>O Último Checkpoint</b>'
-            f'<div class="ab-role">Canal e blog · {TOTAL_POSTS[0]} matérias</div><p>Um quarto retrô, uma TV de tubo e muita história de videogame. '
-            f'Reviews, curiosidades e nostalgia dos jogos que marcaram a gente.</p><div class="ab-acoes"><a class="btn" href="/sobre/">SOBRE O CANAL</a>'
+    return (f'<aside class="author-bio"><div class="ab-av"><img src="/img/autor-chibi.webp" alt="" width="64" height="64"></div><div><div class="ab-kick">SOBRE O AUTOR</div><b>Raoni Moraes</b>'
+            f'<div class="ab-role">Criador do O Último Checkpoint · {TOTAL_POSTS[0]} matérias</div><p>Joga videogame desde a era da locadora e escreve sobre os clássicos que marcaram a gente — '
+            f'reviews, curiosidades e nostalgia, direto de um quarto retrô com TV de tubo.</p><div class="ab-acoes"><a class="btn" href="/sobre/">SOBRE O CANAL</a>'
             f'<a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">SEGUIR</a></div></div></aside>')
 
 def ficha_card(htm):
@@ -512,7 +512,7 @@ def pagina_post(p, posts):
     detalhes = ' · '.join(esc(x) for x in (p.get('console'), p.get('ano'), p.get('dev')) if x and x != 'Vários')
     sobre = 'MAIS DE ' + (esc(p['console']).upper() if mesmo else nome.upper())
     hero_txt = (f'<div class="ah-txt"><span class="ah-cat">{link_console(p) or nome.upper()}</span><h1>{esc(curto(p["titulo"]))}</h1>'
-                f'<div class="meta-bar"><span class="mb-av">UC</span><b>O Último Checkpoint</b><span>{data_br(p["data"])} · {p["min"]} min de leitura{(" · " + detalhes) if detalhes else ""}</span>{selo(p)}</div></div>')
+                f'<div class="meta-bar"><span class="mb-av"><img src="/img/autor-chibi.webp" alt="" width="34" height="34"></span><b>por Raoni Moraes</b><span>{data_br(p["data"])} · {p["min"]} min de leitura{(" · " + detalhes) if detalhes else ""}</span>{selo(p)}</div></div>')
     if p.get('youtube'):
         hero = f'<section class="article-hero"><div class="ah-media">{video_ou_capa(p)}<a class="tag ah-tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a></div>{hero_txt}</section>'
     else:
@@ -634,10 +634,10 @@ def pagina_texto(titulo, caminho, html_corpo, desc):
 
 def paginas_institucionais():
     redes = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a> — {d}</li>' for _, n, d, u in REDES)
-    sobre = f"""<p>O Último Checkpoint nasceu num quarto retrô, com TV de tubo, cartuchos espalhados e aquela vontade de contar as histórias dos jogos que marcaram a nossa infância.</p>
-<p>Aqui você encontra reviews de clássicos, dicas e códigos de locadora, histórias de bastidores e listas para quem quer descobrir (ou redescobrir) jogos do Super Nintendo, Mega Drive, NES, Nintendo 64 e muito mais.</p>
-<h2>Onde nos acompanhar</h2><ul>{redes}</ul>
-<h2>Como escrevemos</h2><p>Os textos são escritos em português pela equipe do canal, com fatos conferidos em mais de uma fonte. As imagens de capas e telas vêm do ScreenScraper.fr e os vídeos de gameplay, do World of Longplays, sempre com crédito.</p>"""
+    sobre = f"""<p>O <b>O Último Checkpoint</b> é um canal e blog de jogos retrô feito pelo <b>Raoni Moraes</b>, direto de um quarto com TV de tubo, cartuchos espalhados e a vontade de contar as histórias dos jogos que marcaram a nossa infância.</p>
+<p>Aqui você encontra reviews de clássicos, dicas e códigos de locadora, histórias de bastidores e listas para quem quer descobrir (ou redescobrir) jogos do Super Nintendo, Mega Drive, NES, Nintendo 64, PlayStation e muito mais. O canal também tem a série <b>Fora do Radar</b>, de jogos esquecidos que merecem uma segunda chance, e o quadro <b>Cartucho Esquecido</b>, sobre clássicos que quase ninguém jogou no Brasil.</p>
+<h2>Quem escreve</h2><p>Todos os textos são escritos e revisados pelo Raoni, que joga (ou rejoga) cada título antes de escrever sobre ele. Fatos de bastidores são conferidos em mais de uma fonte antes da publicação. As imagens de capas e telas vêm do ScreenScraper.fr e os vídeos de gameplay, do World of Longplays, sempre com crédito. Jogos e marcas citados pertencem aos seus respectivos donos; este é um site de fãs, sem vínculo com Nintendo, Sega, Sony ou qualquer outra empresa.</p>
+<h2>Onde acompanhar</h2><ul>{redes}</ul>"""
     contato = f"""<p>Quer sugerir um jogo, mandar uma correção, propor parceria ou só bater um papo sobre videogame?</p>
 <p>O jeito mais rápido de falar com a gente é pelo direct do <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @oultimocheckpoint_</a>. Também lemos todos os comentários no <a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a>.</p>
 <h2>Outras redes</h2><ul>{redes}</ul>"""
@@ -647,9 +647,14 @@ def paginas_institucionais():
 <li><b>Google Analytics (só com o seu consentimento):</b> se você clicar em "Aceitar" no aviso de cookies, o Google Analytics registra dados como páginas visitadas, tempo no site, tipo de aparelho e região aproximada. Se clicar em "Recusar", ele não é carregado.</li>
 <li><b>Vídeos incorporados:</b> os vídeos do YouTube usam o modo de privacidade avançada (youtube-nocookie.com).</li></ul>
 <h2>2. Para que usamos</h2><p>Apenas para entender quais conteúdos interessam mais aos leitores e melhorar o site. Não vendemos nem compartilhamos dados pessoais.</p>
-<h2>3. Links de afiliado e anúncios</h2><p>Alguns links (como os da Instant Gaming) são de afiliado: se você comprar por eles, o canal pode receber uma comissão, sem custo extra para você. Caso o site passe a exibir anúncios do Google AdSense, o Google poderá usar cookies para mostrar anúncios, e esta página será atualizada.</p>
-<h2>4. Seus direitos</h2><p>Você pode mudar sua escolha sobre cookies a qualquer momento <a href="#" onclick="localStorage.removeItem('cookies-ok');location.reload();return false">clicando aqui</a>, e pode pedir informações ou a exclusão de dados pelo nosso <a href="/contato/">contato</a>.</p>
-<h2>5. Serviços de terceiros</h2><ul><li>Cloudflare (hospedagem e estatísticas)</li><li>Google Analytics (estatísticas, com consentimento)</li><li>YouTube (vídeos incorporados)</li></ul>"""
+<h2>3. Links de afiliado</h2><p>Alguns links do site (como os da Instant Gaming, do Mercado Livre e da Shopee) são de afiliado: se você comprar por eles, o canal pode receber uma comissão, sem custo extra para você. Links de afiliado são marcados como publicidade e não influenciam as notas nem as opiniões das reviews.</p>
+<h2>4. Publicidade e cookies do Google AdSense</h2><p>Este site exibe (ou está em processo de aprovação para exibir) anúncios do Google AdSense. Fornecedores terceiros, incluindo o Google, usam cookies para exibir anúncios com base nas visitas anteriores do usuário a este e a outros sites.</p>
+<ul><li>O uso de cookies de publicidade pelo Google permite que ele e seus parceiros exibam anúncios com base na sua navegação.</li>
+<li>Você pode desativar a publicidade personalizada nas <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de anúncios do Google</a>.</li>
+<li>Outros fornecedores e redes de anúncios também podem usar cookies para medir e exibir anúncios neste site. Você pode gerenciar cookies de terceiros em <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.</li>
+<li>Mais detalhes sobre como o Google usa dados de sites parceiros: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li></ul>
+<h2>5. Seus direitos</h2><p>Você pode mudar sua escolha sobre cookies a qualquer momento <a href="#" onclick="localStorage.removeItem('cookies-ok');location.reload();return false">clicando aqui</a>, e pode pedir informações ou a exclusão de dados pelo nosso <a href="/contato/">contato</a>.</p>
+<h2>6. Serviços de terceiros</h2><ul><li>Cloudflare (hospedagem e estatísticas)</li><li>Google Analytics (estatísticas, com consentimento)</li><li>Google AdSense (publicidade)</li><li>YouTube (vídeos incorporados)</li></ul>"""
     return [('/sobre/', pagina_texto('Sobre o canal', '/sobre/', sobre, 'Conheça o O Último Checkpoint: canal e blog de jogos retrô.')),
             ('/contato/', pagina_texto('Contato', '/contato/', contato, 'Fale com o O Último Checkpoint.')),
             ('/politica-de-privacidade/', pagina_texto('Política de privacidade', '/politica-de-privacidade/', priv, 'Como o site O Último Checkpoint trata seus dados.'))]
@@ -719,7 +724,7 @@ def nome_do_jogo(titulo):
 def ld_post(p, og):
     url = f'{SITE}/post/{p["slug"]}/'
     base = {'@context': 'https://schema.org', 'headline': p['titulo'][:110], 'image': [SITE + og], 'datePublished': p['data'][:10],
-            'dateModified': p['data'][:10], 'author': ORG, 'publisher': ORG, 'mainEntityOfPage': url, 'description': p['resumo'][:200], 'inLanguage': 'pt-BR'}
+            'dateModified': p['data'][:10], 'author': {'@type': 'Person', 'name': 'Raoni Moraes', 'url': SITE + '/sobre/'}, 'publisher': ORG, 'mainEntityOfPage': url, 'description': p['resumo'][:200], 'inLanguage': 'pt-BR'}
     if p.get('nota') in NOTA_NUM:
         item = {'@type': 'VideoGame', 'name': nome_do_jogo(p['titulo'])}
         if p.get('console') and p['console'] != 'Vários': item['gamePlatform'] = p['console']

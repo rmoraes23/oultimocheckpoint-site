@@ -330,3 +330,5 @@ a.ce{text-decoration:underline dotted;cursor:pointer}a.ce:hover{filter:brightnes
 .nl-post .nl-form{max-width:420px;margin:12px auto 0}
 
 .mb-av img,.ab-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+
+.tabela{overflow-x:auto;margin:1.2em 0}.tabela table{border-collapse:collapse;width:100%;font-size:.95em}.tabela th,.tabela td{padding:8px 10px;border-bottom:1px solid rgba(127,127,127,.3);text-align:left;white-space:nowrap}.tabela th{font-weight:700;border-bottom-width:2px}.tabela td:nth-child(2){white-space:normal}

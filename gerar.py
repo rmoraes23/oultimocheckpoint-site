@@ -99,15 +99,27 @@ def _inline(t):
     t = re.sub(r'(?<![\w*])\*(?!\s)(.+?)\*(?!\w)', r'<em>\1</em>', t)
     return t
 
+def _tabela(linhas):
+    cel = lambda l: [c.strip() for c in l.strip().strip('|').split('|')]
+    cab, corpo = cel(linhas[0]), [cel(l) for l in linhas[1:] if not re.match(r'^\|?[\s:|-]+\|?$', l.strip())]
+    h = ''.join(f'<th>{_inline(c)}</th>' for c in cab)
+    b = ''.join('<tr>' + ''.join(f'<td>{_inline(c)}</td>' for c in r) + '</tr>' for r in corpo)
+    return f'<div class="tabela"><table><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
 def markdown(md):
-    out, par, lista = [], [], None
+    out, par, lista, tab = [], [], None, []
     def fecha():
         nonlocal lista
         if par: out.append('<p>' + '<br>'.join(_inline(l) for l in par) + '</p>'); par.clear()
         if lista: out.append(f'</{lista}>'); lista = None
+        if tab: out.append(_tabela(tab)); tab.clear()
     for linha in md.splitlines():
         s = linha.strip()
         if not s: fecha(); continue
+        if s.startswith('|') and s.endswith('|'):
+            if not tab: fecha()
+            tab.append(s); continue
+        if tab: fecha()
         if re.match(r'^(-{3,}|\*{3,})$', s):
             fecha(); out.append('<hr>'); continue
         m = re.match(r'^(#{1,4})\s+(.*)', s)
@@ -263,7 +275,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap rod"><div><div class="logo"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></div>
 <p>Salve o seu jogo e até a próxima viagem no tempo.</p></div>
-<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/revista/">Revista</a><a href="/sobre/">Sobre</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
+<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/revista/">Revista</a><a href="/sobre/">Sobre</a><a href="/como-avaliamos/">Como avaliamos</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
 {CONSENTIMENTO}</body></html>'''
 
@@ -642,7 +654,7 @@ def paginas_institucionais():
     redes = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{n}</a> — {d}</li>' for _, n, d, u in REDES)
     sobre = f"""<p>O <b>O Último Checkpoint</b> é um canal e blog de jogos retrô feito pelo <b>Raoni Moraes</b>, direto de um quarto com TV de tubo, cartuchos espalhados e a vontade de contar as histórias dos jogos que marcaram a nossa infância.</p>
 <p>Aqui você encontra reviews de clássicos, dicas e códigos de locadora, histórias de bastidores e listas para quem quer descobrir (ou redescobrir) jogos do Super Nintendo, Mega Drive, NES, Nintendo 64, PlayStation e muito mais. O canal também tem a série <b>Fora do Radar</b>, de jogos esquecidos que merecem uma segunda chance, e o quadro <b>Cartucho Esquecido</b>, sobre clássicos que quase ninguém jogou no Brasil.</p>
-<h2>Quem escreve</h2><p>Todos os textos são escritos e revisados pelo Raoni, que joga (ou rejoga) cada título antes de escrever sobre ele. Fatos de bastidores são conferidos em mais de uma fonte antes da publicação. As imagens de capas e telas vêm do ScreenScraper.fr e os vídeos de gameplay, do World of Longplays, sempre com crédito. Jogos e marcas citados pertencem aos seus respectivos donos; este é um site de fãs, sem vínculo com Nintendo, Sega, Sony ou qualquer outra empresa.</p>
+<h2>Quem escreve</h2><p>Todos os textos são escritos e revisados pelo Raoni, que joga (ou rejoga) cada título antes de escrever sobre ele. Fatos de bastidores são conferidos em mais de uma fonte antes da publicação. Os critérios das notas estão em <a href="/como-avaliamos/">Como avaliamos</a>. As imagens de capas e telas vêm do ScreenScraper.fr e os vídeos de gameplay, do World of Longplays, sempre com crédito. Jogos e marcas citados pertencem aos seus respectivos donos; este é um site de fãs, sem vínculo com Nintendo, Sega, Sony ou qualquer outra empresa.</p>
 <h2>Onde acompanhar</h2><ul>{redes}</ul>"""
     contato = f"""<p>Quer sugerir um jogo, mandar uma correção, propor parceria ou só bater um papo sobre videogame?</p>
 <p>E-mail: <a href="mailto:contato@oultimocheckpoint.com.br"><b>contato@oultimocheckpoint.com.br</b></a> — respondemos em até 3 dias úteis.</p>
@@ -662,7 +674,20 @@ def paginas_institucionais():
 <li>Mais detalhes sobre como o Google usa dados de sites parceiros: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li></ul>
 <h2>5. Seus direitos</h2><p>Você pode mudar sua escolha sobre cookies a qualquer momento <a href="#" onclick="localStorage.removeItem('cookies-ok');location.reload();return false">clicando aqui</a>, e pode pedir informações ou a exclusão de dados pelo nosso <a href="/contato/">contato</a>.</p>
 <h2>6. Serviços de terceiros</h2><ul><li>Cloudflare (hospedagem e estatísticas)</li><li>Google Analytics (estatísticas, com consentimento)</li><li>Google AdSense (publicidade)</li><li>YouTube (vídeos incorporados)</li></ul>"""
-    return [('/sobre/', pagina_texto('Sobre o canal', '/sobre/', sobre, 'Conheça o O Último Checkpoint: canal e blog de jogos retrô.')),
+    metodo = """<p>Toda review do O Último Checkpoint segue o mesmo processo. Esta página explica como escolhemos os jogos, como chegamos à nota e de onde vêm as imagens e os dados.</p>
+<h2>1. A gente joga antes de escrever</h2><p>Nenhuma review é escrita a partir de resumo de outros sites. O Raoni joga (ou rejoga) o título antes de escrever, de preferência até o fim, e anota o que funciona, o que envelheceu e o que só fazia sentido na época da locadora. Quando um jogo não foi terminado, o texto diz isso.</p>
+<h2>2. Como chegamos à nota</h2><p>A nota é dada em letras, como no boletim da escola, e vale para quem vai jogar <b>hoje</b>, não só para a memória afetiva. Pesam quatro coisas:</p>
+<ul><li><b>Jogabilidade:</b> controle, ritmo e se o jogo ainda é divertido sem a nostalgia.</li>
+<li><b>Design:</b> fases, chefes, progressão e dificuldade justa (ou injusta).</li>
+<li><b>Apresentação:</b> gráficos e música para o que o console conseguia fazer.</li>
+<li><b>Importância:</b> o que o jogo trouxe de novo e o quanto influenciou quem veio depois.</li></ul>
+<p>A escala vai de <b>A+</b> (obra-prima, joga hoje sem desconto) a <b>F</b> (só por curiosidade histórica). Nos resultados de busca, a letra vira número: A+ = 10, A = 9,5, A- = 9, B+ = 8,5, B = 8, e assim por diante.</p>
+<h2>3. Fatos conferidos</h2><p>Datas, vendas e histórias de bastidores são conferidas em mais de uma fonte antes de entrar no texto. Quando uma informação é contestada ou só aparece em uma fonte, o texto avisa. Tempos de jogo, como no <a href="/post/jogos-de-super-nintendo-que-mais-demoram-para-zerar/">ranking dos jogos mais longos do Super Nintendo</a>, vêm do HowLongToBeat, com a data da consulta.</p>
+<h2>4. Imagens e vídeos</h2><p>Capas e telas vêm do ScreenScraper.fr; trechos de gameplay, do World of Longplays; os créditos ficam no fim de cada post. Jogos e marcas pertencem aos seus donos, e o site não tem vínculo com nenhuma empresa de games.</p>
+<h2>5. Afiliados não mudam a nota</h2><p>Alguns posts têm links de afiliado. Se você compra por eles, o canal ganha uma pequena comissão, sem custo extra para você. Esses links são marcados como publicidade e são colocados depois que o texto e a nota estão prontos: nenhuma empresa paga por review nem vê o texto antes.</p>
+<h2>6. Correções</h2><p>Errou, a gente corrige. Se você encontrou um dado errado, mande pelo <a href="/contato/">contato</a>: o texto é atualizado e a correção fica registrada no próprio post quando ela muda alguma conclusão.</p>"""
+    return [('/como-avaliamos/', pagina_texto('Como avaliamos os jogos', '/como-avaliamos/', metodo, 'Como o O Último Checkpoint escolhe, joga e dá nota aos jogos retrô: critérios, escala de notas, fontes e política de afiliados.')),
+            ('/sobre/', pagina_texto('Sobre o canal', '/sobre/', sobre, 'Conheça o O Último Checkpoint: canal e blog de jogos retrô.')),
             ('/contato/', pagina_texto('Contato', '/contato/', contato, 'Fale com o O Último Checkpoint.')),
             ('/politica-de-privacidade/', pagina_texto('Política de privacidade', '/politica-de-privacidade/', priv, 'Como o site O Último Checkpoint trata seus dados.'))]
 
@@ -899,7 +924,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/como-avaliamos/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def checar_links():

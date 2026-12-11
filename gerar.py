@@ -631,7 +631,7 @@ q.addEventListener('input',mostra);
 def pagina_busca():
     corpo = ('<section class="sec"><div class="topo-cat"><h1>Buscar no blog</h1>'
              '<input id="q" type="search" placeholder="Nome do jogo, console, assunto..." autofocus></div><div class="grade" id="res"></div></section>' + BUSCA_JS)
-    return pagina('Buscar', corpo, 'Busque reviews, dicas e histórias de jogos retrô.', '/busca/', caminho='/busca/')
+    return pagina('Buscar', corpo, 'Busque reviews, dicas e histórias de jogos retrô.', '/busca/', caminho='/busca/', extra_head='<meta name="robots" content="noindex">')
 
 def pagina_texto(titulo, caminho, html_corpo, desc):
     corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>{titulo.upper()}</span></div><article class="post institucional">'
@@ -816,7 +816,7 @@ def pagina_404(posts):
              '<p>Essa página não existe (ou mudou de endereço). Mas o jogo continua: tente a busca ou volte para o início.</p>'
              '<p><a class="btn cheio" href="/">CONTINUAR</a> <a class="btn" href="/busca/">BUSCAR</a></p></div></section>'
              + secao('MATÉRIAS RECENTES', [p for p in posts if p['categoria'] != 'dicas'][:4]))
-    return pagina('Página não encontrada', corpo, caminho=None)
+    return pagina('Página não encontrada', corpo, caminho=None, extra_head='<meta name="robots" content="noindex">')
 
 YT_SHORTS = []
 INSTAGRAM = 'https://www.instagram.com/oultimocheckpoint_/'
@@ -899,7 +899,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/', '/busca/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def checar_links():

@@ -156,7 +156,13 @@ def categoria_por_tags(tags):
 
 def carregar_md():
     posts = []
+    agenda_exp = os.path.join(AQUI, 'conteudo', 'expandidas', 'agenda.json')
+    agenda_exp = json.load(open(agenda_exp, encoding='utf8')) if os.path.exists(agenda_exp) else {}
     for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.md')):
+        slug_f = os.path.basename(f)[:-3]
+        exp = os.path.join(AQUI, 'conteudo', 'expandidas', slug_f + '.md')
+        if slug_f in agenda_exp and os.path.exists(exp) and ja_publicado({'data': agenda_exp[slug_f]}):
+            f = exp  # versão expandida entra no ar na data marcada (mesmo slug e mesma data de publicação)
         meta, corpo = _frontmatter(open(f, encoding='utf8').read())
         titulo = meta.get('title') or os.path.basename(f)[:-3]
         tags = meta.get('tags', [])
@@ -639,7 +645,8 @@ def paginas_institucionais():
 <h2>Quem escreve</h2><p>Todos os textos são escritos e revisados pelo Raoni, que joga (ou rejoga) cada título antes de escrever sobre ele. Fatos de bastidores são conferidos em mais de uma fonte antes da publicação. As imagens de capas e telas vêm do ScreenScraper.fr e os vídeos de gameplay, do World of Longplays, sempre com crédito. Jogos e marcas citados pertencem aos seus respectivos donos; este é um site de fãs, sem vínculo com Nintendo, Sega, Sony ou qualquer outra empresa.</p>
 <h2>Onde acompanhar</h2><ul>{redes}</ul>"""
     contato = f"""<p>Quer sugerir um jogo, mandar uma correção, propor parceria ou só bater um papo sobre videogame?</p>
-<p>O jeito mais rápido de falar com a gente é pelo direct do <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @oultimocheckpoint_</a>. Também lemos todos os comentários no <a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a>.</p>
+<p>E-mail: <a href="mailto:contato@oultimocheckpoint.com.br"><b>contato@oultimocheckpoint.com.br</b></a> — respondemos em até 3 dias úteis.</p>
+<p>Também dá para falar com a gente pelo direct do <a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram @oultimocheckpoint_</a>. E lemos todos os comentários no <a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a>.</p>
 <h2>Outras redes</h2><ul>{redes}</ul>"""
     priv = f"""<p>Última atualização: {data_br(date.today().isoformat())}.</p>
 <p>Esta política explica quais dados o site <b>oultimocheckpoint.com.br</b> coleta e como eles são usados, de acordo com a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p>

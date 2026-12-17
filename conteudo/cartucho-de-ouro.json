@@ -1,0 +1,214 @@
+{
+  "_como_usar": "Dados da página /cartucho-de-ouro/. Para anunciar um vencedor, copie o nome do jogo exatamente como está em 'jogo' para o campo 'vencedor' da categoria. Com todos os vencedores preenchidos, mude 'status' para 'encerrada'. Nova edição: copie o bloco de 2026 para o topo da lista 'edicoes' e troque ano, chamada e indicados. Chaves que começam com _ são comentários.",
+  "selo": "/images/cartucho-de-ouro-2026.jpg",
+  "_selo": "Imagem do selo/troféu no topo da página. Quando o troféu com o avatar chibi existir, salve em static/images/ e troque o caminho aqui.",
+  "sobre": [
+    "O Cartucho de Ouro é a premiação retrô do canal O Último Checkpoint. Enquanto as grandes premiações olham para o que saiu no ano, aqui a gente olha para trás: para a prateleira da locadora, para o fliperama da padaria, para a fita que a gente nunca conseguiu alugar.",
+    "Todo dezembro saem os indicados, com quatro jogos em cada categoria, e quem escolhe o vencedor é você, nas enquetes da aba Comunidade do canal no YouTube."
+  ],
+  "edicoes": [
+    {
+      "ano": 2026,
+      "status": "votacao",
+      "_status": "votacao = votação aberta ou aguardando o anúncio; encerrada = vencedores anunciados.",
+      "chamada": "Votação na aba Comunidade do YouTube de 13 a 23 de dezembro. Os vencedores saem entre 28 e 30 de dezembro, em vídeo e aqui no site.",
+      "post": "/post/cartucho-de-ouro-2026-indicados/",
+      "video": "",
+      "_video": "Link do vídeo dos vencedores no YouTube, quando sair.",
+      "categorias": [
+        {
+          "nome": "Clássico do Ano",
+          "descricao": "O jogo antigo que mais rendeu história, comentário e nostalgia por aqui em 2026.",
+          "vencedor": "",
+          "indicados": [
+            {
+              "jogo": "Donkey Kong Country (SNES)",
+              "detalhe": "Ganhou review e uma história completa em três partes.",
+              "link": "/post/donkey-kong-country-a-historia-completa/"
+            },
+            {
+              "jogo": "Mega Man X (SNES)",
+              "detalhe": "O robô azul que aprendeu a escalar parede.",
+              "link": "/post/mega-man-x-snes/"
+            },
+            {
+              "jogo": "The Legend of Zelda: A Link to the Past (SNES)",
+              "detalhe": "Dois mundos, um dos maiores mapas da era 16 bits.",
+              "link": "/post/the-legend-of-zelda-a-link-to-the-past-snes-analise-retro/"
+            },
+            {
+              "jogo": "Super Metroid (SNES)",
+              "detalhe": "Solidão, mapa interligado e o nascimento do metroidvania.",
+              "link": "/post/super-metroid-a-historia-completa/"
+            }
+          ]
+        },
+        {
+          "nome": "Melhor Trilha Sonora Retrô",
+          "descricao": "Aquela música que toca na cabeça até hoje.",
+          "vencedor": "",
+          "indicados": [
+            {
+              "jogo": "Donkey Kong Country 2 (SNES)",
+              "detalhe": "A trilha do David Wise, com \"Stickerbush Symphony\" puxando a fila."
+            },
+            {
+              "jogo": "Top Gear (SNES)",
+              "detalhe": "A música da primeira pista que todo brasileiro sabe cantarolar."
+            },
+            {
+              "jogo": "Chrono Trigger (SNES)",
+              "detalhe": "Yasunori Mitsuda e Nobuo Uematsu numa trilha atemporal."
+            },
+            {
+              "jogo": "Ys Book I & II (PC Engine CD)",
+              "detalhe": "A prova de que o CD do PC Engine fazia música de outro planeta em 1989."
+            }
+          ]
+        },
+        {
+          "nome": "Chefe Mais Injusto",
+          "descricao": "O chefe que fez você desligar o videogame com raiva.",
+          "vencedor": "",
+          "indicados": [
+            {
+              "jogo": "Sardius, de Super Ghouls 'n Ghosts (SNES)",
+              "detalhe": "Para enfrentar o final de verdade, você precisa zerar o jogo duas vezes.",
+              "link": "/post/super-ghouls-n-ghosts-snes/"
+            },
+            {
+              "jogo": "Red Falcon, de Contra III (SNES)",
+              "detalhe": "O final completo só aparece no modo difícil.",
+              "link": "/post/contra-iii-snes/"
+            },
+            {
+              "jogo": "Sigma, de Mega Man X (SNES)",
+              "detalhe": "Três formas seguidas, sem descanso."
+            },
+            {
+              "jogo": "Rugal, de The King of Fighters '94 (Neo Geo/arcade)",
+              "detalhe": "O chefe que inventou a expressão \"chefe da SNK\", aquele que lê todos os seus comandos e devora fichas."
+            }
+          ]
+        },
+        {
+          "nome": "Melhor Jogo para 2 Jogadores",
+          "descricao": "O jogo que valia a pena chamar o irmão, o primo ou o vizinho.",
+          "vencedor": "",
+          "indicados": [
+            {
+              "jogo": "TMNT IV: Turtles in Time (SNES)",
+              "detalhe": "O fliperama dentro de casa.",
+              "link": "/post/teenage-mutant-ninja-turtles-iv-turtles-in-time-snes/"
+            },
+            {
+              "jogo": "Contra III (SNES)",
+              "detalhe": "Dois soldados contra uma invasão alienígena inteira."
+            },
+            {
+              "jogo": "Sunset Riders (arcade/SNES)",
+              "detalhe": "Faroeste da Konami, nascido no fliperama."
+            },
+            {
+              "jogo": "Metal Slug (Neo Geo)",
+              "detalhe": "Explosão, tanque e pixel art que até hoje ninguém superou."
+            }
+          ]
+        },
+        {
+          "nome": "A Fita que a Locadora Nunca Tinha",
+          "descricao": "O jogo que só existia nas revistas, ou na casa daquele amigo rico.",
+          "vencedor": "",
+          "indicados": [
+            {
+              "jogo": "EarthBound (SNES)",
+              "detalhe": "Vendeu pouco nos Estados Unidos e quase não chegou aqui. Ele aparece no nosso ranking dos jogos de SNES que mais demoram para zerar.",
+              "link": "/post/jogos-de-super-nintendo-que-mais-demoram-para-zerar/"
+            },
+            {
+              "jogo": "Chrono Trigger (SNES)",
+              "detalhe": "Não saiu oficialmente nem na Europa nem no Brasil."
+            },
+            {
+              "jogo": "Terranigma (SNES)",
+              "detalhe": "Saiu na Europa, mas não nos Estados Unidos; por aqui, raridade absoluta."
+            },
+            {
+              "jogo": "Bonk's Adventure (PC Engine)",
+              "detalhe": "O mascote de um console que quase ninguém no Brasil viu de perto."
+            }
+          ]
+        },
+        {
+          "nome": "Vilão Inesquecível",
+          "descricao": "O vilão que a gente odeia e ama ao mesmo tempo.",
+          "vencedor": "",
+          "indicados": [
+            {
+              "jogo": "Kefka (Final Fantasy VI)",
+              "detalhe": "O vilão que não quer dominar o mundo. Ele consegue."
+            },
+            {
+              "jogo": "Ganon (A Link to the Past)",
+              "detalhe": "O clássico dos clássicos."
+            },
+            {
+              "jogo": "King K. Rool (Donkey Kong Country)",
+              "detalhe": "O crocodilo que roubou as bananas e o coração da gente."
+            },
+            {
+              "jogo": "Geese Howard (Fatal Fury, Neo Geo/arcade)",
+              "detalhe": "Terno, golpe de contra-ataque e uma das quedas mais famosas da história dos games."
+            }
+          ]
+        },
+        {
+          "nome": "Jogo Novo com Alma Retrô de 2026",
+          "descricao": "Jogos lançados em 2026 que parecem ter saído de um cartucho.",
+          "vencedor": "",
+          "indicados": [
+            {
+              "jogo": "Mina the Hollower (29/05/2026)",
+              "detalhe": "O jogo novo da Yacht Club Games, de Shovel Knight, com cara de Game Boy Color."
+            },
+            {
+              "jogo": "REPLACED (14/04/2026)",
+              "detalhe": "Plataforma cyberpunk com pixel art e iluminação de cinema."
+            },
+            {
+              "jogo": "Huntdown: Overtime (acesso antecipado desde 07/05/2026)",
+              "detalhe": "Ação de fliperama com clima de filme de VHS."
+            },
+            {
+              "jogo": "Castlevania: Belmont's Curse (15/10/2026)",
+              "detalhe": "A volta do chicote, com cara de clássico."
+            }
+          ]
+        },
+        {
+          "nome": "Melhor Relançamento de Clássico em 2026",
+          "descricao": "Para quem quer jogar os clássicos hoje, sem garimpar cartucho.",
+          "vencedor": "",
+          "indicados": [
+            {
+              "jogo": "Dragon Quest VII Reimagined (06/02/2026)",
+              "detalhe": "O RPG gigante do PlayStation reconstruído."
+            },
+            {
+              "jogo": "Marvel MaXimum Collection (27/03/2026)",
+              "detalhe": "Os jogos da Marvel da era dos fliperamas e 16 bits reunidos."
+            },
+            {
+              "jogo": "Ganbare Goemon Collection (02/07/2026)",
+              "detalhe": "Os jogos do Goemon, da Konami, do Famicom ao Game Boy Color."
+            },
+            {
+              "jogo": "Joe & Mac Retro Collection (29/10/2026)",
+              "detalhe": "Os três jogos dos homens das cavernas do Super Nintendo, com as versões japonesas."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

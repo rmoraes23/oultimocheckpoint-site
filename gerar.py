@@ -27,7 +27,7 @@ CATEGORIAS = {
 CANAL_ID = 'UCprtQO7hmIF7GStn6zCsXgA'
 MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Calendário gamer', '/calendario-gamer/'), ('Quiz', '/quiz/'), ('Ranking', '/melhores/'), ('Consoles', '/consoles/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
         ('Cartucho Esquecido', '/categoria/cartucho-esquecido/'), ('Histórias', '/categoria/historias/'),
-        ('Listas', '/categoria/listas/'), ('Wallpapers', '/wallpapers/')]
+        ('Listas', '/categoria/listas/'), ('Cartucho de Ouro', '/cartucho-de-ouro/'), ('Wallpapers', '/wallpapers/')]
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -611,6 +611,38 @@ def pagina_revista():
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px">{miolo}</div></section>'''
     return pagina('Revista Checkpoint', corpo, 'Revista Checkpoint Nº 01 grátis em PDF: Horizon, truques do SNES, ranking de jogos longos e Zelda.', '/revista/', og_img=f'{ed}-capa.jpg', caminho='/revista/')
 
+def pagina_cartucho_de_ouro():
+    """Página fixa da premiação. Os dados (indicados, vencedores, selo) ficam em conteudo/cartucho-de-ouro.json."""
+    d = json.load(open(os.path.join(AQUI, 'conteudo', 'cartucho-de-ouro.json'), encoding='utf8'))
+    def indicado(i, venc):
+        ganhou = venc and i['jogo'] == venc
+        nome = f'<a href="{esc(i["link"])}">{esc(i["jogo"])}</a>' if i.get('link') else esc(i['jogo'])
+        estilo = ' style="border:1px solid var(--ambar);border-radius:8px;padding:8px 12px;list-style:none;margin-left:-12px"' if ganhou else ''
+        return f'<li{estilo}>{"🏆 <b>VENCEDOR</b> · " if ganhou else ""}<b>{nome}</b>: {esc(i["detalhe"])}</li>'
+    edicoes = []
+    for ed in d['edicoes']:
+        cats = []
+        for n, c in enumerate(ed['categorias'], 1):
+            venc = c.get('vencedor', '').strip()
+            if venc and venc not in [i['jogo'] for i in c['indicados']]:
+                print(f'AVISO Cartucho de Ouro {ed["ano"]}: vencedor "{venc}" de "{c["nome"]}" não está entre os indicados (confira o nome)')
+            aviso = '' if venc else ('<p><span class="tag">VENCEDOR EM BREVE</span></p>' if ed.get('status') != 'encerrada' else '')
+            cats.append(f'<h3>{n}. {esc(c["nome"])}</h3><p>{esc(c["descricao"])}</p>{aviso}<ul>{"".join(indicado(i, venc) for i in c["indicados"])}</ul>')
+        encerrada = ed.get('status') == 'encerrada'
+        links = (f'<a class="btn" href="{esc(ed["post"])}">{"POST DA EDIÇÃO" if encerrada else "POST DOS INDICADOS"}</a> ' if ed.get('post') else '')
+        links += f'<a class="btn cheio" href="{esc(ed["video"])}" target="_blank" rel="noopener">VÍDEO DOS VENCEDORES</a>' if ed.get('video') else ''
+        etiqueta = 'VENCEDORES' if encerrada else 'INDICADOS · VOTAÇÃO'
+        edicoes.append(f'<h2 id="edicao-{ed["ano"]}">Edição {ed["ano"]} <span class="tag">{etiqueta}</span></h2>'
+                       f'<p>{esc(ed.get("chamada", ""))}</p>{f"<p>{links}</p>" if links else ""}{"".join(cats)}')
+    anos = ' · '.join(f'<a href="#edicao-{ed["ano"]}">{ed["ano"]}</a>' for ed in d['edicoes'])
+    sobre = ''.join(f'<p>{esc(x)}</p>' for x in d['sobre'])
+    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>CARTUCHO DE OURO</span></div><article class="post institucional">'
+             f'<h1>Cartucho de Ouro</h1><img class="capa" src="{esc(d["selo"])}" alt="Selo do Cartucho de Ouro, a premiação retrô do Último Checkpoint">'
+             f'<div class="conteudo">{sobre}<p><b>Edições:</b> {anos}</p>{"".join(edicoes)}</div></article>')
+    return pagina('Cartucho de Ouro: a premiação retrô do Último Checkpoint', corpo,
+                  'Cartucho de Ouro, a premiação retrô anual do canal O Último Checkpoint: categorias, indicados e vencedores de cada edição.',
+                  '/cartucho-de-ouro/', og_img=d['selo'], caminho='/cartucho-de-ouro/')
+
 REDES = [
     ('▶', 'YouTube', 'Vídeos e documentários retrô', YOUTUBE),
     ('♪', 'TikTok', 'Cortes e curiosidades', 'https://www.tiktok.com/@oultimocheckpoint_'),
@@ -966,7 +998,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/como-avaliamos/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/como-avaliamos/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/cartucho-de-ouro/', '/videos/', '/consoles/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def checar_links():
@@ -1013,6 +1045,7 @@ def main():
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))
     escrever('/wallpapers/', pagina_wallpapers())
     escrever('/revista/', pagina_revista())
+    escrever('/cartucho-de-ouro/', pagina_cartucho_de_ouro())
     escrever('/links/', pagina_links(posts))
     ids = {v['id'] for v in videos}
     videos += [{'id': p['youtube'], 'titulo': p['titulo'], 'data': p['data'][:10]} for p in posts if p.get('youtube') and p['youtube'] not in ids]

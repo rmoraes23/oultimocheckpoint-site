@@ -17,6 +17,7 @@ Por isso nasceu o **Cartucho de Ouro**: a premiação retrô do canal. São oito
 - As votações acontecem na aba **Comunidade** do [canal no YouTube](https://www.youtube.com/@o_ultimocheckpoint), uma ou duas categorias por dia, de 13 a 23 de dezembro.
 - Nos stories do [Instagram](https://www.instagram.com/oultimocheckpoint_/) rolam os duelos de desempate.
 - Os vencedores saem entre 28 e 30 de dezembro, em vídeo e aqui no site.
+- Todas as edições ficam reunidas na página fixa do [Cartucho de Ouro](/cartucho-de-ouro/).
 
 Os indicados foram escolhidos a partir do que mais rendeu conversa no canal e no site em 2026, e este ano a lista não fica só no Super Nintendo: Neo Geo, PC Engine e o bom e velho fliperama também estão na disputa.
 

@@ -25,3 +25,12 @@ Detalhes:
 - A data de publicação (`date`) do post continua sendo a da versão curta, mesmo que a expandida traga outra. Assim o post não muda de lugar na lista nem some por ter data futura.
 - O `python gerar.py` lista cada troca (`expandida no ar` / `expandida agendada`) e avisa quando algo não bate: agenda citando arquivo que não existe, expandida sem a curta de mesmo nome, data inválida (fica a curta) ou expandida fora da agenda (fica fora do ar).
 - Para conferir como o site fica numa data: `SIMULAR_DATA=2026-12-20 python gerar.py` (no Windows/PowerShell: `$env:SIMULAR_DATA="2026-12-20"; python gerar.py`, e depois `Remove-Item Env:SIMULAR_DATA`). Aceita também `2026-12-20T11:59`. Isso muda quais posts e expandidas aparecem; use só para olhar o `publico/` localmente.
+
+## Cartucho de Ouro (página fixa)
+
+A página `/cartucho-de-ouro/` (link no menu) é montada a partir de `conteudo/cartucho-de-ouro.json`.
+
+- Anunciar um vencedor: copie o nome do jogo exatamente como está em `jogo` para o campo `vencedor` da categoria. Se o nome não bater, o `python gerar.py` avisa.
+- Com todos os vencedores preenchidos, troque `status` para `encerrada` e, se quiser, ponha o link do vídeo em `video`.
+- Nova edição: copie o bloco da edição anterior para o topo de `edicoes` e troque ano, chamada e indicados.
+- Selo/troféu do topo: campo `selo` (hoje a arte de 2026; troque quando o troféu com o avatar chibi existir).

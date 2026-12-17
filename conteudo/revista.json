@@ -1,0 +1,29 @@
+{
+  "_como_usar": "Uma entrada por edição, a mais nova primeiro. Link ou preço vazio (\"\") esconde o botão/a linha. Arquivos da edição ficam em static/revista/ (pdf, capa e páginas de amostra).",
+  "apresentacao": "A revista do canal, no estilo das revistas de videogame dos anos 90. Baixe, leia e compartilhe.",
+  "edicoes": [
+    {
+      "numero": "01",
+      "mes": "DEZEMBRO 2026",
+      "paginas": 24,
+      "titulo": "Horizon, os truques impossíveis do SNES e os jogos mais longos",
+      "resumo_home": "Horizon, os truques impossíveis do SNES, os jogos mais longos e Zelda.",
+      "materias": [
+        "Horizon: o fim do mundo que parece real demais",
+        "SNES: 7 jogos que pareciam impossíveis no console",
+        "Ranking: os jogos de SNES que mais demoram pra zerar",
+        "Zelda: A Link to the Past — história e análise",
+        "Seu save sumiu? A bateria dos cartuchos",
+        "Versus, calendário de dezembro, quiz e pôster"
+      ],
+      "pdf": "checkpoint-01.pdf",
+      "capa": "checkpoint-01-capa.jpg",
+      "amostras": ["checkpoint-01-p04.jpg", "checkpoint-01-p08.jpg", "checkpoint-01-p12.jpg"],
+      "impressa": {
+        "preco": "",
+        "uiclap": "",
+        "clube_de_autores": ""
+      }
+    }
+  ]
+}

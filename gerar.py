@@ -486,11 +486,18 @@ def home(posts):
              + bloco_quiz_home() + bloco_instagram(posts) + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
     return pagina('', corpo, extra_head=LD_SITE)
 
+def revista_dados():
+    """conteudo/revista.json: edições da Revista Checkpoint (a mais nova primeiro)."""
+    return json.load(open(os.path.join(AQUI, 'conteudo', 'revista.json'), encoding='utf8'))
+
 def bloco_revista_home():
-    return '''<section class="sec wpp revista-home"><div><h2>Revista <em>Checkpoint</em> Nº 01</h2>
-<p>A revista do canal, no estilo das revistas de videogame dos anos 90: Horizon, os truques impossíveis do SNES, os jogos mais longos e Zelda. 24 páginas, grátis em PDF.</p>
-<a class="btn cheio ler" href="/revista/checkpoint-01.pdf" download>BAIXAR PDF</a> <a class="btn ler" href="/revista/">VER A REVISTA</a></div>
-<a href="/revista/"><img src="/revista/checkpoint-01-capa.jpg" alt="Capa da revista Checkpoint Nº 01" loading="lazy"></a></section>'''
+    ed = revista_dados()['edicoes'][0]
+    n, imp = esc(ed['numero']), ed.get('impressa', {})
+    extra = ' Também impressa.' if imp.get('uiclap') or imp.get('clube_de_autores') else ''
+    return f'''<section class="sec wpp revista-home"><div><h2>Revista <em>Checkpoint</em> Nº {n}</h2>
+<p>A revista do canal, no estilo das revistas de videogame dos anos 90: {esc(ed['resumo_home'])} {ed['paginas']} páginas, grátis em PDF.{extra}</p>
+<a class="btn cheio ler" href="/revista/{esc(ed['pdf'])}" download>BAIXAR PDF</a> <a class="btn ler" href="/revista/">VER A REVISTA</a></div>
+<a href="/revista/"><img src="/revista/{esc(ed['capa'])}" alt="Capa da revista Checkpoint Nº {n}" loading="lazy"></a></section>'''
 
 def bloco_wallpapers_home():
     return '''<section class="sec wpp"><div><h2>Wallpapers <em>retrô</em></h2>
@@ -597,19 +604,38 @@ def pagina_wallpapers():
     corpo = f'<section class="sec"><div class="topo-cat"><h1>Wallpapers</h1><p>Artes do canal para usar no PC e no celular. Uso pessoal liberado.</p></div><div class="galeria">{"".join(itens)}</div></section>'
     return pagina('Wallpapers', corpo, 'Wallpapers retrô grátis do canal O Último Checkpoint para PC e celular.', '/wallpapers/', caminho='/wallpapers/')
 
+def botoes_compra(imp):
+    """Botões da versão impressa; link vazio no revista.json = botão escondido."""
+    lojas = [('uiclap', 'COMPRAR NA UICLAP'), ('clube_de_autores', 'COMPRAR NO CLUBE DE AUTORES')]
+    bts = ' '.join(f'<a class="btn" href="{esc(imp[k])}" target="_blank" rel="noopener">{rot}</a>' for k, rot in lojas if imp.get(k))
+    if not bts: return ''
+    preco = f' · {esc(imp["preco"])}' if imp.get('preco') else ''
+    return f'<div class="comprar" id="comprar" style="margin:14px 0"><span class="tag">VERSÃO IMPRESSA{preco}</span><p>{bts}</p></div>'
+
 def pagina_revista():
-    ed = '/revista/checkpoint-01'
-    tam = os.path.getsize(os.path.join(AQUI, 'static', 'revista', 'checkpoint-01.pdf')) / 1e6
-    miolo = ''.join(f'<img src="{ed}-{p}.jpg" alt="Página da revista" loading="lazy" style="width:100%;border-radius:6px">' for p in ('p04', 'p08', 'p12'))
-    corpo = f'''<section class="sec"><div class="topo-cat"><h1>Revista Checkpoint</h1><p>A revista do canal, no estilo das revistas de videogame dos anos 90. Baixe, leia e compartilhe.</p></div>
+    dados = revista_dados()
+    eds = dados['edicoes']
+    ed = eds[0]
+    base, n = '/revista/', esc(ed['numero'])
+    tam = os.path.getsize(os.path.join(AQUI, 'static', 'revista', ed['pdf'])) / 1e6
+    miolo = ''.join(f'<img src="{base}{esc(a)}" alt="Página da revista" loading="lazy" style="width:100%;border-radius:6px">' for a in ed.get('amostras', []))
+    itens = ''.join(f'<li>{esc(m)}</li>' for m in ed.get('materias', []))
+    corpo = f'''<section class="sec"><div class="topo-cat"><h1>Revista Checkpoint</h1><p>{esc(dados.get('apresentacao', ''))}</p></div>
 <div style="display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start">
-<a href="{ed}.pdf" style="flex:0 1 340px"><img src="{ed}-capa.jpg" alt="Capa da revista Checkpoint Nº 01" style="width:100%;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.4)"></a>
-<div style="flex:1 1 300px"><span class="tag">Nº 01 · DEZEMBRO 2026 · 24 PÁGINAS</span>
-<h2>Horizon, os truques impossíveis do SNES e os jogos mais longos</h2>
-<ul><li>Horizon: o fim do mundo que parece real demais</li><li>SNES: 7 jogos que pareciam impossíveis no console</li><li>Ranking: os jogos de SNES que mais demoram pra zerar</li><li>Zelda: A Link to the Past — história e análise</li><li>Seu save sumiu? A bateria dos cartuchos</li><li>Versus, calendário de dezembro, quiz e pôster</li></ul>
-<p><a class="btn cheio" href="{ed}.pdf" download>BAIXAR PDF ({tam:.0f} MB)</a> <a class="btn" href="{ed}.pdf" target="_blank">LER NO NAVEGADOR</a></p></div></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px">{miolo}</div></section>'''
-    return pagina('Revista Checkpoint', corpo, 'Revista Checkpoint Nº 01 grátis em PDF: Horizon, truques do SNES, ranking de jogos longos e Zelda.', '/revista/', og_img=f'{ed}-capa.jpg', caminho='/revista/')
+<a href="{base}{esc(ed['pdf'])}" style="flex:0 1 340px"><img src="{base}{esc(ed['capa'])}" alt="Capa da revista Checkpoint Nº {n}" style="width:100%;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.4)"></a>
+<div style="flex:1 1 300px"><span class="tag">Nº {n} · {esc(ed['mes'])} · {ed['paginas']} PÁGINAS</span>
+<h2>{esc(ed['titulo'])}</h2>
+<ul>{itens}</ul>
+<p><a class="btn cheio" href="{base}{esc(ed['pdf'])}" download>BAIXAR PDF ({tam:.0f} MB)</a> <a class="btn" href="{base}{esc(ed['pdf'])}" target="_blank">LER NO NAVEGADOR</a></p>
+{botoes_compra(ed.get('impressa', {}))}</div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px">{miolo}</div>'''
+    if len(eds) > 1:   # edições anteriores
+        cards = ''.join(f'''<div style="text-align:center"><a href="{base}{esc(e['pdf'])}"><img src="{base}{esc(e['capa'])}" alt="Capa da revista Checkpoint Nº {esc(e['numero'])}" loading="lazy" style="width:100%;border-radius:6px"></a>
+<p><b>Nº {esc(e['numero'])}</b> · {esc(e['mes'])}<br><a class="btn" href="{base}{esc(e['pdf'])}" download>PDF</a> {botoes_compra(e.get('impressa', {})).replace(' id="comprar"', '')}</p></div>''' for e in eds[1:])
+        corpo += f'<h2 style="margin-top:40px">Edições anteriores</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px">{cards}</div>'
+    corpo += '</section>'
+    desc = f'Revista Checkpoint Nº {ed["numero"]} grátis em PDF: {ed["resumo_home"]}'
+    return pagina('Revista Checkpoint', corpo, desc, '/revista/', og_img=f'{base}{ed["capa"]}', caminho='/revista/')
 
 REDES = [
     ('▶', 'YouTube', 'Vídeos e documentários retrô', YOUTUBE),

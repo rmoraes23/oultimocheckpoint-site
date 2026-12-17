@@ -166,16 +166,49 @@ def categoria_por_tags(tags):
     if 'hist' in t and 'análise' not in t and 'analise' not in t: return 'historias'
     return 'review'
 
+def carregar_agenda_expandidas():
+    """conteudo/expandidas/agenda.json: {"slug": "AAAA-MM-DD"}. Ao meio-dia (Brasília) da data, conteudo/expandidas/<slug>.md
+    substitui conteudo/posts/<slug>.md no build. Chaves que começam com "_" são comentários."""
+    pasta = os.path.join(AQUI, 'conteudo', 'expandidas')
+    arq = os.path.join(pasta, 'agenda.json')
+    bruta = json.load(open(arq, encoding='utf8')) if os.path.exists(arq) else {}
+    agenda = {}
+    for slug, data in bruta.items():
+        if slug.startswith('_'): continue
+        if not os.path.exists(os.path.join(pasta, slug + '.md')):
+            print(f'aviso: agenda das expandidas cita {slug}, mas não existe conteudo/expandidas/{slug}.md'); continue
+        if not os.path.exists(os.path.join(AQUI, 'conteudo', 'posts', slug + '.md')):
+            print(f'aviso: expandida {slug} não tem versão curta em conteudo/posts/{slug}.md com o mesmo nome, então nunca entra no ar'); continue
+        try:
+            date.fromisoformat(str(data)[:10])
+        except ValueError:
+            print(f'aviso: data inválida para a expandida {slug} ({data!r}); continua no ar a versão curta'); continue
+        agenda[slug] = str(data)[:10]
+    for f in sorted(glob.glob(os.path.join(pasta, '*.md'))):
+        slug = os.path.basename(f)[:-3]
+        if slug not in bruta:
+            print(f'aviso: conteudo/expandidas/{slug}.md não está em agenda.json, fica fora do ar')
+    return agenda
+
 def carregar_md():
     posts = []
-    agenda_exp = os.path.join(AQUI, 'conteudo', 'expandidas', 'agenda.json')
-    agenda_exp = json.load(open(agenda_exp, encoding='utf8')) if os.path.exists(agenda_exp) else {}
+    agenda_exp = carregar_agenda_expandidas()
     for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.md')):
         slug_f = os.path.basename(f)[:-3]
-        exp = os.path.join(AQUI, 'conteudo', 'expandidas', slug_f + '.md')
-        if slug_f in agenda_exp and os.path.exists(exp) and ja_publicado({'data': agenda_exp[slug_f]}):
-            f = exp  # versão expandida entra no ar na data marcada (mesmo slug e mesma data de publicação)
         meta, corpo = _frontmatter(open(f, encoding='utf8').read())
+        exp = os.path.join(AQUI, 'conteudo', 'expandidas', slug_f + '.md')
+        if slug_f in agenda_exp and os.path.exists(exp):
+            if ja_publicado({'data': agenda_exp[slug_f]}):
+                # versão expandida entra no ar na data marcada: mesmo slug (mesma URL) e mesma data de publicação da curta
+                data_curta = meta.get('date')
+                meta, corpo = _frontmatter(open(exp, encoding='utf8').read())
+                if data_curta:
+                    if meta.get('date') and meta['date'][:10] != data_curta[:10]:
+                        print(f'aviso: expandida {slug_f} tem date {meta["date"]}, mantida a da curta ({data_curta})')
+                    meta['date'] = data_curta
+                print('expandida no ar', agenda_exp[slug_f], slug_f)
+            else:
+                print('expandida agendada', agenda_exp[slug_f], slug_f)
         titulo = meta.get('title') or os.path.basename(f)[:-3]
         tags = meta.get('tags', [])
         if isinstance(tags, str): tags = [tags]
@@ -190,13 +223,22 @@ def carregar_md():
 
 HORA_PUBLICACAO = 12  # posts com data futura só aparecem a partir do meio-dia (Brasília) do dia marcado
 
+def agora():
+    """Hora atual. Para conferir como o site fica em outra data: SIMULAR_DATA=2026-12-20 python gerar.py
+    (ou 2026-12-20T11:59; horário de Brasília). Só muda quais posts e expandidas já estão no ar."""
+    from datetime import datetime, timezone, timedelta
+    sim = os.environ.get('SIMULAR_DATA', '').strip()
+    if not sim: return datetime.now(timezone.utc)
+    d = datetime.fromisoformat(sim if 'T' in sim else sim + 'T23:59')
+    return d.replace(tzinfo=timezone(timedelta(hours=-3))) if d.tzinfo is None else d
+
 def ja_publicado(p):
     from datetime import datetime, timezone, timedelta
     try:
         quando = datetime.fromisoformat(p['data'][:10]).replace(hour=HORA_PUBLICACAO, tzinfo=timezone(timedelta(hours=-3)))
     except ValueError:
         return True
-    return datetime.now(timezone.utc) >= quando
+    return agora() >= quando
 
 # nomes únicos de console (as páginas /console/ dependem disso)
 CONSOLE_ALIAS = {'snes': 'Super Nintendo', 'super nes': 'Super Nintendo', 'super nintendo (snes)': 'Super Nintendo',
@@ -959,6 +1001,7 @@ def escrever(rel, conteudo):
     open(destino, 'w', encoding='utf8').write(conteudo)
 
 def main():
+    if os.environ.get('SIMULAR_DATA'): print('SIMULAÇÃO: gerando o site como se fosse', agora().isoformat(), '(não publique esta saída)')
     posts = carregar()  # antes de copiar: gera as capas das dicas em static/
     if os.path.exists(SAIDA): shutil.rmtree(SAIDA)
     shutil.copytree(os.path.join(AQUI, 'static'), SAIDA)

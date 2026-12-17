@@ -437,7 +437,7 @@ def home(posts):
     por = lambda c, n=4: [p for p in posts if p['categoria'] == c][:n]
     pool = notas + [p for p in materias[5:] if p not in notas]
     corpo = (ticker(posts) + carrossel(destaques) + hoje_na_historia(posts) + mosaico(pool[:5]) + bloco_shorts()
-             + '<section class="sec rec-wrap"><div>' + lista_recentes([p for p in materias if p not in destaques and p not in pool[:5]][:32], len(posts))
+             + '<section class="sec rec-wrap"><div>' + lista_recentes(materias[:32], len(posts))  # da mais nova para a mais antiga, mesmo repetindo o carrossel e o mosaico
              + '</div>' + lateral(posts) + '</section>' + bloco_revista_home()
              + secao('DICAS', por('dicas'), '/categoria/dicas/')
              + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/')

@@ -316,10 +316,10 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <div class="wrap"><nav>{menu}</nav></div></header>
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap rod"><div><div class="logo"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></div>
-<p>Salve o seu jogo e até a próxima viagem no tempo.</p></div>
+<p>Salve o seu jogo e até a próxima viagem no tempo.</p>{caixa_newsletter('nl-rod', '<b>CHECKPOINT DA SEMANA</b>', 'As matérias novas da semana no seu e-mail.')}</div>
 <div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/revista/">Revista</a><a href="/sobre/">Sobre</a><a href="/como-avaliamos/">Como avaliamos</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
-{CONSENTIMENTO}</body></html>'''
+{NL_JS if config_newsletter() else ''}{CONSENTIMENTO}</body></html>'''
 
 def selo(p):
     return f'<span class="nota">NOTA {esc(p["nota"])}</span>' if p.get('nota') else ''
@@ -400,11 +400,30 @@ def lista_recentes(posts, total):
     return (f'<div class="cab"><h2>MATÉRIAS RECENTES</h2><span class="mais">{total} PUBLICADAS</span></div>'
             f'<div class="rec-lista">{linhas}</div>{botao}{js}')
 
+NEWSLETTER = os.path.join(AQUI, 'conteudo', 'newsletter.json')  # endereço do formulário do serviço de e-mail (ver LEIA-ME)
+
+def config_newsletter():
+    try:
+        c = json.load(open(NEWSLETTER, encoding='utf8'))
+    except (OSError, ValueError):
+        return {}
+    return c if (c.get('acao') or '').startswith('https://') else {}
+
+NL_JS = ('<script>document.querySelectorAll(".nl-form").forEach(function(f){f.addEventListener("submit",function(){'
+         'setTimeout(function(){f.outerHTML=\'<p class="nl-ok">Quase lá! Confira seu e-mail para confirmar a inscrição.</p>\'},300)})})</script>')
+
 def form_newsletter():
-    # TODO: plugar provedor de newsletter (ex.: Buttondown ou Mailchimp) — action="#" é placeholder e não envia nada
-    return ('<!-- TODO: plugar provedor de newsletter (ex.: Buttondown ou Mailchimp) — action="#" é placeholder e não envia nada -->'
-            '<form class="nl-form" action="#" method="post"><input type="email" name="email" placeholder="Seu melhor e-mail" required aria-label="Seu e-mail">'
+    """Formulário de inscrição da newsletter "Checkpoint da semana". Sem endereço em conteudo/newsletter.json, não aparece."""
+    c = config_newsletter()
+    if not c: return ''
+    ocultos = ''.join(f'<input type="hidden" name="{esc(k)}" value="{esc(str(v))}">' for k, v in (c.get('campos_ocultos') or {}).items())
+    return (f'<form class="nl-form" action="{esc(c["acao"])}" method="post" target="_blank">{ocultos}'
+            f'<input type="email" name="{esc(c.get("campo_email") or "EMAIL")}" placeholder="Seu melhor e-mail" required aria-label="Seu e-mail">'
             '<button class="btn cheio" type="submit">ASSINAR</button></form>')
+
+def caixa_newsletter(classe, titulo, texto):
+    form = form_newsletter()
+    return f'<div class="{classe}">{titulo}<p>{texto}</p>{form}</div>' if form else ''
 
 SCRIPT_PROGRESSO = ('<div id="progresso-leitura"></div><script>(function(){var b=document.getElementById("progresso-leitura");'
                     'function u(){var h=document.documentElement,s=h.scrollTop,m=h.scrollHeight-h.clientHeight;'
@@ -425,7 +444,7 @@ def lateral(posts):
             f'<div class="lt-box"><div class="lt-cab">PRÓXIMOS LANÇAMENTOS</div><ul class="lt-lanc">{lanc}</ul>'
             f'<a class="btn lt-btn" href="/calendario-gamer/">CALENDÁRIO COMPLETO</a></div>'
             f'<div class="lt-box"><div class="lt-cab">COMUNIDADE</div><div class="lt-redes">{com}</div></div>'
-            f'<div class="lt-box"><div class="lt-cab">NEWSLETTER</div><p>Receba as matérias por e-mail. Sem spam.</p>{form_newsletter()}</div></aside>')
+            + caixa_newsletter('lt-box', '<div class="lt-cab">NEWSLETTER</div>', 'O Checkpoint da semana no seu e-mail. Sem spam.') + '</aside>')
 
 def bloco_instagram(posts):
     no_ar = {p['slug'] for p in posts}
@@ -582,7 +601,7 @@ def pagina_post(p, posts):
 <div class="article-wrap"><article class="post"><div class="conteudo">{htm}</div>
 {caixa_nota(p)}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE</a></div>
-<div class="nl-post"><h3>Receba as matérias por e-mail</h3><p>As novidades do blog, direto na sua caixa de entrada. Sem spam.</p>{form_newsletter()}</div>
+{caixa_newsletter('nl-post', '<h3>Checkpoint da semana</h3>', 'Um resumo por semana com as matérias novas do blog, direto no seu e-mail. Sem spam.')}
 </article>{lado}</div>
 {secao("LEIA TAMBÉM", rel, f"/console/{slugify(p['console'])}/" if mesmo else f"/categoria/{p['categoria']}/", sobre)}'''
     og = gerar_og(p)
@@ -961,9 +980,19 @@ def para_webp():
         if n != t: open(h, 'w', encoding='utf8').write(n)
     print(len(trocas), 'imagens em WebP')
 
+def data_rss(iso):
+    """Data no formato que o RSS pede (RFC 822), meio-dia de Brasília."""
+    from datetime import datetime, timezone, timedelta
+    from email.utils import format_datetime
+    try:
+        d = datetime.fromisoformat(iso[:10]).replace(hour=HORA_PUBLICACAO, tzinfo=timezone(timedelta(hours=-3)))
+    except ValueError:
+        return ''
+    return format_datetime(d)
+
 def rss(posts):
-    itens = ''.join(f'<item><title>{esc(p["titulo"])}</title><link>{SITE}/post/{p["slug"]}/</link><guid>{SITE}/post/{p["slug"]}/</guid><pubDate>{p["data"]}</pubDate><description>{esc(p["resumo"])}</description></item>' for p in posts[:20])
-    return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
+    itens = ''.join(f'<item><title>{esc(p["titulo"])}</title><link>{SITE}/post/{p["slug"]}/</link><guid>{SITE}/post/{p["slug"]}/</guid><pubDate>{data_rss(p["data"])}</pubDate><description>{esc(p["resumo"])}</description></item>' for p in posts[:20])
+    return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description><language>pt-BR</language><atom:link href="{SITE}/rss.xml" rel="self" type="application/rss+xml"/>{itens}</channel></rss>'
 
 def sitemap(posts):
     urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/como-avaliamos/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]

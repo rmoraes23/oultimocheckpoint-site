@@ -1,0 +1,6 @@
+{
+  "_comentario": "Newsletter 'Checkpoint da semana'. Cole em 'acao' o endereço do formulário do Brevo (Contatos > Formulários > Compartilhar > Código HTML: o action do <form>, algo como https://xxxx.sibforms.com/serve/XXXX). Vazio = o formulário não aparece no site. Não coloque chaves de API aqui.",
+  "acao": "",
+  "campo_email": "EMAIL",
+  "campos_ocultos": {"email_address_check": "", "locale": "pt"}
+}

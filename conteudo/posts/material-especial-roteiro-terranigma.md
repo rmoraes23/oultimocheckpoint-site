@@ -1,6 +1,6 @@
 ---
 title: "Material especial: roteiro do episódio sobre Terranigma"
-date: "2027-01-12"
+date: "2026-12-18"
 console: "Super Nintendo"
 coverImage: "/img/quarto.jpg"
 tags: ["Terranigma", "Cartucho Esquecido", "Material especial"]

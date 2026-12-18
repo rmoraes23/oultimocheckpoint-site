@@ -1,0 +1,8 @@
+{
+  "_como_ligar": "Comentários nos posts com Giscus (grátis, sem anúncio, guardados nas Discussions do GitHub). 1) No GitHub, em Settings do repositório, marque 'Discussions'. 2) Instale o app em https://github.com/apps/giscus só nesse repositório. 3) Em https://giscus.app/pt, digite o repositório, escolha a categoria 'Announcements' e copie data-repo-id e data-category-id para os campos abaixo. Com algum campo vazio, os comentários ficam escondidos.",
+  "repo": "rmoraes23/oultimocheckpoint-site",
+  "repo_id": "",
+  "categoria": "Announcements",
+  "categoria_id": "",
+  "tema": "dark"
+}

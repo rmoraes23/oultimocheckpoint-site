@@ -7,7 +7,7 @@ developer: "Quintet"
 genre: "Action RPG"
 coverImage: "/images/terranigma-snes-cartucho-esquecido.jpg"
 youtube: "c7HmyDcNX9Y"
-tags: ["Terranigma", "Cartucho Esquecido", "SNES", "RPG"]
+tags: ["Terranigma", "Cartucho Esquecido", "Super Nintendo", "RPG"]
 category: "cartucho-esquecido"
 description: "Terranigma, da Quintet, é o RPG de Super Nintendo em que você recria o mundo do zero. Nunca saiu nos EUA, ficou 30 anos sem relançamento e volta em 14 de janeiro de 2027."
 ---

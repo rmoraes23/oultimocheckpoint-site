@@ -334,3 +334,21 @@ section.hoje{display:flex;align-items:center;gap:14px;background:var(--card);bor
 .tabela{overflow-x:auto;margin:1.2em 0}.tabela table{border-collapse:collapse;width:100%;font-size:.95em}.tabela th,.tabela td{padding:8px 10px;border-bottom:1px solid rgba(127,127,127,.3);text-align:left;white-space:nowrap}.tabela th{font-weight:700;border-bottom-width:2px}.tabela td:nth-child(2){white-space:normal}
 /* celular: ranking e revista não passam da largura da tela */
 @media(max-width:560px){.rk{grid-template-columns:34px 64px minmax(0,1fr) auto;gap:10px;padding-right:10px}.rk img{width:64px;height:44px}.rk b{font-size:17px;overflow-wrap:anywhere}.rk-nota{font-size:20px;min-width:42px;padding:4px 6px}.revista-home{grid-template-columns:minmax(0,1fr)}.revista-home>*{min-width:0}.revista-home h2{flex-wrap:wrap}}
+/* onde jogar hoje, séries, filtro das reviews, comentários */
+.onde-jogar{margin:0 0 26px;padding:18px 20px;border:1px solid var(--borda);border-left:4px solid var(--ciano);border-radius:10px;background:var(--card)}
+.onde-jogar .oj-cab{font-family:var(--pix);font-size:14px;color:var(--ciano);letter-spacing:.5px}
+.onde-jogar ul{margin:10px 0 12px;padding-left:20px}.onde-jogar li{margin:4px 0}.onde-jogar a:not(.btn){color:var(--ambar);text-decoration:underline}
+.onde-jogar small{display:block;color:var(--sub);font-size:12px;margin-top:8px}
+.tag.serie{background:var(--ciano);color:#111;margin-left:6px}
+.fr-lista{display:flex;flex-direction:column;gap:12px}
+.fr-item{display:grid;grid-template-columns:64px 120px 1fr auto;gap:16px;align-items:center;padding:10px;border:1px solid var(--borda);border-radius:10px;background:var(--card);position:relative}
+.fr-item:hover{border-color:var(--ambar)}.fr-ano{font-family:Anton;font-size:24px;color:var(--ambar);text-align:center}
+.fr-item img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:6px}.fr-txt small{color:var(--sub);font-size:12px;font-family:var(--pix)}.fr-txt b{display:block;font-size:18px}
+.fr-item .nota{position:static}
+.filtros{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:-8px 0 22px}
+.filtros label{display:flex;flex-direction:column;gap:4px;font-family:var(--pix);font-size:12px;color:var(--sub)}
+.filtros select{background:var(--card);color:var(--txt);border:1px solid #3a3644;border-radius:6px;padding:9px 10px;font:inherit;font-size:14px}
+.card[hidden]{display:none}
+.btn.sorteio{margin-right:8px;padding-left:12px;padding-right:12px}
+.comentarios{margin:30px 0}.comentarios h3{font-family:Anton;font-size:26px;text-transform:uppercase}.comentarios p{color:var(--sub);margin:4px 0 14px}
+@media(max-width:560px){.fr-item{grid-template-columns:44px 90px 1fr}.fr-item img{width:90px}.fr-item .nota{grid-column:3;justify-self:start}.fr-ano{font-size:18px}.fr-txt b{font-size:15px}}

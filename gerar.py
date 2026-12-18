@@ -25,7 +25,7 @@ CATEGORIAS = {
     'listas': ('Listas', 'Seleções de jogos para cada momento: curtos, esquecidos, para jogar a dois.'),
 }
 CANAL_ID = 'UCprtQO7hmIF7GStn6zCsXgA'
-MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Calendário gamer', '/calendario-gamer/'), ('Quiz', '/quiz/'), ('Ranking', '/melhores/'), ('Consoles', '/consoles/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
+MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Calendário gamer', '/calendario-gamer/'), ('Quiz', '/quiz/'), ('Ranking', '/melhores/'), ('Consoles', '/consoles/'), ('Séries', '/franquias/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
         ('Cartucho Esquecido', '/categoria/cartucho-esquecido/'), ('Histórias', '/categoria/historias/'),
         ('Listas', '/categoria/listas/'), ('Wallpapers', '/wallpapers/')]
 
@@ -629,13 +629,13 @@ def pagina_franquia(f, lista):
              f'<div class="topo-cat"><h1>{esc(f["nome"])}</h1><p>{esc(f.get("desc", ""))}</p><span class="itens">{len(lista)} MATÉRIAS, EM ORDEM DE LANÇAMENTO</span></div>'
              f'<div class="fr-lista">{"".join(item_franquia(p) for p in lista)}</div></section>')
     return pagina(f'{f["nome"]}: todos os jogos da série', corpo, f'{f["nome"]} no O Último Checkpoint: reviews, notas e histórias dos jogos da série, em ordem de lançamento.',
-                  '/consoles/', lista[0]['capa'] or '/img/quarto.jpg', f'/franquia/{f["slug"]}/')
+                  '/franquias/', lista[0]['capa'] or '/img/quarto.jpg', f'/franquia/{f["slug"]}/')
 
 def pagina_franquias():
     itens = ''.join(f'<a class="lk" href="/franquia/{s}/"><span class="ic">▶</span><span><b>{esc(f["nome"])}</b><small>{len(l)} matérias</small></span></a>'
                     for s, (f, l) in sorted(SERIES_ATIVAS.items(), key=lambda kv: -len(kv[1][1])))
     corpo = f'<section class="sec"><div class="topo-cat"><h1>Séries</h1><p>As franquias clássicas com todos os jogos que já passaram por aqui, em ordem de lançamento.</p></div><div class="lista-consoles">{itens}</div></section>'
-    return pagina('Séries de games clássicos', corpo, 'Mega Man, Castlevania, Donkey Kong Country, Zelda e outras séries clássicas: reviews e histórias em ordem de lançamento.', '/consoles/', caminho='/franquias/')
+    return pagina('Séries de games clássicos', corpo, 'Mega Man, Castlevania, Donkey Kong Country, Zelda e outras séries clássicas: reviews e histórias em ordem de lançamento.', '/franquias/', caminho='/franquias/')
 
 # ---------- comentários com Giscus (conteudo/comentarios.json) ----------
 COMENTARIOS = ler_json('comentarios.json', {})

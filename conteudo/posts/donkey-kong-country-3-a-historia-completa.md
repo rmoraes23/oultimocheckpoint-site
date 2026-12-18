@@ -1,4 +1,5 @@
 ---
+year: "1996"
 title: "Donkey Kong Country 3: a história completa do jogo"
 date: "2026-12-05"
 console: "Super Nintendo"

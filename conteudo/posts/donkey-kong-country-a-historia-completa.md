@@ -1,4 +1,5 @@
 ---
+year: "1994"
 title: "Donkey Kong Country: a história completa do jogo"
 date: "2026-11-16"
 console: "Super Nintendo"

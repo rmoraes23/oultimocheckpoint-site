@@ -1,4 +1,5 @@
 ---
+year: "1998"
 title: "Ocarina of Time: o jogo que ensinou os games a serem 3D"
 date: "2026-11-04"
 console: "Nintendo 64"

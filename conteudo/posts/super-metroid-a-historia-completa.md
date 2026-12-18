@@ -1,4 +1,5 @@
 ---
+year: "1994"
 title: "Super Metroid: a história completa do jogo"
 date: "2026-12-01"
 console: "Super Nintendo"

@@ -1,4 +1,5 @@
 ---
+year: "1995"
 title: "Donkey Kong Country 2: a história completa do jogo"
 date: "2026-12-03"
 console: "Super Nintendo"

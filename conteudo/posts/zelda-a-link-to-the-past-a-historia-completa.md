@@ -1,4 +1,5 @@
 ---
+year: "1991"
 title: "Zelda: A Link to the Past, a história completa do jogo"
 date: "2026-11-28"
 console: "Super Nintendo"

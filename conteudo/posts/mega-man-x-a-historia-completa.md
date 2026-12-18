@@ -1,4 +1,5 @@
 ---
+year: "1993"
 title: "Mega Man X: a história completa do jogo"
 date: "2026-12-08"
 console: "Super Nintendo"

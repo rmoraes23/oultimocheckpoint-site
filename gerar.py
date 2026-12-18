@@ -83,7 +83,7 @@ def carregar_dicas():
             if os.path.exists(pronta):
                 capa = f'/img/dicas/{chave}.jpg'
         posts.append({'titulo': titulo, 'slug': slugify(titulo), 'data': f'2026-11-18', 'ordem': i,
-                      'categoria': 'dicas', 'dica': chave, 'capa': capa, 'resumo': partes[0].strip()[:200],
+                      'categoria': 'dicas', 'dica': chave, 'ano': ANO_DICA.get(chave, ''), 'capa': capa, 'resumo': partes[0].strip()[:200],
                       'html': '\n'.join(corpo)})
     return posts
 
@@ -244,6 +244,7 @@ def ja_publicado(p):
 CONSOLE_ALIAS = {'snes': 'Super Nintendo', 'super nes': 'Super Nintendo', 'super nintendo (snes)': 'Super Nintendo',
                  'nes': 'NES', 'nintendo (nes)': 'NES', 'nintendinho': 'NES', 'genesis': 'Mega Drive',
                  'mega drive (genesis)': 'Mega Drive', 'n64': 'Nintendo 64', 'ps1': 'PlayStation', 'playstation (ps1)': 'PlayStation'}
+ANO_DICA = {'super-mario-world': '1990', 'sonic-2': '1992', 'super-mario-bros-3': '1988', 'super-metroid': '1994', 'super-castlevania-iv': '1991'}
 CONSOLE_DICA = {'super-mario-world': 'Super Nintendo', 'sonic-2': 'Mega Drive', 'super-mario-bros-3': 'NES',
                 'super-metroid': 'Super Nintendo', 'super-castlevania-iv': 'Super Nintendo', 'konami-code': 'NES'}
 CONSOLE_NO_TITULO = [(r'super nintendo|\bsnes\b', 'Super Nintendo'), (r'\bnes\b|nintendinho', 'NES'), (r'mega drive|genesis', 'Mega Drive'),
@@ -612,7 +613,7 @@ def montar_series(posts):
     for f in FRANQUIAS:
         lista = [p for p in posts if franquia_de(p) is f]
         if len(lista) >= 2:
-            SERIES_ATIVAS[f['slug']] = (f, sorted(lista, key=lambda p: (p.get('ano') or '9999', p['data'])))
+            SERIES_ATIVAS[f['slug']] = (f, sorted(lista, key=lambda p: (p.get('ano') or '9999', p['categoria'] != 'review', p['data'])))
 
 def link_serie(p):
     f = franquia_de(p)
@@ -620,7 +621,7 @@ def link_serie(p):
 
 def item_franquia(p):
     cons = (' · ' + esc(p['console'])) if p.get('console') and p['console'] != 'Vários' else ''
-    return (f'<a class="fr-item" href="/post/{p["slug"]}/"><span class="fr-ano">{esc(p.get("ano") or "—")}</span>'
+    return (f'<a class="fr-item" href="/post/{p["slug"]}/"><span class="fr-ano">{esc(p.get("ano") or "")}</span>'
             f'<img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy"><span class="fr-txt"><small>{esc(CATEGORIAS[p["categoria"]][0].upper())}{cons}</small>'
             f'<b>{esc(curto(p["titulo"]))}</b></span>{selo(p)}</a>')
 

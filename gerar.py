@@ -263,6 +263,7 @@ def unifica_snes(p):
         if x and x not in tags: tags.append(x)
     p['tags'] = tags
     p['html'] = p['html'].replace('Super Nintendo (SNES)', NOME_SNES)
+    p['resumo'] = p.get('resumo', '').replace('Super Nintendo (SNES)', NOME_SNES)
 
 def console_de(p):
     c = (p.get('console') or '').strip()

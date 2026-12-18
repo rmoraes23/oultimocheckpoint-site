@@ -1,5 +1,5 @@
 ---
-title: "The Legend of Zelda: A Link to the Past (SNES) - Análise Retrô, História e Nota"
+title: "The Legend of Zelda: A Link to the Past (Super Nintendo) - Análise Retrô, História e Nota"
 date: "2026-10-30"
 console: "Super Nintendo"
 year: "1991"
@@ -7,7 +7,7 @@ developer: "Nintendo"
 genre: "Ação e aventura"
 rating: "A+"
 coverImage: "/images/posts/zelda-a-link-to-the-past-snes-titulo-screen.jpg"
-tags: ["Análise", "SNES", "Zelda"]
+tags: ["Análise", "Super Nintendo", "Zelda"]
 category: "review"
 origem: "https://www.oultimocheckpoint.com.br/post/the-legend-of-zelda-a-link-to-the-past-nintendo-nes---an%C3%A1lise-retr%C3%B4-hist%C3%B3ria-e-nota"
 description: "A Link to the Past definiu o que é um Zelda: Mundo da Luz e Mundo das Trevas, a Espada Mestra e masmorras que ainda servem de modelo."

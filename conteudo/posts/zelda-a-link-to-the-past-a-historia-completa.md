@@ -1,9 +1,9 @@
 ---
 title: "Zelda: A Link to the Past, a história completa do jogo"
 date: "2026-11-28"
-console: "SNES"
+console: "Super Nintendo"
 coverImage: "/images/zelda-a-link-to-the-past-a-historia-completa.jpg"
-tags: ["História", "SNES", "Zelda"]
+tags: ["História", "Super Nintendo", "Zelda"]
 category: "historias"
 description: "Da noite de tempestade ao desejo na Triforce: a história completa de The Legend of Zelda: A Link to the Past (1991), contada cena por cena."
 ---

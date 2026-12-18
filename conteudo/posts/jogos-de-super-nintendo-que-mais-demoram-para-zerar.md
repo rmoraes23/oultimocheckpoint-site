@@ -1,7 +1,7 @@
 ---
 title: "Os jogos de Super Nintendo que mais demoram para zerar"
 date: "2026-12-11"
-console: "SNES"
+console: "Super Nintendo"
 coverImage: "/images/snes-mais-demoram-para-zerar.jpg"
 tags: ["Super Nintendo", "RPG", "Lista", "HowLongToBeat"]
 category: "listas"

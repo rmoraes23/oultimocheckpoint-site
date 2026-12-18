@@ -1,9 +1,9 @@
 ---
 title: "Donkey Kong Country 2: a história completa do jogo"
 date: "2026-12-03"
-console: "SNES"
+console: "Super Nintendo"
 coverImage: "/images/donkey-kong-country-2-a-historia-completa.jpg"
-tags: ["História", "SNES", "Donkey Kong"]
+tags: ["História", "Super Nintendo", "Donkey Kong"]
 category: "historias"
 description: "Donkey Kong sequestrado, Diddy e Dixie na Ilha dos Crocodilos e um Kaptain K. Rool pirata: a história completa de Donkey Kong Country 2 (1995)."
 ---

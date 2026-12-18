@@ -1,10 +1,10 @@
 ---
 title: "Jogos de Super Nintendo que pareciam impossíveis (e como fizeram)"
 date: "2026-11-17"
-console: "SNES"
+console: "Super Nintendo"
 coverImage: "/images/snes-impossiveis.jpg"
 youtube: "hlNx83PcfJU"
-tags: ["História", "SNES", "Tecnologia"]
+tags: ["História", "Super Nintendo", "Tecnologia"]
 category: "historias"
 description: "Mode 7, chips escondidos no cartucho e arte pré-renderizada: os truques que fizeram o Super Nintendo rodar o que parecia impossível."
 ---

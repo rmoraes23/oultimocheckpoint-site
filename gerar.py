@@ -246,8 +246,23 @@ CONSOLE_ALIAS = {'snes': 'Super Nintendo', 'super nes': 'Super Nintendo', 'super
                  'mega drive (genesis)': 'Mega Drive', 'n64': 'Nintendo 64', 'ps1': 'PlayStation', 'playstation (ps1)': 'PlayStation'}
 CONSOLE_DICA = {'super-mario-world': 'Super Nintendo', 'sonic-2': 'Mega Drive', 'super-mario-bros-3': 'NES',
                 'super-metroid': 'Super Nintendo', 'super-castlevania-iv': 'Super Nintendo', 'konami-code': 'NES'}
-CONSOLE_NO_TITULO = [(r'super nintendo|snes', 'Super Nintendo'), (r'nes|nintendinho', 'NES'), (r'mega drive|genesis', 'Mega Drive'),
-                     (r'game boy', 'Game Boy'), (r'nintendo 64|n64', 'Nintendo 64'), (r'playstation|ps1', 'PlayStation')]
+CONSOLE_NO_TITULO = [(r'super nintendo|\bsnes\b', 'Super Nintendo'), (r'\bnes\b|nintendinho', 'NES'), (r'mega drive|genesis', 'Mega Drive'),
+                     (r'game boy', 'Game Boy'), (r'nintendo 64|\bn64\b', 'Nintendo 64'), (r'playstation|\bps1\b', 'PlayStation')]
+
+# o site usa um nome só para o console da Nintendo de 16 bits: "Super Nintendo" (título, tags, ficha e páginas).
+# "SNES" no meio do texto corrido continua valendo; só os rótulos são trocados.
+NOME_SNES = 'Super Nintendo'
+TAG_ALIAS = {'snes': NOME_SNES, 'super nes': NOME_SNES, 'super nintendo (snes)': NOME_SNES, 'nintendo (nes)': 'NES'}
+
+def unifica_snes(p):
+    t = p['titulo'].replace('Super Nintendo (SNES)', NOME_SNES)
+    p['titulo'] = re.sub(r'\((?:SNES|Super NES)\)', f'({NOME_SNES})', t)
+    tags = []
+    for x in p.get('tags', []):
+        x = TAG_ALIAS.get(x.strip().lower(), x)
+        if x and x not in tags: tags.append(x)
+    p['tags'] = tags
+    p['html'] = p['html'].replace('Super Nintendo (SNES)', NOME_SNES)
 
 def console_de(p):
     c = (p.get('console') or '').strip()
@@ -271,6 +286,7 @@ def carregar():
             pars = [x for x in pars if len(x) > 80]
             if pars: p['resumo'] = pars[0][:220]
         p['console'] = console_de(p)
+        unifica_snes(p)
         if not p.get('nota'):
             m = re.search(r'Avalia\w+ (?:Retr\w+|Cr\w+tica):?\s*Nota\s+([A-F][+-]?)', re.sub('<[^>]+>', '', p['html']))
             if m: p['nota'] = m.group(1)
@@ -294,12 +310,12 @@ CSS = open(os.path.join(AQUI, 'estilo.css'), encoding='utf8').read()
 def curto(t):
     """Título para mostrar na página: sem o sufixo de SEO e sem o console repetido. O <title> continua completo."""
     t = re.sub(r'\s+-\s+Análise Retrô.*$', '', t)
-    return t.replace('Super Nintendo (SNES)', 'SNES').replace('Nintendo (NES)', 'NES')
+    return t.replace('Nintendo (NES)', 'NES')
 
 def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho='/', extra_head='', og_tipo='website'):
     menu = ''.join(f'<a href="{u}"{" class=on" if u == ativo else ""}>{n}</a>' for n, u in MENU)
     titulo_full = f'{titulo} | O Último Checkpoint' if titulo else 'O Último Checkpoint — jogos retrô, reviews e dicas'
-    desc = desc or 'Reviews, dicas, histórias e curiosidades de jogos clássicos do SNES, Mega Drive, NES e muito mais.'
+    desc = desc or 'Reviews, dicas, histórias e curiosidades de jogos clássicos do Super Nintendo, Mega Drive, NES e muito mais.'
     canon = f'<link rel="canonical" href="{SITE}{caminho}">' if caminho else ''
     return f'''<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -312,12 +328,12 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <link rel="alternate" type="application/rss+xml" title="O Último Checkpoint" href="/rss.xml">
 <!-- gerado em {date.today().isoformat()} --><link rel="icon" href="/img/favicon.png">{ADS_HEAD}<style>{CSS}</style></head><body>
 <header><div class="wrap top"><a class="logo" href="/"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></a>
-<div class="acoes"><a class="btn busca" href="/busca/" aria-label="Buscar">⌕ BUSCAR</a><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE</a></div></div>
+<div class="acoes"><a class="btn sorteio" href="/aleatorio/" aria-label="Jogo aleatório" title="Jogo aleatório">🎲</a><a class="btn busca" href="/busca/" aria-label="Buscar">⌕ BUSCAR</a><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE</a></div></div>
 <div class="wrap"><nav>{menu}</nav></div></header>
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap rod"><div><div class="logo"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></div>
 <p>Salve o seu jogo e até a próxima viagem no tempo.</p></div>
-<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/revista/">Revista</a><a href="/sobre/">Sobre</a><a href="/como-avaliamos/">Como avaliamos</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
+<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/franquias/">Séries</a><a href="/revista/">Revista</a><a href="/sobre/">Sobre</a><a href="/como-avaliamos/">Como avaliamos</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
 {CONSENTIMENTO}</body></html>'''
 
@@ -331,7 +347,8 @@ def ficha_curta(p):
 
 def card(p, vertical=False):
     nome = CATEGORIAS[p['categoria']][0]
-    return f'''<a class="card" href="/post/{p["slug"]}/"><div class="img"><img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy"></div>
+    dados = f' data-console="{esc(p.get("console") or "")}" data-nota="{NOTA_NUM.get(p.get("nota"), "")}"'
+    return f'''<a class="card" href="/post/{p["slug"]}/"{dados}><div class="img"><img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy"></div>
 <div class="txt"><span class="tag">{nome.upper()}</span><h3>{esc(curto(p["titulo"]))}</h3><small>{data_br(p["data"])} · {p["min"]} min de leitura</small></div>{selo(p)}</a>'''
 
 def ticker(posts):
@@ -454,7 +471,7 @@ def hoje_na_historia(posts):
 
 def bloco_quiz_home():
     return ('<section class="sec wpp quiz-home"><div><h2>Adivinhe o jogo <em>pelo pixel</em></h2>'
-            '<p>A imagem começa toda quadriculada e vai ficando nítida. Quanto antes você acertar, mais pontos. Clássicos de SNES, Mega Drive, NES e GBA.</p>'
+            '<p>A imagem começa toda quadriculada e vai ficando nítida. Quanto antes você acertar, mais pontos. Clássicos de Super Nintendo, Mega Drive, NES e GBA.</p>'
             '<a class="btn cheio ler" href="/quiz/">JOGAR</a></div><img src="/img/quiz/capa.jpg" alt="Imagem pixelada de um jogo clássico" loading="lazy"></section>')
 
 QUIZ_JS = open(os.path.join(AQUI, 'modelos', 'quiz.js'), encoding='utf8').read()
@@ -470,7 +487,7 @@ def pagina_quiz():
              '<div class="qz-fim" hidden><h2></h2><p></p><div class="acoes-sh"><button class="btn cheio qz-denovo">JOGAR DE NOVO</button>'
              '<button class="btn qz-share">COMPARTILHAR</button><a class="btn" href="' + YOUTUBE + '/shorts" target="_blank" rel="noopener">QUIZ NO YOUTUBE</a></div></div></div></section>'
              '<script>var QUIZ=' + dados + ';' + QUIZ_JS + '</script>')
-    return pagina('Quiz: adivinhe o jogo pelo pixel', corpo, 'Quiz de games retrô: adivinhe o jogo clássico pela imagem pixelada. SNES, Mega Drive, NES e Game Boy Advance.', '/quiz/', caminho='/quiz/')
+    return pagina('Quiz: adivinhe o jogo pelo pixel', corpo, 'Quiz de games retrô: adivinhe o jogo clássico pela imagem pixelada. Super Nintendo, Mega Drive, NES e Game Boy Advance.', '/quiz/', caminho='/quiz/')
 
 def home(posts):
     materias = [p for p in posts if p['categoria'] != 'dicas']
@@ -501,8 +518,10 @@ def pagina_categoria(cat, posts):
     nome, desc = CATEGORIAS[cat]
     lista = [p for p in posts if p['categoria'] == cat]
     grade = ''.join(card(p) for p in lista) or '<p class="vazio">Em breve novos posts por aqui.</p>'
+    filtro = cat in ('review', 'cartucho-esquecido') and len(lista) > 1
     corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <span>{nome.upper()}</span></div><section class="sec archive"><div class="topo-cat">'
-             f'<h1>{nome}</h1><p>{desc}</p><span class="itens">{len(lista)} {"ITEM" if len(lista) == 1 else "ITENS"}</span></div><div class="grade">{grade}</div></section>')
+             f'<h1>{nome}</h1><p>{desc}</p><span class="itens">{len(lista)} {"ITEM" if len(lista) == 1 else "ITENS"}</span></div>{barra_filtro(lista) if filtro else ''}<div class="grade">{grade}</div></section>'
+             + (FILTRO_JS if filtro else ''))
     return pagina(nome, corpo, desc, f'/categoria/{cat}/', caminho=f'/categoria/{cat}/')
 
 def video_ou_capa(p):
@@ -529,7 +548,7 @@ def caixa_nota(p):
     if not p.get('nota'): return ''
     rot, cls = NOTA_ROTULO.get(p['nota'], ('NOTA', 'bom'))
     veredito = re.search(r'<blockquote>(.*?)</blockquote>', p['html'], re.S)
-    frase = re.sub('<[^>]+>', '', veredito.group(1)).strip().strip('"“”') if veredito else p['resumo']
+    frase = html.unescape(re.sub('<[^>]+>', '', veredito.group(1))).strip().strip('"“”') if veredito else p['resumo']
     return (f'<section class="review-box rb-{cls}"><div class="rb-nota">{esc(p["nota"])}</div><div><span class="rb-rot">{rot}</span>'
             f'<span class="rb-kick">REVIEW O ÚLTIMO CHECKPOINT</span><p>{esc(frase)}</p></div></section>')
 
@@ -561,6 +580,103 @@ def ficha_card(htm):
         htm = htm.replace(m.group(1), '<div class="ficha-card">' + m.group(1) + '</div>', 1)
     return htm
 
+def ler_json(nome, padrao):
+    arq = os.path.join(AQUI, 'conteudo', nome)
+    return json.load(open(arq, encoding='utf8')) if os.path.exists(arq) else padrao
+
+# ---------- "Onde jogar hoje" (conteudo/onde-jogar.json) ----------
+ONDE_JOGAR = {k: v for k, v in ler_json('onde-jogar.json', {}).items() if not k.startswith('_')}
+
+def caixa_onde_jogar(p):
+    itens = ONDE_JOGAR.get(p['slug'])
+    if not itens: return ''
+    lis = ''.join((f'<li><a href="{esc(i["link"])}" target="_blank" rel="noopener">{esc(i["onde"])}</a></li>' if i.get('link') else f'<li>{esc(i["onde"])}</li>')
+                  for i in itens)
+    loja = (f'<a class="btn cheio" href="{AFILIADO}" target="_blank" rel="sponsored noopener">VER PREÇO COM DESCONTO</a>'
+            '<small>Link de afiliado da Instant Gaming: comprando por ele você ajuda o canal sem pagar nada a mais.</small>') if any(i.get('chave') for i in itens) else ''
+    return f'<section class="onde-jogar"><div class="oj-cab">🎮 ONDE JOGAR HOJE</div><ul>{lis}</ul>{loja}</section>'
+
+# ---------- páginas de franquia (conteudo/franquias.json) ----------
+FRANQUIAS = ler_json('franquias.json', {}).get('series', [])
+SERIES_ATIVAS = {}  # slug -> (série, posts); preenchido no main(), só séries com 2 ou mais matérias no ar
+
+def franquia_de(p):
+    alvo = p['titulo'] + ' ' + p['slug'].replace('-', ' ')
+    for f in FRANQUIAS:
+        if re.search(f['padrao'], alvo, re.I): return f
+    return None
+
+def montar_series(posts):
+    SERIES_ATIVAS.clear()
+    for f in FRANQUIAS:
+        lista = [p for p in posts if franquia_de(p) is f]
+        if len(lista) >= 2:
+            SERIES_ATIVAS[f['slug']] = (f, sorted(lista, key=lambda p: (p.get('ano') or '9999', p['data'])))
+
+def link_serie(p):
+    f = franquia_de(p)
+    return f'<a class="tag serie" href="/franquia/{f["slug"]}/">SÉRIE {esc(f["nome"]).upper()}</a> ' if f and f['slug'] in SERIES_ATIVAS else ''
+
+def item_franquia(p):
+    cons = (' · ' + esc(p['console'])) if p.get('console') and p['console'] != 'Vários' else ''
+    return (f'<a class="fr-item" href="/post/{p["slug"]}/"><span class="fr-ano">{esc(p.get("ano") or "—")}</span>'
+            f'<img src="{p["capa"] or "/img/quarto.jpg"}" alt="" loading="lazy"><span class="fr-txt"><small>{esc(CATEGORIAS[p["categoria"]][0].upper())}{cons}</small>'
+            f'<b>{esc(curto(p["titulo"]))}</b></span>{selo(p)}</a>')
+
+def pagina_franquia(f, lista):
+    corpo = (f'<div class="breadcrumb"><a href="/">HOME</a> › <a href="/franquias/">SÉRIES</a> › <span>{esc(f["nome"]).upper()}</span></div><section class="sec archive">'
+             f'<div class="topo-cat"><h1>{esc(f["nome"])}</h1><p>{esc(f.get("desc", ""))}</p><span class="itens">{len(lista)} MATÉRIAS, EM ORDEM DE LANÇAMENTO</span></div>'
+             f'<div class="fr-lista">{"".join(item_franquia(p) for p in lista)}</div></section>')
+    return pagina(f'{f["nome"]}: todos os jogos da série', corpo, f'{f["nome"]} no O Último Checkpoint: reviews, notas e histórias dos jogos da série, em ordem de lançamento.',
+                  '/consoles/', lista[0]['capa'] or '/img/quarto.jpg', f'/franquia/{f["slug"]}/')
+
+def pagina_franquias():
+    itens = ''.join(f'<a class="lk" href="/franquia/{s}/"><span class="ic">▶</span><span><b>{esc(f["nome"])}</b><small>{len(l)} matérias</small></span></a>'
+                    for s, (f, l) in sorted(SERIES_ATIVAS.items(), key=lambda kv: -len(kv[1][1])))
+    corpo = f'<section class="sec"><div class="topo-cat"><h1>Séries</h1><p>As franquias clássicas com todos os jogos que já passaram por aqui, em ordem de lançamento.</p></div><div class="lista-consoles">{itens}</div></section>'
+    return pagina('Séries de games clássicos', corpo, 'Mega Man, Castlevania, Donkey Kong Country, Zelda e outras séries clássicas: reviews e histórias em ordem de lançamento.', '/consoles/', caminho='/franquias/')
+
+# ---------- comentários com Giscus (conteudo/comentarios.json) ----------
+COMENTARIOS = ler_json('comentarios.json', {})
+def comentarios_ligados():
+    return all(COMENTARIOS.get(k) for k in ('repo', 'repo_id', 'categoria', 'categoria_id'))
+
+def bloco_comentarios():
+    if not comentarios_ligados(): return ''
+    c = COMENTARIOS
+    return (f'<section class="comentarios" id="comentarios"><h3>Comentários</h3><p>Jogou esse na época? Conta aqui. Para comentar é só entrar com uma conta do GitHub.</p>'
+            f'<script src="https://giscus.app/client.js" data-repo="{esc(c["repo"])}" data-repo-id="{esc(c["repo_id"])}" data-category="{esc(c["categoria"])}" '
+            f'data-category-id="{esc(c["categoria_id"])}" data-mapping="pathname" data-strict="1" data-reactions-enabled="1" data-emit-metadata="0" '
+            f'data-input-position="top" data-theme="{esc(c.get("tema") or "dark")}" data-lang="pt" data-loading="lazy" crossorigin="anonymous" async></script></section>')
+
+# ---------- jogo aleatório (/aleatorio/) ----------
+def pagina_aleatorio(posts):
+    urls = [f'/post/{p["slug"]}/' for p in posts if p['categoria'] in ('review', 'cartucho-esquecido')]
+    corpo = ('<section class="sec"><div class="topo-cat"><h1>Jogo aleatório</h1><p>Sorteando um clássico para você...</p>'
+             '<a class="btn cheio" href="/categoria/review/">VER TODAS AS REVIEWS</a></div></section>'
+             f'<script>(function(){{var u={json.dumps(urls)};location.replace(u[Math.floor(Math.random()*u.length)]);}})();</script>')
+    return pagina('Jogo aleatório', corpo, 'Sorteia uma review de jogo retrô do O Último Checkpoint.', '/categoria/review/', caminho='/aleatorio/',
+                  extra_head='<meta name="robots" content="noindex">')
+
+# ---------- filtro das reviews por console e nota ----------
+FILTRO_JS = r"""<script>(function(){var g=document.querySelector('.grade'),cs=[].slice.call(g.children),fc=document.getElementById('f-console'),
+fn=document.getElementById('f-nota'),fo=document.getElementById('f-ordem'),tot=document.querySelector('.topo-cat .itens');
+cs.forEach(function(c,i){c.dataset.i=i});var q=new URLSearchParams(location.search);
+if(q.get('console'))fc.value=q.get('console');if(q.get('nota'))fn.value=q.get('nota');if(q.get('ordem'))fo.value=q.get('ordem');
+function aplica(){var n=0,min=+fn.value;cs.slice().sort(function(a,b){return fo.value==='nota'?(+b.dataset.nota||0)-(+a.dataset.nota||0)||a.dataset.i-b.dataset.i:a.dataset.i-b.dataset.i})
+.forEach(function(c){var ok=(!fc.value||c.dataset.console===fc.value)&&(!min||(+c.dataset.nota||0)>=min);c.hidden=!ok;if(ok)n++;g.appendChild(c)});
+tot.textContent=n+(n===1?' ITEM':' ITENS');var p=new URLSearchParams();if(fc.value)p.set('console',fc.value);if(min)p.set('nota',min);if(fo.value!=='data')p.set('ordem',fo.value);
+history.replaceState(null,'',p.toString()?'?'+p:location.pathname)}
+[fc,fn,fo].forEach(function(e){e.addEventListener('change',aplica)});aplica();})();</script>"""
+
+def barra_filtro(lista):
+    cons = sorted({p['console'] for p in lista if p.get('console') and p['console'] != 'Vários'})
+    opc = ''.join(f'<option value="{esc(c)}">{esc(c)}</option>' for c in cons)
+    return ('<div class="filtros"><label>CONSOLE <select id="f-console"><option value="">Todos</option>' + opc + '</select></label>'
+            '<label>NOTA <select id="f-nota"><option value="0">Todas</option><option value="9">A- ou mais</option><option value="8">B ou mais</option>'
+            '<option value="7">C+ ou mais</option></select></label><label>ORDEM <select id="f-ordem"><option value="data">Mais recentes</option>'
+            '<option value="nota">Maior nota</option></select></label><a class="btn" href="/aleatorio/">🎲 JOGO ALEATÓRIO</a></div>')
+
 def pagina_post(p, posts):
     mesmo = [x for x in posts if x is not p and p.get('console') and p['console'] != 'Vários' and x.get('console') == p['console']]
     rel = (mesmo + [x for x in posts if x['categoria'] == p['categoria'] and x is not p and x not in mesmo])[:4]
@@ -571,7 +687,7 @@ def pagina_post(p, posts):
     lado = f'<aside class="aside-single"><div class="as-head">NESTA MATÉRIA</div><ol class="toc">{indice}</ol></aside>' if len(toc) > 1 else ''
     detalhes = ' · '.join(esc(x) for x in (p.get('console'), p.get('ano'), p.get('dev')) if x and x != 'Vários')
     sobre = 'MAIS DE ' + (esc(p['console']).upper() if mesmo else nome.upper())
-    hero_txt = (f'<div class="ah-txt"><span class="ah-cat">{link_console(p) or nome.upper()}</span><h1>{esc(curto(p["titulo"]))}</h1>'
+    hero_txt = (f'<div class="ah-txt"><span class="ah-cat">{link_console(p) or nome.upper()}{link_serie(p)}</span><h1>{esc(curto(p["titulo"]))}</h1>'
                 f'<div class="meta-bar"><span class="mb-av"><img src="/img/autor-chibi.webp" alt="" width="34" height="34"></span><b>por Raoni Moraes</b><span>{data_br(p["data"])} · {p["min"]} min de leitura{(" · " + detalhes) if detalhes else ""}</span>{selo(p)}</div></div>')
     if p.get('youtube'):
         hero = f'<section class="article-hero"><div class="ah-media">{video_ou_capa(p)}<a class="tag ah-tag" href="/categoria/{p["categoria"]}/">{nome.upper()}</a></div>{hero_txt}</section>'
@@ -580,7 +696,7 @@ def pagina_post(p, posts):
     corpo = SCRIPT_PROGRESSO + f'''<div class="breadcrumb"><a href="/">HOME</a> › <a href="/categoria/{p["categoria"]}/">{nome.upper()}</a> › <span>{esc(curto(p["titulo"]))}</span></div>
 {hero}
 <div class="article-wrap"><article class="post"><div class="conteudo">{htm}</div>
-{caixa_nota(p)}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}
+{caixa_nota(p)}{caixa_onde_jogar(p)}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}{bloco_comentarios()}
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE</a></div>
 <div class="nl-post"><h3>Receba as matérias por e-mail</h3><p>As novidades do blog, direto na sua caixa de entrada. Sem spam.</p>{form_newsletter()}</div>
 </article>{lado}</div>
@@ -715,7 +831,7 @@ def paginas_institucionais():
 <li>Outros fornecedores e redes de anúncios também podem usar cookies para medir e exibir anúncios neste site. Você pode gerenciar cookies de terceiros em <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>.</li>
 <li>Mais detalhes sobre como o Google usa dados de sites parceiros: <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">policies.google.com/technologies/partner-sites</a>.</li></ul>
 <h2>5. Seus direitos</h2><p>Você pode mudar sua escolha sobre cookies a qualquer momento <a href="#" onclick="localStorage.removeItem('cookies-ok');location.reload();return false">clicando aqui</a>, e pode pedir informações ou a exclusão de dados pelo nosso <a href="/contato/">contato</a>.</p>
-<h2>6. Serviços de terceiros</h2><ul><li>Cloudflare (hospedagem e estatísticas)</li><li>Google Analytics (estatísticas, com consentimento)</li><li>Google AdSense (publicidade)</li><li>YouTube (vídeos incorporados)</li></ul>"""
+<h2>6. Serviços de terceiros</h2><ul><li>Cloudflare (hospedagem e estatísticas)</li><li>Google Analytics (estatísticas, com consentimento)</li><li>Google AdSense (publicidade)</li><li>YouTube (vídeos incorporados)</li>""" + ("<li>Giscus (comentários nos posts, guardados nas Discussions do GitHub; só quem entra com a conta do GitHub para comentar é identificado)</li>" if comentarios_ligados() else "") + """</ul>"""
     metodo = """<p>Toda review do O Último Checkpoint segue o mesmo processo. Esta página explica como escolhemos os jogos, como chegamos à nota e de onde vêm as imagens e os dados.</p>
 <h2>1. A gente joga antes de escrever</h2><p>Nenhuma review é escrita a partir de resumo de outros sites. O Raoni joga (ou rejoga) o título antes de escrever, de preferência até o fim, e anota o que funciona, o que envelheceu e o que só fazia sentido na época da locadora. Quando um jogo não foi terminado, o texto diz isso.</p>
 <h2>2. Como chegamos à nota</h2><p>A nota é dada em letras, como no boletim da escola, e vale para quem vai jogar <b>hoje</b>, não só para a memória afetiva. Pesam quatro coisas:</p>
@@ -966,7 +1082,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/como-avaliamos/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/'] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/como-avaliamos/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/', '/franquias/'] + [f'/franquia/{s}/' for s in SERIES_ATIVAS] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def checar_links():
@@ -1010,7 +1126,11 @@ def main():
     TOTAL_POSTS[0] = len(posts)
     escrever('/', home(posts))
     for c in CATEGORIAS: escrever(f'/categoria/{c}/', pagina_categoria(c, posts))
+    montar_series(posts)
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))
+    escrever('/franquias/', pagina_franquias())
+    for s, (f, l) in SERIES_ATIVAS.items(): escrever(f'/franquia/{s}/', pagina_franquia(f, l))
+    escrever('/aleatorio/', pagina_aleatorio(posts))
     escrever('/wallpapers/', pagina_wallpapers())
     escrever('/revista/', pagina_revista())
     escrever('/links/', pagina_links(posts))

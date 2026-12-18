@@ -1,0 +1,22 @@
+{
+  "_como_usar": "Caixa 'Onde jogar hoje' no fim das análises. Uma entrada por slug do post. Cada item: 'onde' (texto mostrado), 'link' (opcional, abre em nova aba) e 'chave': true quando dá para comprar a chave do jogo com desconto na Instant Gaming (aí aparece o botão de afiliado). Post sem entrada não mostra a caixa. Conferido em dez/2026: revise de tempos em tempos, porque os catálogos mudam.",
+  "super-mario-world-snes": [{"onde": "Nintendo Switch Online (Super Nintendo)"}],
+  "super-metroid-snes": [{"onde": "Nintendo Switch Online (Super Nintendo)"}],
+  "the-legend-of-zelda-a-link-to-the-past-snes-analise-retro": [{"onde": "Nintendo Switch Online (Super Nintendo)"}],
+  "donkey-kong-country-snes": [{"onde": "Nintendo Switch Online (Super Nintendo)"}],
+  "donkey-kong-country-2-snes": [{"onde": "Nintendo Switch Online (Super Nintendo)"}],
+  "kirby-super-star-snes": [{"onde": "Nintendo Switch Online (Super Nintendo)"}],
+  "f-zero-snes": [{"onde": "Nintendo Switch Online (Super Nintendo)"}],
+  "super-mario-kart-super-nintendo-snes-analise-retro-historia-e-nota": [{"onde": "Nintendo Switch Online (Super Nintendo)"}],
+  "super-ghouls-n-ghosts-snes": [{"onde": "Nintendo Switch Online (Super Nintendo)"}],
+  "contra-iii-snes": [{"onde": "Nintendo Switch Online (Super Nintendo)"}, {"onde": "Contra Anniversary Collection (Switch, PS4, Xbox One e PC)", "chave": true}],
+  "super-castlevania-iv-snes": [{"onde": "Castlevania Anniversary Collection (Switch, PS4, Xbox One e PC)", "chave": true}],
+  "castlevania-nes": [{"onde": "Castlevania Anniversary Collection (Switch, PS4, Xbox One e PC)", "chave": true}],
+  "mega-man-2-nes": [{"onde": "Mega Man Legacy Collection (Switch, PS4, Xbox One e PC)", "chave": true}],
+  "mega-man-x-snes": [{"onde": "Mega Man X Legacy Collection (Switch, PS4, Xbox One e PC)", "chave": true}],
+  "teenage-mutant-ninja-turtles-iv-turtles-in-time-snes": [{"onde": "Teenage Mutant Ninja Turtles: The Cowabunga Collection (Switch, PS4, PS5, Xbox e PC)", "chave": true}],
+  "aladdin-mega-drive": [{"onde": "Disney Classic Games Collection (Switch, PS4, Xbox One e PC)", "chave": true}],
+  "super-mario-bros-3-nintendo-nes-analise-retro-historia-e-nota": [{"onde": "Nintendo Switch Online (NES)"}],
+  "super-mario-land-game-boy-analise-retro-historia-e-nota": [{"onde": "Nintendo Switch Online (Game Boy)"}],
+  "detonado-chrono-trigger-snes": [{"onde": "Chrono Trigger (PC, Android e iPhone)", "chave": true}]
+}

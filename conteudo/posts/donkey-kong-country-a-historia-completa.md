@@ -1,9 +1,9 @@
 ---
 title: "Donkey Kong Country: a história completa do jogo"
 date: "2026-11-16"
-console: "SNES"
+console: "Super Nintendo"
 coverImage: "/images/donkey-kong-country-historia.jpg"
-tags: ["História", "SNES", "Donkey Kong"]
+tags: ["História", "Super Nintendo", "Donkey Kong"]
 category: "historias"
 description: "Do roubo das bananas ao falso final de King K. Rool: a história de Donkey Kong Country (1994), o jogo que salvou o Super Nintendo."
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Material especial: roteiro do episódio sobre Terranigma"
 date: "2027-01-12"
-console: "Super Nintendo (SNES)"
+console: "Super Nintendo"
 coverImage: "/img/quarto.jpg"
 tags: ["Terranigma", "Cartucho Esquecido", "Material especial"]
 category: "cartucho-esquecido"

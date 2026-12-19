@@ -558,8 +558,10 @@ def caixa_nota(p):
     rot, cls = NOTA_ROTULO.get(p['nota'], ('NOTA', 'bom'))
     veredito = re.search(r'<blockquote>(.*?)</blockquote>', p['html'], re.S)
     frase = html.unescape(re.sub('<[^>]+>', '', veredito.group(1))).strip().strip('"“”') if veredito else p['resumo']
+    # mesma conta do JSON-LD (ld_post): a nota em número fica visível na página, como o Google pede para review snippets
+    num = f' · {str(NOTA_NUM[p["nota"]]).replace(".", ",")}/10' if p['nota'] in NOTA_NUM else ''
     return (f'<section class="review-box rb-{cls}"><div class="rb-nota">{esc(p["nota"])}</div><div><span class="rb-rot">{rot}</span>'
-            f'<span class="rb-kick">REVIEW O ÚLTIMO CHECKPOINT</span><p>{esc(frase)}</p></div></section>')
+            f'<span class="rb-kick">REVIEW O ÚLTIMO CHECKPOINT{num}</span><p>{esc(frase)}</p></div></section>')
 
 def barra_compartilhar(p):
     from urllib.parse import quote

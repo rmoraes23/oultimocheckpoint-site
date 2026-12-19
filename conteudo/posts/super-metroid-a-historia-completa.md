@@ -1,9 +1,10 @@
 ---
+year: "1994"
 title: "Super Metroid: a história completa do jogo"
 date: "2026-12-01"
-console: "SNES"
+console: "Super Nintendo"
 coverImage: "/images/super-metroid-a-historia-completa.jpg"
-tags: ["História", "SNES", "Metroid"]
+tags: ["História", "Super Nintendo", "Metroid"]
 category: "historias"
 description: "Samus, o último Metroid e um sacrifício que ninguém esquece: a história completa de Super Metroid (1994), contada cena por cena."
 ---

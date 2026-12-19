@@ -1,9 +1,10 @@
 ---
+year: "1993"
 title: "Mega Man X: a história completa do jogo"
 date: "2026-12-08"
-console: "SNES"
+console: "Super Nintendo"
 coverImage: "/images/mega-man-x-a-historia-completa.jpg"
-tags: ["História", "SNES", "Mega Man"]
+tags: ["História", "Super Nintendo", "Mega Man"]
 category: "historias"
 description: "O robô que podia escolher, a traição de Sigma e o sacrifício de Zero: a história completa de Mega Man X (1993), contada cena por cena."
 ---

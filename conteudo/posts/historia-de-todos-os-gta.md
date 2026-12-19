@@ -1,4 +1,5 @@
 ---
+year: "1997"
 title: "De 1997 ao GTA 6: a história de todos os GTA"
 date: "2026-11-18"
 console: "Vários"

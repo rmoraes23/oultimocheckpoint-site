@@ -1,9 +1,10 @@
 ---
+year: "1996"
 title: "Donkey Kong Country 3: a história completa do jogo"
 date: "2026-12-05"
-console: "SNES"
+console: "Super Nintendo"
 coverImage: "/images/donkey-kong-country-3-a-historia-completa.jpg"
-tags: ["História", "SNES", "Donkey Kong"]
+tags: ["História", "Super Nintendo", "Donkey Kong"]
 category: "historias"
 description: "Donkey Kong e Diddy desaparecidos, Dixie e o bebê Kiddy Kong, o robô KAOS e o Barão K. Roolenstein: a história completa de Donkey Kong Country 3 (1996)."
 ---

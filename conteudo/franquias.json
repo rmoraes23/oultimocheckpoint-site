@@ -1,0 +1,15 @@
+{
+  "_como_usar": "Cada série junta as matérias cujo título (ou slug) bate com 'padrao' (expressão regular, sem diferenciar maiúsculas). A página /franquia/<slug>/ só é criada quando a série tem 2 ou mais matérias no ar. A ordem da página segue o campo year (ano de lançamento) de cada post. A primeira série que bater vale, então deixe as mais específicas em cima.",
+  "series": [
+    {"slug": "donkey-kong-country", "nome": "Donkey Kong Country", "padrao": "donkey kong country", "desc": "A trilogia da Rare no Super Nintendo que parecia de outra geração: reviews, notas e a história de cada jogo."},
+    {"slug": "mega-man", "nome": "Mega Man", "padrao": "mega ?man", "desc": "O robô azul da Capcom, do NES à série X: reviews, notas e bastidores."},
+    {"slug": "castlevania", "nome": "Castlevania", "padrao": "castlevania", "desc": "Chicote, escadas e o castelo do Drácula: a série da Konami jogo a jogo."},
+    {"slug": "zelda", "nome": "The Legend of Zelda", "padrao": "zelda|ocarina of time", "desc": "Link, Hyrule e as aventuras que definiram o gênero, do 2D ao 3D."},
+    {"slug": "metroid", "nome": "Metroid", "padrao": "metroid", "desc": "Samus Aran sozinha num planeta hostil: reviews, dicas e a história da série."},
+    {"slug": "super-mario", "nome": "Super Mario", "padrao": "super mario|mario kart", "desc": "O encanador mais famoso dos games: reviews, dicas e segredos dos jogos clássicos."},
+    {"slug": "street-fighter", "nome": "Street Fighter", "padrao": "street fighter", "desc": "Hadouken na locadora: a série de luta da Capcom jogo a jogo."},
+    {"slug": "ghosts-n-goblins", "nome": "Ghosts 'n Goblins", "padrao": "ghouls|ghosts 'n goblins|demon's crest", "desc": "Arthur de cueca, Firebrand de vilão a herói: a série mais difícil da Capcom."},
+    {"slug": "final-fight", "nome": "Final Fight", "padrao": "final fight", "desc": "Metro City, pancadaria de rua e a pizza escondida no barril."},
+    {"slug": "gta", "nome": "Grand Theft Auto", "padrao": "\\bgta\\b|grand theft auto", "desc": "Da visão de cima no PlayStation 1 até o GTA 6: a história da série da Rockstar."}
+  ]
+}

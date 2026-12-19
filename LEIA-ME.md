@@ -25,3 +25,11 @@ Detalhes:
 - A data de publicação (`date`) do post continua sendo a da versão curta, mesmo que a expandida traga outra. Assim o post não muda de lugar na lista nem some por ter data futura.
 - O `python gerar.py` lista cada troca (`expandida no ar` / `expandida agendada`) e avisa quando algo não bate: agenda citando arquivo que não existe, expandida sem a curta de mesmo nome, data inválida (fica a curta) ou expandida fora da agenda (fica fora do ar).
 - Para conferir como o site fica numa data: `SIMULAR_DATA=2026-12-20 python gerar.py` (no Windows/PowerShell: `$env:SIMULAR_DATA="2026-12-20"; python gerar.py`, e depois `Remove-Item Env:SIMULAR_DATA`). Aceita também `2026-12-20T11:59`. Isso muda quais posts e expandidas aparecem; use só para olhar o `publico/` localmente.
+
+## Onde jogar, séries, comentários, jogo aleatório e filtro
+- **Nome do console:** o site usa só "Super Nintendo" nos rótulos (título, tags, ficha, páginas). Pode escrever `console: "SNES"` ou a tag "SNES" que o build troca sozinho; "SNES" no texto corrido continua como está.
+- **Onde jogar hoje:** `conteudo/onde-jogar.json`, uma entrada por slug. `"chave": true` mostra o botão de afiliado da Instant Gaming. Sem entrada, a caixa não aparece. Os catálogos mudam: revise de tempos em tempos.
+- **Séries:** `conteudo/franquias.json`. A página `/franquia/<slug>/` só aparece com 2 ou mais matérias no ar, em ordem do campo `year`. Índice em `/franquias/` (link "Séries" no rodapé) e selo "SÉRIE ..." no topo do post.
+- **Comentários (Giscus):** desligados até preencher `repo_id` e `categoria_id` em `conteudo/comentarios.json` (passo a passo no próprio arquivo). Ligados, a política de privacidade cita o Giscus sozinha.
+- **Jogo aleatório:** `/aleatorio/` sorteia uma review ou Cartucho Esquecido (dado 🎲 no topo do site).
+- **Filtro:** as páginas Review e Cartucho Esquecido têm filtro por console, nota mínima e ordem; o filtro fica no endereço (ex.: `/categoria/review/?console=Super%20Nintendo&nota=9`).

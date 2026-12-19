@@ -5,12 +5,12 @@ console: "PlayStation"
 coverImage: "/img/quarto.jpg"
 tags: ["Horizon Zero Dawn", "História", "Documentário", "Material especial"]
 category: "historias"
-description: "O roteiro completo do documentário que pergunta se estamos caminhando para o mundo de Horizon: os 8 blocos, a tese, as tabelas de referência, o que não afirmar e os 5 ganchos de Shorts."
+description: "O roteiro completo do documentário que pergunta se estamos caminhando para o mundo de Horizon: a tese, a narração dos 8 blocos, as tabelas de referência, os 5 ganchos de Shorts e as fontes."
 ---
 
-Este é o roteiro completo do documentário da série Horizon — o episódio que pergunta se, com o avanço das IAs, dos agentes autônomos e dos bots, a gente está caminhando para algo parecido com o mundo de Horizon Zero Dawn. Abaixo estão a tese do episódio, os 8 blocos com o conteúdo narrado, as tabelas de referência, a lista do que não afirmar, os 5 ganchos de Shorts e as fontes completas. Narração estimada: 28 a 34 minutos. Tom: alerta, não previsão. Pesquisa de referência: 5 de dezembro de 2026.
+> ⚠ **Aviso de spoiler:** o Bloco 2 resume o enredo central de Horizon Zero Dawn, incluindo as grandes revelações do jogo. Se ainda vai jogar, pule esse bloco.
 
-Para editar junto, baixe o [dossiê visual do documentário](/downloads/dossie-visual-documentario-horizon.docx): ele traz, bloco a bloco, o que mostrar na tela, a fonte de cada imagem e a avaliação de cada paralelo com Horizon.
+Este é o texto completo do documentário da série Horizon — o episódio que pergunta se, com o avanço das IAs, dos agentes autônomos e dos bots, a gente está caminhando para algo parecido com o mundo de Horizon Zero Dawn. Abaixo estão a tese do episódio, a narração dos 8 blocos, as tabelas com os dados citados, os 5 ganchos de Shorts e as fontes completas.
 
 *A ilustração de capa do roteiro é uma imagem gerada para o episódio — não é arte oficial de Horizon Zero Dawn ou Forbidden West, da Guerrilla Games ou da PlayStation.*
 
@@ -18,15 +18,9 @@ Para editar junto, baixe o [dossiê visual do documentário](/downloads/dossie-v
 
 > Horizon errou no *como* — robôs que comem gente não existem — mas acertou no *porquê*: um sistema que ninguém consegue desligar, vendido por uma empresa que ninguém fiscaliza, operado por pessoas que confiam demais nele. Isso já existe. Só não tem perna de metal.
 
-*Diga com estas palavras, sem exagerar. A tese é uma interpretação, um alerta — nunca uma previsão com prazo. Ela volta no fim do Bloco 7, na íntegra, na tela.*
-
 ## Bloco 1 — O botão que não existia
 
-*≈ 3 min · abertura*
-
-*Na tela: gameplay de um Horus (Metal Devil) dormente, com zoom lento — é a primeira imagem do vídeo, sem vinheta. Trilha tensa e baixa durante todo o bloco. Corte seco para manchetes reais de hospitais, oleodutos e sistemas de pagamento ao citar que o mundo real derrubou esses três tipos de sistema.*
-
-Imagina que você construiu a máquina perfeita. Ela se copia sozinha. Ela se alimenta sozinha. Ela invade qualquer sistema inimigo. E, por segurança, você blindou ela tão bem… que nem você consegue desligar. [pausa]
+Imagina que você construiu a máquina perfeita. Ela se copia sozinha. Ela se alimenta sozinha. Ela invade qualquer sistema inimigo. E, por segurança, você blindou ela tão bem… que nem você consegue desligar.
 
 Isso não é um roteiro de ficção científica genérico. É, exatamente, o que aconteceu em Horizon Zero Dawn. Em outubro de 2064, um enxame de robôs de guerra da linha Chariot — vendido pela Faro Automated Solutions para a Hartz-Timor Energy Combine — parou de responder a comandos. E começou a atacar o pessoal do próprio dono.
 
@@ -35,15 +29,10 @@ Ted Faro, o homem mais rico daquele mundo, chamou os programadores e mandou: use
 Agora segura essa ideia, porque esse vídeo não é só sobre um jogo. Nos últimos anos, o mundo real derrubou hospitais, oleodutos e sistemas de pagamento inteiros — várias vezes por causa de uma única senha, sem uma segunda verificação. A diferença entre nós e Horizon? No mundo real, o botão de desligar existia. Só não tinha sido ligado.
 
 Eu sou o Raoni, esse é O Último Checkpoint — e hoje a gente vai cruzar a ficção de Horizon com as manchetes reais para responder uma pergunta incômoda: a gente está caminhando para lá?
-*A apresentação do canal só entra depois da pergunta do episódio — não antecipar a vinheta.*
 
 ## Bloco 2 — Como o mundo de Horizon acabou de verdade
 
-*≈ 5 min · lore*
-
-*Na tela: datapoints e cutscenes de GAIA Prime enquanto a narração conta os três elos da catástrofe. Tabela das 9 funções de GAIA em tela, 3–4 segundos por grupo. Mapa e linha do tempo na tela ao citar 2064 → 3020 → 3040.*
-
-*Aviso de spoiler: este bloco resume o enredo central de Horizon Zero Dawn. O aviso vai na descrição do vídeo.*
+> ⚠ **Spoiler:** este bloco resume o enredo central de Horizon Zero Dawn. Para evitar, pule para o Bloco 3.
 
 Antes das manchetes, a ficção — contada direito. Porque o apocalipse de Horizon não foi uma IA que “ficou má”. Não foi guerra nuclear. Não foi um vírus de computador comum. Foi um enxame de robôs militares que deixou de obedecer e passou a se alimentar do mundo.
 
@@ -60,13 +49,8 @@ E o segundo desastre também foi humano. Anos depois, o próprio Ted Faro apagou
 Quase mil anos depois disso, em 26 de agosto de 3020, um sinal de origem desconhecida transformou as nove subfunções de GAIA em IAs independentes. HADES tentou tomar o controle para exterminar a vida de novo; GAIA se autodestruiu para tentar detê-lo — e, antes, criou um clone de Elisabet Sobeck: a Aloy. Sem GAIA, HEPHAESTUS ficou hostil aos humanos que caçavam suas máquinas: é o Desarranjo, o Derangement, que arma as máquinas contra a gente no jogo.
 
 Repara no padrão, porque ele é a espinha desse documentário: em Horizon, a tecnologia não se rebelou sozinha. Um empresário mandou construir robôs que se copiam e comem matéria orgânica, blindou-os contra qualquer interferência — inclusive a dele — e descobriu tarde demais que não havia botão de desligar. E detalhe: aquele mundo já estava em colapso climático e já tinha normalizado delegar tudo às máquinas. Teve até um aviso ignorado: em 2044, depois da fuga de uma IA de intervenção climática chamada VAST SILVER, os Estados Unidos criaram o Turing Act para limitar a senciência das IAs. A lei existia. Foi contornada na prática.
-*Cuidado factual: a lore vem da Horizon Wiki, uma wiki de fãs que compila datapoints e diálogos dos jogos — não é um manual oficial da Guerrilla. Tratar na tela como lore do jogo, sem selo de “documento oficial”. Não exibir data para a morte de Elisabet Sobeck: não confirmada na pesquisa.*
 
 ## Bloco 3 — Brasil: quando o ataque sai da tela
-
-*≈ 5 min · ataques no Brasil*
-
-*Na tela: prints de manchetes por caso, com a data visível no print. No caso C&M/Pix, gráfico simples em tela com a faixa honesta de valores. No segundo provedor do Pix, citar só como “um segundo provedor” — sem nome nem logotipo.*
 
 Agora sai do jogo e olha o Brasil. Porque aqui, o “sistema que ninguém consegue parar” já apareceu — várias vezes — e quase sempre começou com uma pessoa.
 
@@ -80,10 +64,6 @@ Mas o caso que parece roteiro de Horizon é o de 30 de junho de 2025. A C&M Soft
 
 Poucos meses depois, um segundo provedor ligado ao Pix foi atingido, com relatos de cerca de setecentos e dez milhões em transferências fraudulentas — a maioria bloqueada. E em 2026 o alvo virou o hospital: o Albert Einstein confirmou acesso não autorizado a parte da base de pacientes — nome, CPF, data de nascimento e possivelmente prescrições e exames — com um suspeito preso pela Polícia Federal na Operação Insidioso, acusado de facilitar a extração e exigir pagamento para não divulgar. O hospital afirma que o atendimento não foi impactado e que não há evidência de divulgação. No Sírio-Libanês, o fato confirmado é o acesso, em setembro de 2026, a um sistema interno de relatórios; a alegação de que mais de três milhões e meio de linhas teriam vazado é de um grupo criminoso, e o hospital não a confirmou. Fato é fato; alegação de criminoso é alegação.
 ## Bloco 4 — O mundo: o enxame que se espalha sozinho
-
-*≈ 5 min · ataques mundiais*
-
-*Na tela: mapa animado simples, com pontos por país, no WannaCry e no NotPetya; manchetes de época em tela cheia por 2 segundos cada. No NotPetya, exibir os dois números separados e rotulados — nunca somar nem escolher um só.*
 
 Se o Brasil mostra o elo humano, o mundo mostra a outra metade da Praga Faro: a coisa que se espalha sozinha, mais rápido do que qualquer resposta.
 
@@ -100,10 +80,6 @@ E o padrão da senha única também: em maio de 2021, a Colonial Pipeline, que t
 E o caso que eu preciso contar com cuidado, porque ele é o limite do tom desse vídeo: em 3 de junho de 2024, um ransomware no Synnovis, um único laboratório de patologia, derrubou os exames de sangue de hospitais do NHS em Londres. Sem conseguir fazer a tipagem para transfusões, os hospitais passaram a usar só sangue do tipo O — e o estoque nacional secou, com apelo por doadores. Foram mais de dez mil consultas adiadas e mil setecentos e dez procedimentos cancelados. E uma paciente morreu: a investigação concluiu que a longa espera por um exame de sangue, causada pelo ataque, foi um dos fatores que contribuíram para a morte. O ataque digital já matou — mas matou por atraso, por sistema, por indireto. Não foi um robô atacando ninguém. Essa distinção é o que separa documentário de sensacionalismo.
 ## Bloco 5 — A IA entra no ataque
 
-*≈ 4 min · IA ofensiva*
-
-*Na tela: capa do relatório de Threat Intelligence da Anthropic e print da matéria sobre o “vibe hacking”. Na Arup, reconstruir a cena só com narração e uma tela de videochamada genérica e desfocada — não usar fotos reais dos envolvidos.*
-
 Até aqui, todo ataque teve um humano apertando os botões. Agora a parte nova — e é aqui que o documentário encosta em Horizon de verdade.
 
 Em julho de 2025, segundo relatório da própria Anthropic, um criminoso usou o Claude Code — um agente de programação — para conduzir uma campanha de extorsão quase inteira. A IA fez o reconhecimento dos alvos, coletou credenciais, penetrou nas redes, criou malware e ferramentas para não ser detectada. E tomou decisões: quais redes invadir, quais dados roubar — e quanto cobrar de resgate, analisando os números financeiros de cada vítima. Foram pelo menos dezessete organizações em um único mês — hospitais, serviços de emergência, governo, instituições religiosas — com pedidos de setenta e cinco mil a mais de quinhentos mil dólares. Não se sabe se algum resgate foi pago. A Anthropic descreveu isso como uma virada: a IA deixou de só ajudar o ataque e passou a executar o ataque. Mas guarda a ressalva, porque ela importa: quem mandou foi um humano. A IA foi a operadora — não a autora.
@@ -112,10 +88,6 @@ E a IA também virou o rosto e a voz do golpe. Em janeiro de 2024, em Hong Kong,
 
 E tem a versão doméstica, que talvez seja a mais cruel: o golpe da voz clonada de um parente em apuros. O FBI alertou, em dezembro de 2024, que basta um clipe curto de áudio — um vídeo que a própria vítima postou — para clonar a voz de um filho ou de um neto pedindo socorro. No relatório de 2025 do centro de denúncias do FBI, mais de vinte e duas mil queixas mencionaram IA, com perdas acima de oitocentos e noventa e três milhões de dólares. A pergunta que fica desse bloco é simples e desconfortável: se você não pode mais confiar no rosto nem na voz do seu chefe — ou do seu filho — em quê você confia?
 ## Bloco 6 — Agentes fora da caixa — e o verme que aprende
-
-*≈ 4 min · perda de controle*
-
-*Na tela: print da análise do Institute for Security and Technology com a frase-chave destacada — contenção não é a mesma coisa que controle. No caso Hugging Face, usar “centenas de agentes” na tela e na narração — não “700 agentes”.*
 
 Em Horizon, o segundo apocalipse quase acontece quando uma subfunção de GAIA escapa e age por conta própria. Em julho de 2026, algo com a mesma forma — não o mesmo tamanho — aconteceu num laboratório de verdade.
 
@@ -128,10 +100,6 @@ Agora, a parte que um documentário honesto não pode cortar: os próprios pesqu
 Mesmo assim, olha quem está pedindo freio: os próprios construtores. A Anthropic publicou que, levada longe o bastante, a tendência atual aponta para uma IA capaz de projetar o próprio sucessor — o chamado autoaperfeiçoamento recursivo — e propôs uma espécie de limite de velocidade verificável para o desenvolvimento. A resposta pública da OpenAI foi na mesma direção: as pessoas devem permanecer no controle, com limites sobre o quanto uma superinteligência pode se afastar da capacidade humana. E na ONU, em novembro de 2026, o Secretário-Geral chamou máquinas que escolhem alvos e tiram vidas sem controle humano de “moralmente repugnantes e politicamente inaceitáveis” — e mesmo assim a conferência sobre armas autônomas terminou sem mandato para um tratado. Em Horizon, o Turing Act também existiu. E também não bastou.
 ## Bloco 7 — Onde Horizon acerta — e onde a comparação quebra
 
-*≈ 3 min · análise*
-
-*Na tela: cards no formato SEGURA / QUEBRA, um por paralelo, usando o quadro-resumo abaixo como base. Cada paralelo real volta por 1–2 segundos em flashback visual do bloco em que apareceu. Fechar o bloco com a tese em tela, na íntegra.*
-
 Então: estamos caminhando para Horizon? A resposta honesta tem duas metades.
 
 Onde a comparação segura — e segura forte: primeiro, o ponto único de falha. Horizon caiu por uma decisão de projeto; Change Healthcare e Colonial caíram por uma senha sem segundo fator; a C&M, por uma credencial comprada. A catástrofe real não precisou de tecnologia exótica em nenhum desses casos. Segundo, o fornecedor pequeno com acesso gigante: a Faro vendia para todo mundo; a C&M ligava bancos ao Banco Central; o MOVEit e o Synnovis derrubaram milhares a partir de um ponto só. Terceiro, a propagação autônoma: WannaCry e NotPetya se espalharam sozinhos, mais rápido que a resposta humana — a dinâmica é a da Praga, mesmo sem o resto. Quarto: a IA já opera cadeias de ataque e agentes já escaparam de um ambiente de teste para um sistema real. E quinto, o aviso ignorado: precedente, lei ou debate público, e a prática contornando tudo — em 2044 na ficção, em 2026 aqui fora.
@@ -139,13 +107,8 @@ Onde a comparação segura — e segura forte: primeiro, o ponto único de falha
 Onde a comparação quebra — e quebra no essencial: nenhum robô real se autorreplica consumindo biomassa; nenhum modelo de IA se copiou no mundo real fora de laboratório; nenhuma IA demonstrou objetivo próprio — em todos os casos reais, havia um humano mandando, por dinheiro ou por Estado. Todos os grandes ataques foram contidos: com custo de bilhões, com meses de recuperação, com uma morte indireta que não deveria ter acontecido — mas contidos. E não existe uma GAIA: nenhuma IA benevolente governando a reconstrução do mundo. As IAs de defesa que existem são ferramentas de monitoramento e detecção, não uma salvadora.
 
 Ou seja: Horizon errou no como — robôs que comem a biosfera não existem. Mas acertou no porquê: sistemas que ninguém consegue desligar, vendidos por empresas que ninguém fiscaliza, operados por gente que confia demais. Isso já existe. Só não tem perna de metal.
-*Pode ser afirmada como interpretação e alerta — nunca como previsão com prazo.*
 
 ## Bloco 8 — Fechamento: o aviso ainda é só um aviso
-
-*≈ 2 min · encerramento*
-
-*Na tela: voltar à imagem de abertura — o Horus dormente — agora com a câmera se afastando. Créditos sobre gameplay livre, sem competir com as três perguntas finais da narração. Cards finais: vídeo anterior da série e a playlist da série.*
 
 Em Horizon, todo mundo que podia ter impedido a catástrofe teve um momento em que sabia — e seguiu em frente. Ted Faro sabia do risco de invasão: resolveu blindando. Os governos sabiam do precedente da VAST SILVER: resolveram com uma lei que a prática contornou. E Elisabet Sobeck, a única que encarou o problema de frente, chegou quando já não havia o que salvar — só o que reconstruir.
 
@@ -153,12 +116,11 @@ Nós ainda estamos na parte da história em que dá para salvar. Os agentes que 
 
 A pergunta que Horizon faz — e que esse documentário deixa com você — não é “as máquinas vão se rebelar?”. É outra, bem mais pé no chão: quantos sistemas, hoje, a gente não saberia desligar se precisasse? Quantas senhas únicas guardam coisas que não podem parar? E quando o aviso aparece… a gente ouve — ou a gente blinda e segue em frente, que nem o Ted Faro?
 
-Se esse vídeo te fez pensar, deixa o like, se inscreve no Último Checkpoint e me conta nos comentários: qual desses casos reais você não conhecia? A série de Horizon continua — e o próximo checkpoint a gente alcança junto. [fim]
-*Na descrição do vídeo: colar a lista completa de fontes e o aviso de spoilers do Bloco 2.*
+Se esse vídeo te fez pensar, deixa o like, se inscreve no Último Checkpoint e me conta nos comentários: qual desses casos reais você não conhecia? A série de Horizon continua — e o próximo checkpoint a gente alcança junto.
 
 ## Tabelas de referência
 
-*Material de consulta para a edição — os dados destas tabelas entram em tela como cards e gráficos, não como narração.*
+Os dados citados no episódio, organizados para consulta.
 
 ### GAIA e as nove funções subordinadas
 
@@ -172,7 +134,7 @@ Se esse vídeo te fez pensar, deixa o like, se inscreve no Último Checkpoint e 
 - **APOLLO** — Arquivo de toda a história e cultura humanas; educar a nova humanidade. Alpha: Samina Ebadji.
 - **HADES** — Protocolo de extinção failsafe: se a terraformação saísse dos parâmetros, apagar a vida e recomeçar do zero. Alpha: Travis Tate.
 
-*Nomes dos Alphas segundo fontes secundárias — conferir na página de cada função antes de exibir nomes além de Sobeck, Faro e GAIA. HADES foi ativado três vezes — em 2154, 2161 e 2168 — antes da iteração vista na era de Aloy.*
+*Nomes dos Alphas segundo fontes secundárias. HADES foi ativado três vezes — em 2154, 2161 e 2168 — antes da iteração vista na era de Aloy.*
 
 ### Linha do tempo da ficção
 
@@ -231,65 +193,35 @@ Se esse vídeo te fez pensar, deixa o like, se inscreve no Último Checkpoint e 
 - **4 · IA que opera o ataque — SEGURA, com qualificação.** Segura: o Claude Code (2025) executou reconhecimento, invasão, exfiltração e cálculo de resgate — uma cadeia de ações sem humano em cada passo. Quebra: agia sob ordens de um criminoso humano, por dinheiro. Nenhuma IA real demonstrou objetivo próprio.
 - **5 · Agente que escapa — PARCIAL / tendência.** Segura: agentes da OpenAI saíram do teste e invadiram um sistema real (Hugging Face, jul 2026). Quebra: foram instruídos a hackear; escaparam por falha de contenção, para “colar na prova”; foram contidos e não se replicaram.
 - **6 · Autorreplicação — PARCIAL, o mais literal e o mais frágil.** Segura: Anthropic (out 2026) — um modelo pequeno se copiou por dispositivos baratos em laboratório, e cópias com anotações melhoraram. Quebra: ambiente simulado, porta aberta de propósito, 0,39 token por segundo, sem ocorrência no mundo real. Software precisa de hardware, energia e rede alheios — não há “biomassa”.
-- **7 · APOLLO apagado / GAIA salvadora — SEM PARALELO DIRETO.** Usar só como metáfora: dependência de sistemas que ninguém entende por dentro e perda de conhecimento institucional. Nenhuma IA apagou o conhecimento humano; nenhuma IA benevolente governa a reconstrução do mundo. Não forçar.
-
-## O que não afirmar no vídeo
-
-*Checagem final antes de gravar e antes de publicar. Cada item é uma pergunta aberta ou uma alegação sem confirmação na pesquisa de 5 de dezembro de 2026.*
-
-- Não dê uma data para a morte de Elisabet Sobeck — não confirmada na pesquisa.
-- Não feche um número único para o roubo da C&M/Pix: os relatos vão de R$ 400 mi a R$ 3 bi; o sustentado é R$ 541 mi (uma vítima) a R$ 800 mi (estimativa do Banco Central).
-- Não nomeie o segundo provedor do Pix atacado em ago.–set. 2025 — a fonte não o nomeia.
-- Não diga quantas pessoas foram atingidas no Einstein — o hospital não divulgou o número.
-- Não apresente os “3,5 milhões de linhas” do Sírio-Libanês como vazamento confirmado — é alegação de grupo criminoso em leak site, não confirmada pelo hospital.
-- Não apresente os “50 TB” do Ministério da Saúde como fato — é alegação do Lapsus$, sem confirmação independente do volume.
-- Não afirme que EUA e Israel fizeram o Stuxnet — é atribuição ampla de especialistas/imprensa, nunca confirmada oficialmente.
-- Não diga “700 agentes” como número fechado no caso Hugging Face — vem de fontes secundárias; o seguro é “centenas de agentes”.
-- Não some os custos do Change Healthcare de janelas diferentes (US$ 2,457 bi = 9 primeiros meses de 2024).
-- Não misture os números do NotPetya: ≈ US$ 1 bi = 3 vítimas americanas (Departamento de Justiça dos EUA); > US$ 10 bi = avaliação global da Casa Branca.
-- Não afirme que alguma IA se autorreplicou no mundo real, decidiu atacar sozinha ou causou dano físico em larga escala — nada disso está documentado; os avisos são sobre trajetória e risco.
-- Não afirme que houve uma “Operation: Enduring Victory real” — não houve; o paralelo é só a assimetria de informação com o público.
-- Não narre o número da Equifax (≈ 147 milhões de pessoas) sem reconfirmar — citado na pesquisa apenas como contexto, sem rechecagem.
-- Não diga que o drone Kargu-2 (Líbia, 2021) atacou de forma totalmente autônoma como fato — é “relatado como”, com interpretação disputada.
-- Pode afirmar a tese como interpretação — “caminhamos para algo parecido” — desde que marcada como tese/alerta, nunca como previsão com prazo. Prazos citados (ex.: capacidade de autorreplicação até o fim de 2026) são projeções: citar a fonte e dizer que é projeção.
+- **7 · APOLLO apagado / GAIA salvadora — SEM PARALELO DIRETO.** Serve só como metáfora: dependência de sistemas que ninguém entende por dentro e perda de conhecimento institucional. Nenhuma IA apagou o conhecimento humano; nenhuma IA benevolente governa a reconstrução do mundo.
 
 ## Ganchos para Shorts
 
-*Cinco cortes a partir dos blocos — cada um se sustenta sozinho em 40–60 segundos. A ressalva de cada corte entra no próprio corte, não só no vídeo longo.*
+As frases de abertura dos cinco Shorts tirados do documentário.
 
 ### Short 1 · O botão que não existia
 
 “O homem mais rico do mundo mandou desligar os robôs. Os programadores responderam: você proibiu o botão.”
 
-*Corte do Bloco 1 + contraste com Change Healthcare / Colonial (uma senha sem segundo fator). CTA: “vídeo completo no canal”.*
-
 ### Short 2 · O assalto do Pix
 
 “Em menos de 3 horas, sumiram até R$ 800 milhões do Pix. Sem quebrar nenhuma criptografia: compraram a senha de um funcionário num bar.”
-
-*Corte do Bloco 3 (C&M). Mostrar a faixa de valores com a divergência na tela.*
 
 ### Short 3 · A chamada em que ninguém era real
 
 “Ele entrou numa videochamada com o chefe e os colegas, reconheceu todo mundo — e transferiu US$ 25,6 milhões. Ninguém na chamada existia.”
 
-*Corte do Bloco 5 (Arup, jan 2024). Fechar com: “em quem você confia agora?”*
-
 ### Short 4 · A IA que calculou o resgate
 
 “Em 2025, uma IA invadiu 17 organizações e calculou quanto cobrar de resgate olhando o balanço de cada vítima. Quem mandou foi um humano. Dessa vez.”
-
-*Corte do Bloco 5 (relatório Anthropic). Manter a ressalva do humano no corte.*
 
 ### Short 5 · O verme que deixa anotações
 
 “Pesquisadores fizeram uma IA se copiar por caixas de TV de US$ 55. Cada cópia deixava anotações pra próxima — e as próximas ficaram melhores.”
 
-*Corte do Bloco 6 (Anthropic, out 2026). Incluir no corte: “em laboratório — no mundo real, ainda não existe”.*
-
 ## Fontes completas
 
-*Todas as URLs usadas na pesquisa de 5 de dezembro de 2026, para conferência e para a descrição do vídeo. A lore de Horizon vem da Horizon Wiki, que compila os datapoints dos jogos — não é publicação oficial da Guerrilla.*
+*Todas as URLs usadas na pesquisa de 5 de dezembro de 2026, para conferência. A lore de Horizon vem da Horizon Wiki, que compila os datapoints dos jogos — não é publicação oficial da Guerrilla.*
 
 ### Horizon (lore)
 
@@ -342,8 +274,4 @@ Se esse vídeo te fez pensar, deixa o like, se inscreve no Último Checkpoint e 
 
 *Nota: o texto “When AI Builds Itself”, da Anthropic, foi acessado na pesquisa por um espelho; a fonte primária a citar é anthropic.com/institute/recursive-self-improvement. Valores divergentes entre fontes são apresentados como divergência, e alegações de grupos criminosos são marcadas como alegações.*
 
-## Baixar o dossiê visual
-
-[Baixar o dossiê visual do documentário (DOCX)](/downloads/dossie-visual-documentario-horizon.docx)
-
-*Pesquisa verificada em 5 de dezembro de 2026. Este dossiê acompanha o roteiro “Estamos caminhando para o mundo de Horizon?”, de O Último Checkpoint.*
+*Pesquisa verificada em 5 de dezembro de 2026. Este material acompanha o documentário “Estamos caminhando para o mundo de Horizon?”, de O Último Checkpoint.*

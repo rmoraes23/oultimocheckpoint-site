@@ -1,0 +1,205 @@
+Leene Square|Gato|76|–|10|0|1
+Guardia Forest|Hetake|14|–|3|16|1
+Guardia Forest|Beetle|12|–|3|15|1
+Guardia Forest|Avian Chaos|45|–|4|18|1
+Truce Canyon|Blue Imp|13|–|2|12|1
+Truce Canyon|Green Imp|32|–|4|24|1
+Truce Canyon|Roly|24|–|3|25|1
+Truce Canyon|Poly|99|–|7|35|2
+Truce Canyon|Imp Ace|54|–|11|45|1
+Truce Canyon|Roly Rider|30|–|5|40|2
+Guardia Forest|Blue Eaglet|16|–|3|32|1
+Cathedral|Naga-ette|60|Raio, Fogo|8|80|1
+Cathedral|Gnasher|90|Raio, Sombra, Gelo, Água, Fogo|8|70|1
+Cathedral|Diablos|50|–|10|60|1
+Cathedral|Hench (1)|49|Raio, Sombra, Gelo, Água, Fogo|11|135|1
+Cathedral|Mad Bat|18|–|6|75|1
+Cathedral|Yakra|920|–|50|600|5
+Guardia Castle|Yakra XIII|18000|–|3500|2000|40
+Prison Towers|Guard|60|–|10|70|1
+Prison Towers|Blue Shield|24|Raio, Sombra, Gelo, Água, Fogo|11|45|1
+Prison Towers|Omnicrone|218|–|22|55|1
+Prison Towers|Decedent|67|Raio, Fogo|12|90|1
+Prison Towers|Tank Head|600|–|0|0|–
+Prison Towers|Grinder|208|–|0|0|–
+Prison Towers|Dragon Tank|266|–|40|500|5
+Lab 16|Octopod|130|Raio|12|10|1
+Lab 16|Meat Eater|75|Fogo|19|60|1
+Lab 16|Crater|80|–|15|35|1
+Lab 16|Mutant|300|Sombra|22|30|1
+Arris Dome|Rat|45|Sombra|18|0|1
+Arris Dome|Bugger|100|Raio|18|45|1
+Arris Dome|Bug|89|–|26|0|1
+Arris Dome|Proto 2|128|Sombra|22|50|1
+Arris Dome|Guardian|1200|–|300|1000|5
+Arris Dome|Bit|200|–|0|0|–
+Abandoned Sewers|Nereid|138|Raio, Sombra|22|100|1
+Abandoned Sewers|Egder|160|Sombra|18|0|1
+Abandoned Sewers|Krawlie|500|Sombra|100|500|5
+Factory|Debugger|120|Raio|24|50|1
+Factory|Proto 3|256|Sombra|33|60|1
+Factory|Acid|10|Raio|33|20|1
+Factory|Alkaline|9|Raio|45|40|1
+Factory|R Series|150|Raio|80|100|1
+End of Time|Spekkio|350|–|0|0|–
+End of Time|Spekkio|800|–|0|0|–
+End of Time|Spekkio|2200|–|0|0|–
+End of Time|Spekkio|4800|–|0|0|–
+End of Time|Spekkio|10000|–|0|0|–
+End of Time|Spekkio|20000|–|0|0|–
+Heckran Cave|Octoblush|80|–|28|35|1
+Heckran Cave|Jinn Bottle|97|–|34|50|2
+Heckran Cave|Tempurite|88|–|32|45|2
+Heckran Cave|Roly Poly|50|–|31|50|1
+Heckran Cave|Cave Bat|108|–|28|40|1
+Heckran Cave|Heckran|2100|–|250|1500|10
+Zenan Bridge|Deceased|110|–|38|20|2
+Zenan Bridge|Ozzie (1)|762|–|30|100|2
+Zenan Bridge|Zombor (Head)|960|–|0|0|–
+Zenan Bridge|Zombor (Bottom)|800|–|350|1500|10
+Denadoro Mountains|Ogan|146|–|32|80|2
+Denadoro Mountains|Ogan (Hammer)|146|–|32|80|2
+Denadoro Mountains|Bellbird|94|–|27|100|2
+Denadoro Mountains|Free Lancer|110|–|39|125|2
+Denadoro Mountains|Masa|1000|–|200|200|2
+Denadoro Mountains|Mune|1000|–|200|200|2
+Denadoro Mountains|Masa&Mune|3600|–|500|1500|10
+Cursed Woods|T'Pole|150|–|26|30|1
+Cursed Woods|Gnawer|210|–|26|300|2
+Cursed Woods|Nu|1234|–|248|0|30
+Mystic Mountains|Reptite (1)|92|–|72|0|2
+Mystic Mountains|Kilwala|160|–|42|0|2
+Mystic Mountains|Runner|196|–|48|0|2
+Hunting Range|Rain Frog|100|–|64|0|–
+Hunting Range|Ion Cloud|152|–|72|0|–
+Forest Maze|Gold Eaglet|400|–|57|0|2
+Forest Maze|Red Eaglet|400|–|69|0|2
+Forest Maze|Winged Ape|450|–|123|0|2
+Reptite Lair|Evilweevil|158|–|81|0|2
+Reptite Lair|Megasaur|830|–|147|0|2
+Reptite Lair|Shitake|158|–|111|0|2
+Reptite Lair|Fly Trap|316|–|86|0|2
+Reptite Lair|Nizbel|4200|–|500|0|10
+Magic Cave|Gremlin|110|–|51|70|2
+Magic Cave|Vamp|120|–|58|70|2
+Magus Castle|Hench (2)|180|Fogo|93|200|2
+Magus Castle|Groupie|390|Raio, Gelo, Água, Fogo|127|170|2
+Magus Castle|Flunky|390|Raio, Gelo, Água, Fogo|113|210|2
+Magus Castle|Grimalkin|120|Fogo|114|180|3
+Magus Castle|Save Point|10|–|144|100|2
+Magus Castle|Sorcerer|220|Fogo|111|220|3
+Magus Castle|Outlaw|182|–|104|90|3
+Magus Castle|Roly Bomber|99|Raio, Sombra, Gelo, Água, Fogo|72|100|3
+Magus Castle|Juggler|450|Fogo|128|220|3
+Magus Castle|Shadow|1|–|14|50|1
+Magus Castle|Flea?|1|–|0|0|–
+Magus Castle|Flea|4120|–|500|1000|10
+Magus Castle|Slash (1)|3200|–|0|0|–
+Magus Castle|Slash (2)|5200|–|500|1500|10
+Magus Castle|Ozzie|1000|–|0|0|–
+Magus Castle|Magus|6666|–|1500|3000|15
+Dactyl Nest|Cave Ape|436|–|123|0|3
+Dactyl Nest|Avian Rex|327|Raio|129|0|3
+Dactyl Nest|Schist|250|–|94|0|3
+Tyrano Lair|Terrasaur|1090|–|253|0|4
+Tyrano Lair|Volcano|257|Gelo, Água|222|0|7
+Tyrano Lair|Reptite (2)|336|–|126|0|4
+Tyrano Lair|Nizbel II|6500|–|880|0|15
+Tyrano Lair|Azala|2700|–|800|0|10
+Tyrano Lair|Black Tyrano|10500|–|1000|0|15
+Mudbeast Den|Beast|830|–|204|450|5
+Mudbeast Den|Mud Imp|1200|–|354|1000|10
+Mudbeast Den|Blue Beast|5000|Fogo|300|800|8
+Mudbeast Den|Red Beast|5000|Gelo, Água|300|800|8
+Mountain of Woe|Rubble|515|–|1000|0|100
+Mountain of Woe|Bantam Imp|250|–|222|550|6
+Mountain of Woe|Stone Imp|300|–|126|300|6
+Mountain of Woe|Gargoyle|260|–|216|0|6
+Mountain of Woe|Man-Eater|250|–|253|750|6
+Mountain of Woe|Giga Gaia|9500|–|3000|3000|30
+Mountain of Woe|Defense Arm|2000|–|0|0|–
+Mountain of Woe|Attack Arm|2000|–|0|0|–
+Zeal Palace|Golem|7000|–|1000|2000|35
+Zeal Palace|Dalton|3500|–|1000|2500|30
+Ocean Palace|Jinn|450|–|303|400|8
+Ocean Palace|Barghest|450|–|376|400|8
+Ocean Palace|Mage|480|–|322|550|8
+Ocean Palace|Scouter|300|Raio|234|250|8
+Ocean Palace|Red Scouter|300|Sombra, Fogo|234|250|8
+Ocean Palace|Blue Scouter|300|Gelo, Água|234|250|8
+Ocean Palace|Thrasher|666|–|318|250|8
+Ocean Palace|Lasher|666|–|365|850|8
+Ocean Palace|Golem Twins (dupla)|10000 cada|Copiam o ataque|2000|–|–
+Ocean Palace|Lavos|30000|–|0|0|–
+Blackbird|Basher|150|–|377|0|8
+Blackbird|Byte|192|–|378|0|8
+Blackbird|Turret|700|–|1500|0|100
+Blackbird|Golem Boss|15000|–|2500|2000|40
+Blackbird|Dalton Plus|2800|–|2500|2000|40
+North Cape|Magus|6666|–|3000|4000|50
+Death Peak|Krakker|500|–|378|300|8
+Death Peak|Macabre|582|–|427|500|8
+Death Peak|Lavos Spawn (Head)|4000|–|747|500|120
+Death Peak|Lavos Spawn (Shell)|10000|–|0|0|–
+Sunken Desert|Mohavor|400|–|348|550|15
+Sunken Desert|Hexapod|1000|–|408|600|15
+Sunken Desert|Retinite (Top)|5000|–|500|0|20
+Sunken Desert|Retinite (Bottom)|4800|–|500|0|20
+Sunken Desert|Retinite (Core)|1000|–|1600|2000|60
+Northern Ruins|Cyrus|2000|–|0|0|–
+Northern Ruins|Sentry|1280|Fogo|467|400|8
+Northern Ruins|Reaper|1450|Fogo|518|700|8
+Northern Ruins|Defunct|1450|Fogo|474|500|8
+Northern Ruins|Base|88|–|377|650|8
+Northern Ruins|Fallen + Soul|1650|Fogo|555|500|8
+Ozzie's Fort|Flea Plus|2500|–|2000|2000|20
+Ozzie's Fort|Super Slash|2500|–|2000|2000|20
+Ozzie's Fort|Flea Plus|4000|–|2500|1000|30
+Ozzie's Fort|Super Slash|4000|–|2500|2000|30
+Ozzie's Fort|Great Ozzie|6000|–|2500|1000|20
+Geno Dome|Debuggest|1024|Raio|452|450|8
+Geno Dome|Proto 4|1024|Raio|477|800|8
+Geno Dome|Laser Guard|400|Raio|346|120|8
+Geno Dome|Atropos XR|6000|–|0|0|–
+Geno Dome|Mother Brain|5000|–|3000|3000|40
+Geno Dome|Display|1|–|0|0|–
+Sun Temple|Son of the Sun|12000|–|3800|2000|40
+Sun Temple|Prominence|30000|–|0|0|–
+Giant's Claw|Gigasaur|2250|–|584|450|15
+Giant's Claw|Leaper|800|–|412|360|10
+Giant's Claw|Lizardactyl|950|–|444|0|18
+Giant's Claw|Fossil Ape|1800|–|533|450|15
+Giant's Claw|Rust Tyrano|25000|–|3800|2000|40
+Black Omen|Martello|1245|–|554|400|10
+Black Omen|Fangbeast|2800|–|850|800|15
+Black Omen|Synchrite|2250|–|755|900|12
+Black Omen|Panel|1875|–|800|550|12
+Black Omen|Watcher|850|–|0|750|–
+Black Omen|Nomad|1250|–|500|0|100
+Black Omen|Metal Mutant|1980|–|685|1100|16
+Black Omen|Flyclops|900|–|575|0|12
+Black Omen|Cybot|1800|–|728|750|16
+Black Omen|Hydraconda|1500|–|422|400|18
+Black Omen|Blubber Hulk|2150|Fogo|850|800|20
+Black Omen|Narble|1050|Gelo, Água|753|1250|10
+Black Omen|Ghaj|1350|–|804|1100|8
+Black Omen|Mega Mutant (Upper Body)|4600|–|900|1500|50
+Black Omen|Mega Mutant (Lower Body)|3850|–|0|0|–
+Black Omen|Giga Mutant (Upper Body)|5800|–|1500|2000|80
+Black Omen|Giga Mutant (Lower Body)|4950|–|0|0|–
+Black Omen|Tera Mutant (Upper Body)|7800|–|2000|3800|100
+Black Omen|Tera Mutant (Lower Body)|20000|–|0|0|–
+Black Omen|Elder Lavos Spawn (Mouth)|10000|–|2450|2500|120
+Black Omen|Elder Lavos Spawn (Shell)|13500|–|0|0|–
+Black Omen|Queen Zeal|12000|–|0|0|–
+Black Omen|Mammon Machine|18000|–|0|0|–
+Black Omen|Queen Zeal (Face)|20000|–|0|0|–
+Black Omen|Queen Zeal (Right Hand)|28000|–|0|0|–
+Black Omen|Queen Zeal (Left Hand)|28000|–|0|0|–
+Lavos|Lavos|10000|–|0|0|–
+Lavos|Lavos (Body)|20000|–|0|0|–
+Lavos|Lavos (Left Hand)|12000|–|0|0|–
+Lavos|Lavos (Right Hand)|8000|–|0|0|–
+Lavos|Lavos Pod|2000|–|0|0|–
+Lavos|Center Pod|10000|–|0|0|–
+Lavos|Lavos Core|30000|–|0|0|–

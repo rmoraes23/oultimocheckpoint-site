@@ -1,0 +1,36 @@
+[hidden]{display:none!important}
+#hub{max-width:1060px;margin:3vh auto;padding:24px}
+#hub h1{font-size:clamp(44px,7vw,82px);line-height:1;text-transform:uppercase}
+.game{display:grid;grid-template-columns:minmax(0,1fr) 1.25fr;background:#211d2b;margin:18px 0;border-bottom:3px solid var(--gold)}
+.game>div{padding:26px}.game img{height:100%;object-fit:cover;cursor:default}
+.game progress{display:block}#hub input{max-width:460px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.quick a,#pending{padding:8px 12px;color:var(--blue);background:#17262d;font:bold 15px/1.5 Arial}
+.quick a:hover,#pending:hover{background:#293746}
+.note,table{font-size:15px;line-height:1.45}.note{color:#c1b9d4}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+th,td{padding:9px 6px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--gold)}.task{flex-shrink:0}
+details label{padding:8px 0;line-height:1.5;align-items:flex-start}
+details label:has(:checked){color:#a9afa9}
+td label{padding:0}
+.diagram{margin-top:20px;background:radial-gradient(#413a504d 1px, transparent 1px) 0 0/12px 12px;font: bold 15px/1.45 Arial}
+.diagram>div{display:flex;position:relative;align-items:center;min-height:78px}
+.diagram>div:not(:last-child):before{content:'';position:absolute;left:18px;top:50%;height:100%;border-left:2px solid var(--gold)}
+.diagram span,.diagram em{width:47%;position:relative}
+.diagram span{background:#322a40;padding:11px 8px 11px 42px}
+.diagram b{position:absolute;left:12px;font:20px pixel;color:var(--gold)}
+.diagram em{margin-left:6%;font-weight:400;font-style:normal;color:#cac2da;padding:6px 0}
+.diagram em:before{content:'';position:absolute;right:102%;width:11%;top:50%;border-top:2px dashed var(--blue)}
+#total a{display:block;margin-top:12px}
+#centralLink{font: bold 15px Arial;color:var(--blue)}
+@media(max-width:700px){
+.game{grid-template-columns:1fr}.game img{height:155px}.game>div{padding:18px}
+.game h2{font-size:26px}#hub{padding:16px}#centralLink{font-size:13px}
+.diagram{font-size:13px}.diagram span{padding-left:31px}.diagram b{left:7px}
+table,tbody,tr,td{display:block}thead{display:none}
+tr{padding:9px 0;border-bottom:1px solid var(--line)}
+td{padding:3px 0;border:0}td:first-child{font-weight:bold;color:var(--blue)}
+td:not(:first-child):before{content:attr(data-label) "  ";color:#b6a8cd;margin-right:8px}
+#bestiario td:not(:first-child){display:inline-block;margin-right:10px}
+}

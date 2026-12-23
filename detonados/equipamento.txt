@@ -1,0 +1,161 @@
+Armas|Mop|Crono • 1|Charm no Nu da caçada
+Armas|Wood Sword|Crono • 3|Inicial
+Armas|Bronze Edge|Crono • 7|Feira
+Armas|Steel Sabre|Crono • 15|Catedral
+Armas|Lode Sword|Crono • 20|Prisão
+Armas|Bolt Sword|Crono • 25|Factory
+Armas|Red Katana|Crono • 30|Melchior
+Armas|Flint Edge|Crono • 40|Troca em Ioka
+Armas|Slasher|Crono • 43|Depois de Slash
+Armas|Aeon Blade|Crono • 70|Ioka após nova oferta
+Armas|Demon Edge|Crono • 90|Algetty
+Armas|Alloy Blade|Crono • 110|Kajar
+Armas|Star Sword|Crono • 125|Ocean Palace
+Armas|Vedic Blade|Crono • 135|Death Peak
+Armas|Swallow|Crono • 145|Forest Ruins, escolha única
+Armas|Kali Blade|Crono • 150|Northern Ruins em 600
+Armas|Slasher 2|Crono • 155|Charm em Super Slash
+Armas|Shiva Edge|Crono • 170|Northern Ruins em 1000
+Armas|Rainbow|Crono • 220|Melchior com concha e pedra
+Armas|Bronze Bow|Marle • 3|Inicial
+Armas|Iron Bow|Marle • 15|Lojas em 1000
+Armas|Lode Bow|Marle • 20|Lab 16
+Armas|Robin Bow|Marle • 25|Factory
+Armas|Sage Bow|Marle • 40|Troca em Ioka
+Armas|Dream Bow|Marle • 60|Ioka após nova oferta
+Armas|Comet Arrow|Marle • 80|Algetty
+Armas|Sonic Arrow|Marle • 100|Ocean Palace
+Armas|Siren|Marle • 140|Northern Ruins em 600
+Armas|Valkerye|Marle • 180|Northern Ruins em 1000
+Armas|Air Gun|Lucca • 5|Inicial
+Armas|Dart Gun|Lucca • 7|Loja de Truce
+Armas|Auto Gun|Lucca • 15|Lojas das cúpulas
+Armas|Plasma Gun|Lucca • 25|Melchior
+Armas|Ruby Gun|Lucca • 40|Troca em Ioka
+Armas|Dream Gun|Lucca • 60|Ioka após nova oferta
+Armas|Megablast|Lucca • 80|Algetty
+Armas|Shock Wave|Lucca • 110|Ocean Palace
+Armas|Wonder Shot|Lucca • 250|Missão da Sun Stone
+Armas|Tin Arm|Robo • 20|Inicial
+Armas|Hammer Arm|Robo • 25|Melchior
+Armas|Mirage Hand|Robo • 30|Denadoro
+Armas|Stone Arm|Robo • 40|Troca em Ioka
+Armas|Doom Finger|Robo • 50|Castelo de Magus
+Armas|Magma Hand|Robo • 70|Ioka após nova oferta
+Armas|Megaton Arm|Robo • 90|Algetty
+Armas|Big Hand|Robo • 105|Kajar
+Armas|Kaiser Arm|Robo • 120|Ocean Palace
+Armas|Giga Arm|Robo • 135|Death Peak
+Armas|Terra Arm|Robo • 150|Geno Dome
+Armas|Crisis Arm|Robo • 1|Geno Dome
+Armas|Bronze Sword|Frog • 6|Inicial
+Armas|Iron Sword|Frog • 10|Catedral
+Armas|Masamune I|Frog • 75|Masamune reparada
+Armas|Flash Blade|Frog • 90|Algetty
+Armas|Pearl Edge|Frog • 105|Kajar
+Armas|Rune Blade|Frog • 120|Ocean Palace
+Armas|Demon Hit|Frog • 120|Ocean Palace
+Armas|Brave Sword|Frog • 135|Death Peak
+Armas|Masamune II|Frog • 200|Túmulo de Cyrus
+Armas|Fist (1)|Ayla • Level and Power|Nível 1–23
+Armas|Fist (2)|Ayla • Level and Power|Nível 24–47
+Armas|Fist (3)|Ayla • Level and Power|Nível 48–71
+Armas|Iron Fist|Ayla • Level and Power|Nível 72–95
+Armas|Bronze Fist|Ayla • Level and Power|Nível 96–99
+Armas|Dark Scythe|Magus • 120|Inicial
+Armas|Hurricane|Magus • 135|Última vila
+Armas|Star Scythe|Magus • 150|Death Peak
+Armas|Doom Sickle|Magus • 160|Passagem do forte de Ozzie
+Elmos|Hide Cap|3|Inicial
+Elmos|Bronze Helm|8|Lojas de Guardia
+Elmos|Iron Helm|14|Lojas das cúpulas
+Elmos|Beret|17|Porre em 600
+Elmos|Gold Helm|18|Denadoro
+Elmos|Rock Helm|20|Troca em Ioka
+Elmos|Cera Topper|23|Tyrano Lair
+Elmos|Taban Helm|24|Taban, na casa de Lucca
+Elmos|Glow Helm|25|Algetty
+Elmos|Lode Helm|29|Kajar
+Elmos|Doom Helm|29|Magus
+Elmos|Sight Cap|30|Santuário de Fiona
+Elmos|Memory Cap|30|Santuário de Fiona
+Elmos|Time Hat|30|Santuário de Fiona
+Elmos|Aeon Helm|33|Última vila
+Elmos|Haste Helm|35|Black Omen
+Elmos|Rainbow Helm|35|Charm em Beast
+Elmos|Dark Helm|35|Death Peak
+Elmos|Mermaid Cap|35|Charm em Blue Beast
+Elmos|Vigil Hat|36|Santuário de Fiona
+Elmos|Safe Helm|38|Forest Ruins ou Charm na casca da cria do Omen
+Elmos|Prism Helm|40|Melchior ou Charm em Zeal
+Elmos|Gloom Helm|42|Passagem do forte de Ozzie
+Elmos|Ozzie Pants|45|Charm em Ozzie
+Armaduras|Hide Tunic|5|Inicial
+Armaduras|Karate Gi|10|Feira
+Armaduras|Bronze Mail|16|Lojas de Guardia
+Armaduras|Maiden Suit|18|Catedral
+Armaduras|Iron Suit|25|Lojas das cúpulas
+Armaduras|Titan Vest|32|Melchior
+Armaduras|Taban Vest|33|Taban
+Armaduras|Gold Suit|39|Porre em 600
+Armaduras|Ruby Vest|45|Troca em Ioka
+Armaduras|Dark Mail|45|Castelo de Magus
+Armaduras|White Vest|45|Porre em 600 • raio
+Armaduras|Black Vest|45|Porre em 600 • sombra
+Armaduras|Blue Vest|45|Truce em 600 • água
+Armaduras|Red Vest|45|Castelo em 600 • fogo
+Armaduras|Mist Robe|54|Castelo de Magus
+Armaduras|Meso Mail|52|Ioka após nova oferta
+Armaduras|Lumin Robe|63|Algetty
+Armaduras|Flash Mail|64|Algetty
+Armaduras|White Mail|70|Porre em 1000 • raio
+Armaduras|Black Mail|70|Porre em 1000 • sombra
+Armaduras|Blue Mail|70|Truce em 1000 • água
+Armaduras|Red Mail|70|Castelo em 1000 • fogo
+Armaduras|Lode Vest|71|Kajar
+Armaduras|Aeon Suit|75|Última vila
+Armaduras|Raven Armor|76|Magus
+Armaduras|Ruby Armor|78|Ioka após nova oferta
+Armaduras|Taban Suit|79|Último presente de Taban
+Armaduras|Star Cape|80|Giant’s Claw
+Armaduras|Nova Armor|82|Ruínas de Cyrus em 600
+Armaduras|Gloom Cape|84|Passagem do forte de Ozzie
+Armaduras|Moon Armor|85|Ruínas de Cyrus em 1000
+Armaduras|Prism Dress|99|Melchior ou Charm em Zeal
+Acessórios|Bandana|Velocidade +1|Crono
+Acessórios|Ribbon|Precisão|Marle
+Acessórios|Power Glove|Força +2|Frog
+Acessórios|Defender|Vigor +2|Robo
+Acessórios|Magic Scarf|Magia +2|Heckran Cave
+Acessórios|Amulet|Resiste a estados|Magus
+Acessórios|Dash Ring|Velocidade +3|Baú selado de Heckran
+Acessórios|Hit Ring|Precisão +10|Arris Dome
+Acessórios|Power Ring|Força +6|Guardia Forest em 1000
+Acessórios|Magic Ring|Magia +6|Magic Cave
+Acessórios|Wall Ring|Def. mágica +10|Baú selado de Heckran
+Acessórios|Silver Earring|HP +25%|Denadoro
+Acessórios|Gold Earring|HP +50%|Arris Dome
+Acessórios|Silver Stud|Usa ½ MP|Denadoro
+Acessórios|Gold Stud|Usa ¼ MP|Trann Dome
+Acessórios|Sight Scope|Mostra HP|Lucca
+Acessórios|Charm Top|Ajuda Charm|Bangor Dome
+Acessórios|Rage Band|Contra-ataque|Sewer Access
+Acessórios|Frenzy Band|Contra-ataque frequente|Giant’s Claw
+Acessórios|Third Eye|Esquiva ×2|Nu da caçada ou Nizbel
+Acessórios|Wallet|EXP vira dinheiro|Bangor Dome
+Acessórios|Green Dream|Revive uma vez|Acampamento de Fiona
+Acessórios|Berserker|Ataque automático|Lab 16
+Acessórios|Power Scarf|Força +4|Ayla
+Acessórios|Speed Belt|Velocidade +2|Catedral
+Acessórios|Black Rock|Dark Eternal|Livros de Kajar
+Acessórios|Blue Rock|Omega Flare|Giant’s Claw
+Acessórios|Silver Rock|Spin Strike|Nu de Laruba após Giga Gaia
+Acessórios|White Rock|Poyozo Dance|Black Omen
+Acessórios|Gold Rock|Grand Dream|Frog em Denadoro com espada reforçada
+Acessórios|Hero Medal|Crítico da Masamune|Tata
+Acessórios|Muscle Ring|Vigor +6|Sunken Desert
+Acessórios|Flea Vest|Def. mágica +12|Charm em Flea Plus
+Acessórios|Magic Seal|Magia e def. mágica +5|Black Omen
+Acessórios|Power Seal|Força e vigor +10|Black Omen
+Acessórios|Sun Shades|Aumenta dano|Missão da Sun Stone
+Acessórios|Prism Specs|Aumenta dano|Melchior com pedra e concha

@@ -13,6 +13,9 @@ BLOG = os.path.dirname(AQUI)
 SAIDA = os.path.join(AQUI, 'publico')
 SHORTS = os.path.join(BLOG, '..', 'shorts-gameplay', 'saida')
 SITE = 'https://www.oultimocheckpoint.com.br'
+ATLAS = os.getenv('CHECKPOINT_ATLAS', '1') == '1'
+if ATLAS:
+    from detonados import biblioteca
 YOUTUBE = 'https://www.youtube.com/@o_ultimocheckpoint'
 ADSENSE = 'ca-pub-4787770968608170'  # ID do AdSense, ex.: 'ca-pub-1234567890123456'. Vazio = sem anúncios.
 ADS_HEAD = (f'<meta name="google-adsense-account" content="{ADSENSE}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={ADSENSE}" crossorigin="anonymous"></script>' if ADSENSE else '')
@@ -313,6 +316,9 @@ def curto(t):
     """Título para mostrar na página: sem o sufixo de SEO e sem o console repetido. O <title> continua completo."""
     t = re.sub(r'\s+-\s+Análise Retrô.*$', '', t)
     return t.replace('Nintendo (NES)', 'NES')
+
+if ATLAS:
+    MENU.insert(2, ('Detonados', '/detonados/'))
 
 def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho='/', extra_head='', og_tipo='website'):
     menu = ''.join(f'<a href="{u}"{" class=on" if u == ativo else ""}>{n}</a>' for n, u in MENU)
@@ -689,6 +695,8 @@ def barra_filtro(lista):
             '<option value="nota">Maior nota</option></select></label><a class="btn" href="/aleatorio/">🎲 JOGO ALEATÓRIO</a></div>')
 
 def pagina_post(p, posts):
+    if ATLAS and p['slug'] in biblioteca.games:
+        return biblioteca.render(p['slug'],SITE)
     mesmo = [x for x in posts if x is not p and p.get('console') and p['console'] != 'Vários' and x.get('console') == p['console']]
     rel = (mesmo + [x for x in posts if x['categoria'] == p['categoria'] and x is not p and x not in mesmo])[:4]
     nome = CATEGORIAS[p['categoria']][0]
@@ -1113,6 +1121,7 @@ def rss(posts):
 
 def sitemap(posts):
     urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/como-avaliamos/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/', '/franquias/'] + [f'/franquia/{s}/' for s in SERIES_ATIVAS] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    if ATLAS: urls.append('/detonados/')
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
 def checar_links():
@@ -1155,6 +1164,10 @@ def main():
     videos = carregar_videos()
     TOTAL_POSTS[0] = len(posts)
     escrever('/', home(posts))
+    if ATLAS:
+        from pathlib import Path
+        biblioteca.assets(Path(SAIDA) / 'detonados')
+        escrever('/detonados/', biblioteca.central(SITE))
     for c in CATEGORIAS: escrever(f'/categoria/{c}/', pagina_categoria(c, posts))
     montar_series(posts)
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))

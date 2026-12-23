@@ -1,0 +1,20 @@
+3|Manoria Cathedral|Órgão da igreja|Galeria|Corredor central|Botão da parede|Segundo órgão|Altar de Yakra|2|Oeste • cômoda|Naga-ette Bromide|3|Atrás dos espinhos|Power Tab no balde
+4|Prisão de Guardia|Cela|Passarelas|Torre das celas|Guilhotina|Supervisor|Dragon Tank|3|Parede externa|Baús da cela inferior|4|Abra a trava|Resgate de Fritz
+5|Arris Dome|Escada|Vigas|Guardian|Despensa|Rato e console|Sala de dados|4|Corpo no chão|Pista do rato|5|Porta com brasão|Lumin Robe • volte depois
+7|Factory|Terminal|Elevador direito|Guindaste|Segurança|Elevador esquerdo|Reator e fuga|3|Cargas|X A • B B|5|Porta de segurança|X A B Y
+9|Heckran Cave|Entrada|Primeira gruta|Curso de água|Passagens laterais|Salvamento|Heckran|4|Baú selado|Dash Ring e Wall Ring|6|Poça atrás do chefe|Atalho para Truce
+11|Denadoro Mts|Trilha de Tata|Escadas|Correnteza|Mirante|Salvamento|Masa e Mune|3|Queda lateral|SilverErng|4|Fale quatro vezes|Magic Tab
+13|Reptite Lair|Entrada|Escavadores|Buracos|Salão de pedra|Corredor|Nizbel|2|Espere a escavação|Outras rotas de baús|5|Salas laterais|Confira antes de avançar
+15|Magus Castle|Saguão|Duas alas|Círculo central|Alçapões|Ozzie no gelo|Magus|2|Ala de Slash|Slasher|4|Caia no buraco|Magic Tab • canto direito
+16|Tyrano Lair|Celas|Kino|Duas arcas|Piso de teleporte|Nizbel II|Trono|3|Arca esquerda|Direita leva à prisão|4|Pontes e ladrilhos|Meso Mail e CeraTopper
+18|Sewer Access|Entrada|Escada|Iscas sonoras|Botão escondido|Krawlie|Ponte|3|Evite o barulho|Passe sem examinar|6|Abra o atalho|Saída para a cúpula
+20|Mt. Woe|Algetty|Ninho|Mud Imp|Correntes|Última corrente|Giga Gaia|2|Sudeste do ninho|Power Tab|5|Logo abaixo|Magic Tab
+21|Ocean Palace|Portal|Salão|Alas|Escadarias|Elevador|Golem Twins|3|Sudeste e sul|Rune Blade|5|Suba de novo|Magic Tab
+22|Blackbird|Cela|Dutos|Depósito|Esteiras|Escada oeste|Asa|2|Espie as grades|Recupere os cinco lotes|5|Dutos no alto|Magic Tab
+23|Death Peak|Troncos|Primeira cria|Caverna|Segunda cria|Terceira cria|Cume|1|Lado direito|Power Tab|5|Mova a casca|Degrau para a escada
+24|Sunken Desert|Redemoinho|Anel de areia|Descida sul|Sala inferior|Retinite|Retorno pelo anel|5|Charm no núcleo|Speed Tab|6|Centro da sala|Power Tab
+25|Geno Dome|Esteira|Carregador|Três botões|Outra esteira|Atropos|Mother Brain|3|Ligue as pontas|Primeira boneca|4|Escolte o robô|Vigil Hat e boneca
+27|Ozzie’s Fort|Entrada|Flea Plus|Super Slash|Guilhotina|Trio|Interruptor|4|Sul da escada|Gloom Cape e DoomSickle|5|Charm em Flea|Flea Vest
+28|Northern Ruins|Carpinteiro|Entrada|Dupla de caminhos|Reparos|Baús em 600|Volte em 1000|3|Esquerda com Frog|Túmulo de Cyrus|6|Abra no presente|Moon Armor e Valkerye
+29|Giant’s Claw|Trono|Três placas|Queda|Caveira|Celas|Rust Tyrano|2|Superior para salvar|Esquerda abre o chão|4|Botão esquerdo|Power Tab
+30|Black Omen|Mega Mutant|Elevador|Dois Nu|Giga Mutant|Terra Mutant|Cria e Zeal|2|Antes da escada|MegaElixir a leste|6|Charm na casca|Safe Helm

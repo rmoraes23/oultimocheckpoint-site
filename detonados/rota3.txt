@@ -1,0 +1,69 @@
+@600 d.C.|O bosque de Fiona|Fiona’s Villa > Sunken Desert > Santuário
+?Missão opcional
+Vá ao sul da ponte de Zenan. Se o redemoinho não apareceu perto da casa de Fiona, fale com a mulher da muda na vila dos sobreviventes em 12.000 a.C. e incentive o plantio. Leve Frog ou Marle.
+Entre na areia movediça e corra contra a corrente para alcançar os baús das extremidades. Desça pelo sul. Na sala inferior persiga a criatura que emerge da areia e encoste nela para lutar.
+Na volta procure o brilho no chão da sala superior. Com Robo na equipe, fale com Fiona e aceite deixá-lo trabalhando. Voe até 1000 e entre no santuário onde ficava a casa. Examine Robo no altar.
+No acampamento, assim que controlar Lucca, vá à direita e entre no portal. Na casa, desça as escadas e entre pela porta de baixo. Quando a máquina ligar, corra para o canto inferior direito e examine o painel.
+Feche a mensagem que pede a senha. Só depois aperte L, A, R, A em sequência. Se ouvir a confirmação, a esteira para. Volte pelo portal e fale com Robo para receber GreenDream, que ressuscita o portador uma vez por luta.
+!Retinite|Topo 5.000 · Pernas 4.800 · Núcleo 1.000|Frog · Ayla · Marle|Use Water II ou Ice II para endurecer a areia e bata fisicamente nas pernas. Repita a água quando a defesa voltar. Destrua o tronco em seguida. Deixe o centro por último para evitar a reação das outras partes.|Fiona pode replantar a floresta
+@2300 d.C.|A fábrica de Robo|Geno Dome > Duas bonecas > Mother Brain
+?Missão opcional
+Ponha Robo na liderança e pouse na ilha sudeste. Examine o computador e entre na esteira preparado para cinco ondas. Na saída siga à direita até o terminal da parede. A cabine ao lado carrega Robo de eletricidade.
+Para abrir uma porta, primeiro ative o botão junto à cabine vazia. Entre na cabine de carga e corra com Robo faiscando até a vazia. Se a carga acabar, encurte a rota antes da tentativa seguinte.
+Na fileira de três interruptores, acione as pontas e deixe o do meio verde. Carregue Robo e alimente a cabine liberada para pegar a primeira boneca. Vá pelo elevador até o piso superior, passe pelo corredor e use o elevador do outro lado.
+Procure a passagem escondida à esquerda do elevador. Acione o controle para inverter a esteira e use-a para levar carga à cabine distante. Entre na sala, aproxime-se do robô e volte devagar com ele pela esteira.
+Na saída da esteira vá à direita, desça e siga tudo para oeste. Suba até o guarda. Faça os robôs ficarem frente a frente para passar. Recolha Vigil Hat e a segunda boneca. Volte ao andar superior e siga para o duelo.
+Depois da luta aproxime-se do botão à direita dos lasers pelo sul. Pegue MegaElixir e Magic Tab no canto inferior direito. Ponha as bonecas nos dois pontos verdes. Antes de lutar, recolha tudo o que deseja. A fábrica fecha de vez.
+!Atropos XR|6.000|Robo sozinho|Equipe o melhor braço de dano constante e proteção antes de entrar. Use Uzzi Punch ou Rocket Punch. Intercale Cure Beam e deixe HP para o ataque de despedida.|Fita com bônus permanente para Robo
+!Mother Brain|5.000 · Telas 1 cada|Robo · Ayla · Crono|Derrube duas telas com ataques individuais. A última ainda cura a chefe, mas impede a sequência mais perigosa dela. Evite técnicas de área e concentre Confuse, Triple Kick e Uzzi Punch no computador.|Terra Arm e Crisis Arm
+@Várias eras|A pedra que precisa de sol|Sun Palace > Sun Keep > Porre
+?Missão opcional
+Equipe Red Mail, Red Vest e Ruby Armor. Entre no Sun Palace na ilha ao sul em 2300. Após a luta siga o olho até a pedra apagada. Leve a Moon Stone ao Sun Keep, a caverna iluminada no nordeste do mapa, em 65.000.000 a.C.
+Deposite a pedra no raio de luz. Vá até 2300 e confira o pedestal vazio. Em 1000 observe o brilho saindo da casa do prefeito de Porre. Fale com ele. Na loja Snail Stop compre Jerky por 9.900 G.
+Viaje a 600 e entre na casa do ancião de Porre. Dê a comida de graça à mulher na cozinha. Retorne ao prefeito em 1000 e peça a pedra de volta. Agora ele entrega.
+Recoloque a pedra na caverna em 1000. Leve Lucca a 2300 e recolha a Sun Stone. No laboratório ela monta a Wondershot e Taban entrega Sun Shades. Guarde a pedra para Melchior.
+!Son of Sun|6 acertos na chama certa|Lucca · Marle · Ayla|Ataque uma chama por vez com golpes simples. Se o olho sofrer dano, repita na mesma posição. Após Roulette Shuffle descubra a nova chama. Magia coletiva provoca várias respostas e atrapalha a leitura.|Moon Stone
+@600 d.C.|A última pegadinha de Ozzie|Ozzie’s Fort > Guilhotina > Trio
+?Missão opcional
+Pouse no forte a leste do antigo castelo de Magus. Leve Magus se o recrutou para ver o diálogo especial. Persiga Ozzie e derrube Flea Plus e Super Slash nos encontros separados.
+Na sala da lâmina, ignore o baú. Vá até a escada de saída no nordeste e ande para baixo atravessando a parede. Aqui ficam DoomSickle, Gloom Helm, Gloom Cape e um Magic Tab à direita.
+Volte à escada. Quando a armadilha disparar, recolha o Full Ether em segurança. Na sala do trio, entre com Ayla se quiser roubar os acessórios exclusivos.
+Depois do trio recolha Dash Ring e Sight Cap. No último salão mire no interruptor atrás de Ozzie. Quando o piso abrir, refaça o caminho para ver quem realmente encerra a batalha.
+!Great Ozzie, Super Slash e Flea Plus|6.000 · 4.000 · 4.000|Ayla · Marle · Magus|Use Charm para buscar OzziePants, Slasher 2 e Flea Vest. Para evitar várias respostas juntas, ataque só Flea até sair da luta. Depois derrube Slash e deixe Ozzie sozinho.|Equipamento exclusivo de Magus na passagem secreta
+@600 d.C.|A espada de Cyrus|Choras > Northern Ruins > Hero’s Grave
+?Missão opcional
+No café de Choras em 600, converse com o carpinteiro sem ferramentas. Vá à pousada de Choras em 1000 e fale com o homem que bebe. Pegue as Tools com a esposa dele na residência da cidade.
+Entregue as ferramentas no café em 600. Procure o carpinteiro em casa e depois nas ruínas a nordeste. A equipe conserta o primeiro trecho e para diante dos monstros.
+Limpe as salas acessíveis dos dois lados. Use magia contra os mortos-vivos. Volte à casa do carpinteiro e pague 2.000 G por reparo quando ele pedir. Repita a limpeza e a contratação até conseguir chegar ao túmulo à esquerda com Frog.
+Examine a lápide para fortalecer a Masamune. Reabra os caminhos restantes. Nos baús selados de 600, faça o pingente reagir e recuse a abertura. Guarde também os outros baús para a visita ao presente.
+Em 1000 recolha os tesouros melhorados, incluindo Moon Armor, Shiva Edge e Valkerye. Procure um Magic Tab à esquerda da sepultura. Volte a 600 para recolher as versões anteriores.
++Uma pedra para Frog|Com a espada fortalecida, coloque Frog à frente e procure o inimigo que joga pedras em Denadoro. Deixe uma acertá-lo para apanhar Gold Rock e liberar a técnica Grand Dream com Marle e Robo.
+@600 e 1000 d.C.|A prova que salva o rei|Choras > Giant’s Claw > Tribunal
+?Missão opcional
+No café de Choras em 600 receba Toma’s Pop de Toma. Em 1000 vá à lápide dele em West Cape, a oeste da cidade. Despeje a bebida. Volte a 600 e entre na montanha da ilha indicada.
+Em Giant’s Claw, leia o bilhete e siga até o antigo trono. Nas três placas pise na superior para salvar e na esquerda para abrir o chão. Caia por um dos buracos. Embaixo, use a placa esquerda e pegue o Power Tab na caveira.
+Siga ao sul e contorne a parede oeste. Suba as escadas e percorra as antigas celas. Abra as mandíbulas para avançar até a câmara do tiranossauro. Equipe proteção de fogo antes de chegar perto.
+Examine a concha após vencer. O grupo pede ajuda em Guardia. Em 1000, leve Marle ao castelo. Suba a torre do tribunal à direita e fale com os guardas. Procure a escada que desce à tesouraria no mesmo lado do castelo.
+Atravesse os guardas falsos até a concha. Leia a carta e leve o PrismShard de volta ao tribunal. Após a luta retorne à sala do julgamento, recolha Yakra Key no chão e abra o baú trancado na torre para soltar o chanceler.
+Volte à concha. Melchior oferece uma Prism Dress ou três Prism Helms. Para proteger o trio de alterações de estado escolha os elmos. Com a Sun Stone, fale com ele de novo para receber Rainbow e PrismSpecs.
+!Rust Tyrano|25.000|Crono · Ayla · Marle|A contagem termina em fogo. Use Haste e concentre ataques fortes desde o começo. Red Mail transforma o sopro em cura para um personagem. Restaure os demais antes da próxima contagem.|Rainbow Shell
+!Yakra XIII|18.000|Marle · Crono · Ayla|Proteja o grupo contra confusão. Acelere os atacantes e use Confuse de Crono ou Triple Kick de Ayla. Deixe a vida alta antes do último golpe por causa do ataque final.|Rei absolvido
+@Várias eras|A fortaleza no céu|Black Omen > Mutantes > Zeal
+!spoiler
+Para repetir a fortaleza comece em 1000. Depois da vitória sobre a casca de Lavos, use o portal de saída e volte em 600, depois em 12.000 a.C. Destruí-la no passado apaga as visitas futuras. Em 2300 a entrada já está fechada.
+Pouse na proa, passe pelas defesas e enfrente Mega Mutant. Suba o corredor. Use Charm nos Panels para ganhar Speed Tabs antes de destruí-los. Entre no teletransportador e desça até o elevador. Acione o brilho à esquerda.
+Na saída norte caminhe sem correr para evitar encontros. Antes da escadinha à direita siga mais para leste para achar um MegaElixir. Continue pelas salas até os dois Nu. Aproveite a loja, salve e escolha ficar a bordo.
+Atravesse a passagem atrás deles e siga até Giga Mutant. Use o teletransportador ao norte e a plataforma ao sul. Acione o brilho para subir. Cruze as defesas até Terra Mutant e salve assim que o ponto aparecer.
+Derrote a cria de Lavos mirando apenas na cabeça, como na montanha. Passe pelos Panels e recupere HP e MP antes de seguir para a rainha. São três combates em sequência. Equipe proteção contra status e leve MegaElixirs.
+!Mega, Giga e Terra Mutant|Mega 4.600 / 3.850 · Giga 5.800 / 4.950 · Terra 7.800 no alto|Crono · Lucca · Robo|Em Mega use dano de área. Contra Giga use magia nas duas partes e cure logo quem cair a 1 HP. Em Terra concentre magia no topo. A base sustenta o alto e cai sozinha quando ele morre.|Passagem para a cria
+!Lavos Spawn do Omen|10.000 na cabeça|Crono · Ayla · Robo|A versão daqui aguenta mais. Evite a casca até quando as duas partes parecerem alinhadas para Falcon Hit. Triple Kick e Confuse resolvem sem atingir o alvo errado.|Última sala
+!Zeal e Mammon Machine|Zeal 12.000 · Máquina 18.000|Ayla · Frog · Robo|Hallation deixa todos com 1 HP. Reserve Heal Beam ou um item coletivo. Na máquina, pancadas aumentam a defesa dela e magia aumenta o ataque. Alterne as duas até a descarga reiniciar os atributos. A Masamune recupera HP de Frog.|Segunda forma de Zeal
+!Zeal, forma final|Rosto e duas mãos|Ayla · Frog · Robo|Se quiser tesouros, use Charm na mão esquerda da tela para Prism Dress e na direita para Prism Helm. Recupere HP ou MP depois de cada resposta. Daí em diante só ataque o rosto com golpes individuais.|Combate com a casca
+@1999 d.C.|O verdadeiro núcleo de Lavos|Casca > Corpo > Núcleo
+!spoiler
+Há três entradas. A fortaleza é a rota que recomendamos para a primeira vitória. O balde no Fim dos Tempos leva ao confronto direto. Pilotar a Epoch voadora até 1999 e confirmar a colisão pula a casca, sacrifica a nave e muda a cena final.
+Contra a casca, reconheça os padrões dos chefes anteriores. Derrube os satélites de Guardian, elimine uma metade de Masa e Mune e use raio em Nizbel. Em Magus use magia e em Black Tyrano comece pelo ombro. Para Giga Gaia elimine os braços.
+Quando os padrões acabarem, sobreviva à chuva de espinhos e ataque a carapaça aberta. Entre pela boca. Use o ponto de salvamento e Shelter. O portal ao lado permite voltar e terminar missões. Guarde um arquivo aqui antes de avançar.
+Daqui em diante mantenha um curandeiro disponível. Evite gastar os três turnos juntos se o cenário estiver prestes a mudar. Se alguém cair, reviva e cure antes de retomar o ciclo.
+!Casca e corpo interno|Casca 10.000 · Direita 8.000 · Esquerda 12.000 · Cabeça 20.000|Crono · Ayla · Robo|No corpo, destrua primeiro o braço à direita da tela, que cura a cabeça. Depois elimine o esquerdo. Espere a mensagem de ativação do corpo principal. Agora use Confuse e Triple Kick enquanto Robo cuida do grupo.|Batalha do núcleo
+!Lavos Core|Esquerda 2.000 · Centro 10.000 · Direita 30.000|Crono · Ayla · Robo|O alvo da vitória é a cápsula pequena à DIREITA da tela. Comece com dano físico à esquerda, que absorve magia. Derrube o humanoide para aliviar a pressão. Quando a direita baixar a defesa para reviver os aliados, descarregue nela as melhores técnicas. A cada retorno das peças, repita. Gaste seus MegaElixirs aqui.|Veja os créditos e consulte os finais abaixo

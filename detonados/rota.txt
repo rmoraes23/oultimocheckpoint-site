@@ -1,0 +1,105 @@
+@1000 d.C.|A Feira do Milênio|Truce > Leene Square > Telepod
+Desça do quarto de Crono e fale duas vezes com a mãe. A segunda conversa rende 200 G. No mapa, a casa do prefeito, em Truce, serve de tutorial. Suba ao segundo andar e converse de novo com o prefeito para receber 300 G.
+Entre na praça ao norte. Antes do sino, olhe os balcões. Melchior vende armas, mas guarde o dinheiro se quiser economizar. No lado esquerdo da área do sino, passe pelo caminho lateral para encontrar Gato.
+Na colisão sob o sino, fale com a garota primeiro. Só depois recolha o pingente brilhante e devolva a ela. Aceite passear com Marle.
+À esquerda, fale uma vez com o gato. Ande devagar até a menina à direita e fale com ela quando o gato estiver perto. Se ele ficar preso, refaça o caminho. Deixe a marmita no lugar.
+Volte à primeira área e converse com a vendedora junto à fonte para saber que a invenção está pronta. Suba pela passagem acima do sino. Quando Marle parar para comprar doces, solte o direcional e espere.
+Pise na plataforma esquerda. Depois da demonstração com Marle, pegue o pingente. A viagem começa de imediato.
++Provas para o julgamento|Recuse a proposta de Melchior envolvendo o pingente. Ajudar a menina, não pegar o lanche e esperar pelos doces também favorecem Crono. Mesmo com absolvição, a história continua na prisão.
++Adiantar uma missão de fim de jogo|Gato vale 15 Silver Points por vitória. Faça três lutas e entre na tenda de Norstein Bekkler com Crono na frente. No jogo de 40 pontos, imite os movimentos indicados. A cópia de Crono vai para o quarto dele. Não é necessário vencer agora.
+@600 d.C.|O que aconteceu com a rainha?|Truce Canyon > Guardia Forest > Guardia Castle
+Derrote os Imps no desfiladeiro. Pegue Tonic e Power Glove nos baús do caminho, cruze a ponte e procure a saída pela parte baixa do vale.
+No mapa, siga a oeste até a floresta. O castelo fica na saída norte. Nas bifurcações, faça primeiro o desvio pela direita para examinar os brilhos no chão.
+No salão do trono, espere que a rainha intervenha. Suba a torre da direita, entre nos aposentos e se aproxime dela. Depois da cena, desça até reencontrar Lucca.
+Volte pela floresta e saia pelo sul. A construção isolada a oeste é a Manoria Cathedral. Se o evento lá dentro não acontecer, confira se Lucca está no grupo.
++Abrigo grátis|Na floresta de 600, sacuda o arbusto que se mexe e recolha o Shelter deixado pelo monstro. Saia da floresta e volte para repetir. Use um no ponto de salvamento da catedral.
+@600 d.C.|O segredo dos dois órgãos|Manoria Cathedral > Corredor central > Altar
+Fale com a freira junto ao órgão. Examine o brilho no chão, derrote as Naga-ettes e aceite a companhia de Frog. Toque o órgão da igreja para abrir a passagem escondida.
+Na primeira galeria, comece à esquerda. Abra os dois baús, siga na mesma direção e entre na porta ao norte. No quarto do alto da escada, reviste a cômoda e esteja pronto para outra luta.
+Ainda nessa ala, procure a caveira na parede ao lado dos espinhos. Acione-a, atravesse a porta liberada e examine o balde. Na ala direita, confira a segunda porta do andar superior antes de voltar ao centro.
+Siga pelo corredor central e salve. Suba, vire à direita e desça a escada desse lado. Na sala ao sul, aperte o interruptor da parede norte. Contorne por trás da sala central até os dois baús à esquerda.
+Entre pela passagem oeste. Ignore o botão que chama monstros. Suba pela escada e volte à porta do meio, agora sem espinhos. Vença o combate, abra o baú e toque o segundo órgão.
+Dê a volta até a parte de trás dessa sala. Atravesse a abertura que surgiu, use o ponto de salvamento e entre no altar. Depois da luta, abra os dois baús, inclusive o que contém o verdadeiro chanceler. Fale com Leene.
++O que levar da catedral|Guarde o Naga-ette Bromide da cômoda para trocar em Dorino. O balde atrás dos espinhos esconde um Power Tab. Se não encontrar a passagem final, procure na parede de trás pelo lado de fora da sala do órgão.
+!Yakra|920|Crono · Lucca · Frog|Junte os turnos de Crono e Frog para X Strike. Lucca usa Flame Toss ou cura. Cada ataque à distância pode render um contra-ataque coletivo. Se a vida estiver baixa, recupere antes de bater de novo.|50 EXP · 5 TP · 600 G
+@1000 d.C.|O julgamento de Crono|Quarto da rainha > Truce Canyon > Prisão
+De volta ao castelo, procure a garota nos aposentos da rainha, na torre direita. Com Marle e Lucca, refaça o caminho até o ponto onde Crono apareceu em Truce Canyon. Use o portal.
+Saia da feira e leve Marle até Guardia Castle pela floresta. Salve no mapa antes de entrar. No tribunal, assuma a colisão se foi você quem esbarrou nela e recuse a ideia de ter se aproximado por dinheiro.
+Na cela, abra o pacote se houver um e beba na caneca para recuperar energia. Para a rota curta, espere os três dias sem provocar o guarda. Lucca aparece na execução. Para explorar, bata na porta até o guarda entrar e ataque-o.
+Se escapar sozinho, desça até a sala da guilhotina. Solte Fritz no aparelho e converse com ele. Depois de encontrar Lucca, retorne às celas para recolher o que deixou antes de ir até a ponte.
+Na sala do supervisor, leia o manual, examine o guarda caído e salve. Atravesse a ponte. Depois da explosão passe sobre os guardas e continue a fuga com Marle até o portal na floresta.
++Cela sem acesso|Na torre das celas, procure uma abertura na parede externa. Desça pelas pedras do lado de fora, entre na cela inferior e caia pelo buraco no piso para alcançar os baús isolados. Volte pela parede. Mais tarde, visite a loja de Truce se salvou Fritz.
+!Dragon Tank|Cabeça 600 · Rodas 208 · Corpo 266|Crono e Lucca|Ataque a cabeça com golpes normais. Ela conserta o tanque e resiste a fogo e raio. Destrua as rodas para impedir as investidas e só então gaste MP no corpo.|Ponte liberada
+@2300 d.C.|A senha do rato|Bangor Dome > Lab 16 > Arris Dome
+Saia de Bangor Dome e visite Trann Dome ao sul. Compre curas, use o Enertron e salve. Atravessar Lab 16 é o caminho para Arris, do outro lado das ruínas.
+Passe longe dos ratos que roubam Tonics. Contra os Shadows, use Slash de Crono ou Flame Toss de Lucca. Golpes comuns quase não tiram vida. Vasculhe os carros antes de mudar de tela.
+Em Arris Dome, converse com Doan e desça a escada. No subsolo, atravesse as vigas até o depósito. Repare no rato parado. Derrote Guardian e examine o corpo junto à comida estragada na sala seguinte.
+Corra de volta atrás do rato segurando B. Pressione A ao emparelhar com ele, antes da curva. Se escapar, saia da sala e entre novamente. Ele revela a combinação do painel.
+Na sala da escada, fique de frente para o console brilhante. Segure L e R juntos e aperte A sem soltar os dois. Atravesse a passagem e siga pelos robôs até a sala de dados. Veja a gravação e volte a Doan para receber a Bike Key.
++O painel não funciona?|Aperte os dois botões de ombro antes de A. Se estiver em emulador, teste se as três teclas podem ser registradas ao mesmo tempo. A porta preta com brasão é outra coisa e fica para depois.
+!Guardian|1.200 · Bits 200 cada|Crono · Marle · Lucca|Derrube os dois satélites antes de atacar a máquina. Use a contagem regressiva para concentrar dano. Quando os Bits voltarem, pare de bater no centro e repita.|Acesso à despensa
+@2300 d.C.|Johnny e o robô da cúpula|Lab 32 > Proto Dome > Factory
+Entre em Lab 32 pelo oeste, pegue o baú e use a moto. Contra Johnny, guarde uma aceleração para a reta final. Se preferir andar, atravesse as ruínas a pé pela direita e procure o Race Log.
+Saia pelo lado leste e entre em Proto Dome. Abra caminho pelos robôs, use o Enertron e examine o robô caído. Lucca o conserta.
+Deixe uma das garotas no interruptor da porta. Marle é uma boa escolha para acompanhar Crono se faltar cura. Robo precisa ir à Factory, ao norte. Salve antes de entrar.
++O esgoto pode esperar|O caminho de Sewer Access leva a Keeper’s Dome, mas a porta selada ainda não abre. Se estiver com poucos recursos, não faça o desvio agora.
+@2300 d.C.|Os códigos da fábrica|Factory > Esteira e guindaste > Laboratório
+Use o terminal da entrada para remover o laser. Pegue o elevador da direita. Na sala das escadas paralelas, desça pela direita e recolha o baú do corredor antes de embarcar na esteira.
+Na esteira principal, atravesse a sequência de batalhas. Ao sair, use as escadas para alcançar as salas sobre a linha de produção. Consulte os terminais e procure a cabine do guindaste, na passarela sobre os barris.
+Avance até ouvir o sinal. Digite X, A. Espere a carga sair. Dê outro passo e, no novo sinal, digite B, B. Cada sequência move um barril. Não aperte os quatro botões de uma vez.
+Retorne à sala anterior, saia pelo sudeste e desça. À esquerda dos barris há uma sala com um baú e o computador que revela XABY. Volte ao saguão pelo elevador.
+Pegue o elevador esquerdo. Salve, elimine os inimigos da sala norte e ligue o terminal. Use o alçapão ao sul do baú. Na sala com dois baús, recolha ambos e desligue os lasers no painel.
+No piso inferior, siga a oeste e ao norte. Digite X, A, B, Y no terminal após o som e acione a chave atrás da porta. Na emergência, volte pelas escadas. Depois da luta, retorne a Proto Dome e use o portal.
++Senhas em ordem|Guindaste 1 · X A / Guindaste 2 · B B / Porta do laboratório · X A B Y. As letras indicam os botões físicos do SNES.
+!R Series|150 por unidade · 6 robôs|Crono e a companheira escolhida|Robo fica de fora. Mire Cyclone no robô do meio de cada fileira para pegar três de uma vez. Cure antes de deixar um único sobrevivente e termine rápido.|Robo volta à equipe
+@Fim dos Tempos|Aprenda magia com Spekkio|Poste de luz > Sala de treino > Medina
+Fale com o velho junto ao poste. Mantenha três viajantes no grupo. Use o brilho junto à cerca para recuperar HP e MP e grave no ponto ao lado.
+Entre pela porta atrás dele. Encoste na parede e dê três voltas completas no sentido horário. Começando embaixo à esquerda, suba, siga à direita, desça e volte à esquerda. Não corte os cantos.
+Fale com Spekkio outra vez. Confira a nova magia no menu. Se ele pedir mais voltas, repita o circuito pelo perímetro. A luta de treino é opcional.
+Volte ao velho e escolha a coluna identificada como Medina Village, 1000 A.D. O balde no canto leva a Lavos. Deixe-o para outra hora.
++Quem precisa voltar|Crono aprende Lightning, Marle aprende Ice e Lucca aprende Fire. Quando Frog voltar, traga-o aqui para Water. Robo e Ayla não aprendem magia com Spekkio.
+@1000 d.C.|A caverna de Heckran|Medina > Casa de Melchior > Heckran Cave
+Saia do armário e fale com os moradores. Os comerciantes de Medina cobram caro. Atravesse a vila e procure a casa de Melchior a oeste antes de entrar na caverna próxima.
+Use magia contra os inimigos da caverna. Siga o leito de água, entre nas passagens laterais para recolher os baús e marque o baú preto duplo para a volta. Salve antes da última sala.
+Depois de Heckran, pule na água na extremidade da caverna. Você vai sair perto de Lucca. Visite Taban com ela e passe na loja de Truce para rever Fritz.
+Volte ao portal da feira. No Fim dos Tempos, escolha Truce Canyon em 600. Desça para a ponte ao sul de Guardia.
+!Heckran|2.100|Crono · Lucca · Marle|Ataques físicos rendem pouco. Alterne Lightning e Antipode. Quando ele convidar o grupo a atacar, use apenas cura e itens. Espere a mensagem de fim da postura de contra-ataque.|Atalho para Truce
+@600 d.C.|A ponte sem mantimentos|Zenan Bridge > Cozinha real > Frente de batalha
+Fale com o capitão na ponte quebrada. Volte ao castelo. Do salão de entrada, siga pela direita e desça até a cozinha. Fale com o cozinheiro e caminhe em direção à saída do castelo. Espere que ele venha atrás de você.
+Entregue o Jerky ao capitão e aceite ajudá-lo. Cruze a ponte. Nas duas lutas contra esqueletos, mire Ozzie para quebrar o controle que ele exerce sobre os soldados.
+Recomponha o grupo antes de continuar para a esquerda. Na outra margem, visite Dorino para colher pistas e depois Porre para descobrir onde Tata mora.
++Troca em Dorino|Na casa com um móvel fechado, fale com o velho sobre o Naga-ette Bromide da catedral. Pegue a recompensa no móvel depois da troca.
+!Zombor|Alto 960 · Base 800|Crono · Lucca · Marle|Use gelo na parte de cima e fogo ou raio nas pernas. Se quiser jogar seguro, use golpes físicos concentrados em uma parte. O tronco pode drenar MP ao morrer.|Acesso ao sul do continente
+@600 d.C.|As metades da Masamune|Denadoro Mts > Tata > Cursed Woods
+Leve Lucca às montanhas a leste de Dorino. Use Flame Toss ou Fire para queimar os martelos dos Ogans. Siga Tata e suba pelas escadas junto às quedas d’água.
+Na área superior, confira a margem antes de atravessar a corrente. Caia pela queda lateral para chegar à plataforma isolada com o SilverErng. Refaça a subida e fale repetidamente com o Kilwala que observa a paisagem para receber um Magic Tab.
+Use o ponto de salvamento. Na caverna do topo, aproxime-se da espada e confirme o desafio. Ao vencer as duas lutas, você recebe a lâmina quebrada.
+Visite a casa de Tata em Porre e receba a Hero Medal. Entre no bosque ao norte de Porre. Procure uma passagem entre os arbustos no extremo norte e desça ao esconderijo de Frog.
+Examine o brilho na empunhadura no quarto de Frog. Com as duas peças, visite Melchior em 1000. Ele pede Dreamstone. Volte ao Fim dos Tempos e escolha Mystic Mountain.
+!Masa & Mune|1.000 cada · Unidos 3.600|Crono · Marle · Robo|Na dupla, derrube apenas um. Na fusão, reserve o turno de Crono para usar Slash quando o chefe acumular energia do vento. Marle mantém o grupo saudável e Robo bate entre as cargas.|Broken Masamune
+@65.000.000 a.C.|A pedra vermelha e a chave roubada|Mystic Mts > Ioka > Forest Maze
+Depois de cair do portal, lute ao lado de Ayla. Desça a montanha até Ioka e procure a cabana da chefe. No banquete, fale com os companheiros, volte a Ayla e aperte A repetidamente no desafio da bebida.
+Ao acordar, examine as pegadas. Chame Ayla na cabana, visite a troca de equipamentos e siga ao sul até Forest Maze. Só avance depois que ela entrar no grupo.
+Fale com Kino na entrada. Suba pelas vinhas e use as pegadas como rota de saída. Quando a trilha se dividir, cheque primeiro os ramos sem pegadas para alcançar baús. Desça pelas vinhas finais até o mapa.
++Desvio para equipar o grupo|Em Hunting Range, procure o Nu quando começar a chover. Ele deixa os quatro materiais de troca. Na cabana, combine dois tipos de material, três unidades de cada, para receber armas ou armaduras.
+@65.000.000 a.C.|A toca dos Reptites|Reptite Lair > Ioka > Melchior
+No primeiro salão de terra, espere os Evilweevils cavarem. O lugar da escavação determina a sala onde você vai cair. Use buracos diferentes se quiser recolher os tesouros laterais.
+Continue descendo até o corredor de pedra. Entre nas portas laterais antes de seguir pela passagem guardada pelos dinossauros. Use Lightning nos grandões para reduzir a defesa e finalize com golpes físicos.
+Salve antes da conversa com Azala. Após vencer Nizbel, recupere a Gate Key. Na despedida em Ioka, volte pelo alto de Mystic Mts e salte no portal.
+Em 1000, entregue a pedra e as partes a Melchior. Desça ao porão para acompanhar o conserto. Volte ao esconderijo em Cursed Woods, em 600, entregue a espada a Frog e passe a noite.
+!Nizbel|4.200|Crono · Ayla · Marle|Use Lightning e aproveite a paralisia para atacar com Ayla e Crono. Quando ele descarregar a eletricidade no grupo, cure, aplique raio de novo e recomece.|Gate Key
+@600 d.C.|A montanha que se abre|Cursed Woods > Magic Cave > Castelo
+Com Frog no grupo, faça primeiro o desvio pelo Fim dos Tempos para aprender Water. Equipe a Masamune e, se quiser aumentar os críticos com a espada, a Hero Medal.
+Volte ao continente sul. Entre na passagem rochosa a leste de Dorino. Aproxime-se da parede para Frog abrir a montanha. Na parte interna existe um baú selado. Você ainda não tem como abri-lo.
+Siga os morcegos e use magia nos inimigos que resistem a golpes físicos. Na saída, examine o corpo do soldado. A anotação explica por que a magia certa é tão importante na batalha com Magus.
+Saia no mapa e salve antes de entrar no castelo. Leve Shelters, Ethers e itens contra mudanças de estado. Crono e Frog vão precisar de uma terceira pessoa que consiga curar ou cobrir outro elemento.
++Na volta com o pingente|Na era de 600, volte à caverna pelo lado do castelo. O baú selado perto dessa entrada contém Magic Ring. Ele não é um dos baús que exigem a visita em duas eras.
+@600 d.C.|As duas alas de Magus|Salão > Slash e Flea > Armadilhas > Magus
+Na escadaria bifurcada, visite a ala esquerda até a sala vazia do fundo. Abra os baús de Mid Ether e Shelter. Volte à bifurcação, atravesse a direita, recolha o Mid Ether e retorne à entrada.
+Pise no círculo que apareceu no saguão. Depois da provocação de Ozzie, refaça a esquerda. Fale com as figuras no salão e derrote os inimigos. Enfrente Slash, recolha a Slasher e use o ponto de salvamento.
+Na direita, fale com as crianças se quiser o Barrier do baú. Ignore as imitações de conhecidos se quiser poupar energia. O inimigo solitário no fim é uma isca. Reponha o MP drenado antes de enfrentar Flea.
+Confira o chão após a luta para pegar um Magic Tab. Volte ao círculo da entrada. Agora ele teletransporta o grupo. Siga Ozzie, passe pelas lâminas quando subirem e recolha a Dark Mail.
+Nas escadas, use as escadinhas laterais para sair da trajetória dos monstros que rolam. No salão de alçapões, aceite uma queda para recolher os baús e o brilho do andar inferior. Os círculos ali têm funções diferentes. Um deles devolve ao andar de cima.
+No encontro com Ozzie dentro do gelo, mire os interruptores em volta da sala, um por vez. Depois use o teleporte, salve e desça o corredor escuro até as chamas se acenderem.
+!Slash e Flea|Slash 3.200 / 5.200 · Flea 4.120|Crono · Frog · Marle|Contra Slash, reserve MP para a fase com espada e cure em bloco. Contra Flea, leve Heals para confusão. Se o curandeiro for afetado, use o item com outro personagem antes de escolher a próxima técnica.|Slasher · Magic Tab na sala de Flea
+!Magus|6.666|Crono · Frog · Lucca|A Masamune reduz a defesa mágica dele. Observe qual magia atingiu a equipe após a troca de barreira e devolva o mesmo elemento. Se faltar o elemento, ataque com Frog para provocar outra troca. Quando ele parar de trocar e começar a conjurar, recupere HP antes de Dark Matter e use suas duplas mais fortes.|A história retorna à pré-história

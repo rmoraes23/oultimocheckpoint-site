@@ -1,0 +1,62 @@
+@65.000.000 a.C.|O último voo de Azala|Laruba > Dactyl Nest > Tyrano Lair
+Saia da cabana de Ayla e vá às ruínas de Laruba, a noroeste de Ioka. Ouça a discussão com o ancião. Suba o Dactyl Nest pelas escadas de pedra, recolha os equipamentos dos baús e encontre Ayla no topo.
+Voe até a fortaleza cercada de lava. Entre pela caveira aberta, desça e pise no botão para libertar os aldeões. Siga até a cela de Kino. Aproxime-se da grade e volte atrás dele até a entrada.
+Passe pela boca que Kino abriu. Os botões no piso derrubam os guardas. Na sala dos dois baús, abra o esquerdo. O direito despenca na prisão. Saia pela porta oeste.
+No piso de teletransporte, encoste na parede direita, suba passando duas falhas e vire à esquerda. Pegue Revive ao norte. Desça uns cinco ladrilhos e siga à direita na ponta saliente. Suba para Meso Mail. Atravesse a ponte à esquerda e suba para Tonic. Desça, vire à esquerda e desça a ponte para CeraTopper. Volte ao norte e siga para oeste até as escadas.
+Na varanda, entre à direita. Pise no botão direito e acione a parede dentro da caveira. Volte à porta central e tente passar por Nizbel. Na varanda seguinte, entre à direita, pise no botão mais ao norte e examine os dentes. Pegue Full Ether e acione a parede.
+Salve, volte ao centro e avance até o trono. Abra os dois baús antes de atravessar a porta atrás de Azala. Depois da luta, entre na cratera e use o portal.
+!Nizbel II|6.500|Crono · Ayla · Marle|Cada pancada aumenta a defesa dele. Intercale Lightning com golpes duplos fortes em vez de enfileirar ataques normais. Recupere a equipe após a descarga.|Passagem para o trono
+!Azala e Black Tyrano|2.700 e 10.500|Crono · Ayla · Marle|Concentre magia em Azala. Quando o dinossauro baixar a defesa e iniciar a contagem, use as melhores duplas. Guarde um turno para curar antes do sopro de fogo. Se Ayla tiver Charm, roube antes de finalizar.|Portal para 12.000 a.C.
+@12.000 a.C.|Os livros de Zeal|Enhasa > Kajar > Zeal Palace
+Atravesse a neve até a construção de pedra. O feixe leva às ilhas flutuantes. Entre em Enhasa e procure os três livros elementais. Abra água, vento e fogo nessa ordem para revelar uma sala com seis Nu. Salve antes de aceitar a luta.
+Volte ao mapa e atravesse os transportadores que descem ao gelo e sobem à ilha seguinte. Em Kajar repita água, vento, fogo. Entre na passagem e examine a boneca para obter Black Rock.
+Suba por duas cavernas de vento até o palácio. Fale com a mulher que cuida da muda e incentive o plantio em segredo. A decisão abre caminho para restaurar a floresta de Fiona.
+Na ala direita procure o quarto de Schala. Siga-a até a porta selada. Veja o pingente funcionar e tente abrir você mesmo. Para um dos finais mais curtos do New Game +, este é o momento de sair.
+Vá à ala esquerda e examine a Mammon Machine. Com o pingente carregado, retorne à porta central. Após a audiência e a luta, o Profeta expulsa o grupo. Volte pelo portal da pré-história ao Fim dos Tempos.
+!Golem|7.000|Crono · Lucca · Marle|Ele copia o tipo do último ataque. Use fogo com proteção contra esse elemento ou alterne escolas de magia para reiniciar a preparação. Perder aqui também faz a história avançar.|Pingente ativado
+@2300 d.C.|Uma máquina sem estrada|Sewer Access > Keeper’s Dome > Epoch
+Volte a 2300 pelo portal de Proto Dome. Atravesse Lab 32 para oeste e procure Sewer Access a sudeste de Arris. Se você já derrotou o peixe gigante, basta cruzar até a saída oposta.
+Desça pela escada e passe pelos objetos sem examiná-los. O gato, o queijo e os outros chamarizes fazem barulho e atraem inimigos. Siga pelo corredor estreito na parte de trás da parede até o interruptor que libera a porta.
+Passe pela porta e enfrente Krawlie. Atravesse a ponte, use o interruptor que abre o atalho e suba para a saída junto à montanha. Entre em Keeper’s Dome.
+Abra a porta selada ao fundo e leia os pontos luminosos na ordem. Atravesse a segunda porta, examine a nave e tente voltar. Suba no assento que o Nu trouxe. Escolha 12.000 a.C. no mostrador quando terminar as buscas opcionais.
+!Krawlie|500|Crono · Ayla · Marle|Ataque logo com uma dupla. Se ele arremessar alguém e deixar o personagem com 1 HP, cure antes do golpe seguinte.|Caminho para Belthasar
+@Várias eras|O truque dos baús pretos|600 d.C. > 1000 d.C. > 600 d.C.
+?Desvio opcional
+Em 600, examine os dois baús da casa do ancião em Porre, o do andar de cima da pousada de Truce e o da torre à esquerda dos tronos em Guardia. Em todos responda NÃO quando o jogo oferecer abrir. O pingente reage mesmo assim.
+Em 1000, abra os equivalentes. Na casa do prefeito de Porre ficam White Mail e Black Mail. Em Truce, Blue Mail. Leve Marle ao castelo para buscar Red Mail. Eles absorvem raio, sombra, água e fogo, respectivamente.
+Agora volte a 600 e abra os quatro originais para ficar também com os Vests. Reserve as peças de fogo para dois chefes opcionais. Em Magic Cave procure o Magic Ring. Na floresta de Guardia o baú de 600 guarda Speed Tab. O de 1000 contém Power Ring e fica acessível pelo portal do Fim dos Tempos.
+Nas Forest Ruins de 1000 a barreira guarda uma escolha definitiva. Swallow melhora o ataque e a velocidade de Crono agora. Safe Helm protege contra dano físico e continua útil quando você trocar de espada.
+Em 2300, abra a sala de Bangor Dome para Charm Top, Full Ether e Wallet. Em Arris, desça à área do rato e segure L e R antes de apertar A no console do lado leste. Abra a porta selada e procure Lumin Robe, Elixir, Hit Ring, Gold Erng e o brilho de um Power Tab.
++Por que não abrir logo?|Se o baú do passado já estiver vazio, não dá para preparar aquela melhoria nesse arquivo. A campanha continua normalmente.
+@12.000 a.C.|A montanha acorrentada|Algetty > Beast’s Nest > Mt. Woe
+Pouse na neve e entre na caverna dos Earthbound. Desça pelas escadas de Algetty e use a loja antes da saída inferior. No ninho, vasculhe o canto inferior direito antes de subir para a corrente.
+Derrote o trio que guarda a subida. Atravesse as correntes da montanha. Sempre que vir uma pedra solitária que inicia batalha, concentre ataques normais nela. A Rubble bloqueia técnicas e foge depressa, mas rende 100 TP.
+Na bifurcação, percorra os braços sem saída antes de avançar pela corrente da próxima plataforma. Perto do topo, salve, use Shelter e coloque proteção contra fogo e sombra. Aproxime-se do cristal.
+Depois do resgate, assista à visita em Algetty e fale com Melchior para receber a Ruby Knife. Saia, use o Skyway e refaça a subida pelo vento até a sala do trono.
+!Mud Imp e feras|1.200 · 5.000 por fera|Crono · Marle · Lucca|Gelo na besta vermelha, fogo na azul. Ataque uma de cada vez para reduzir os golpes combinados. Se só restar o cavaleiro, finalize antes da fuga.|Corrente livre
+!Giga Gaia|Cabeça 9.500 · Braços 2.000 cada|Crono · Ayla · Marle|Use Falcon Hit nos dois braços. Enquanto estiverem fora, concentre tudo na cabeça. Quando forem reconstruídos, volte à dupla. Marle pode acelerar os dois atacantes com Haste.|Melchior libertado
+!Dalton|3.500|Crono · Ayla · Marle|Ele corta o HP pela metade e ainda se despede com um último golpe. Use poucos ataques de alto dano e cure antes de encerrar.|Portal no trono
+@12.000 a.C.|O fundo do oceano|Ocean Palace > Elevador > Mammon Machine
+Entre no portal deixado por Dalton. Salve na chegada. Nos corredores use raio nos Scouters comuns, fogo nos Red Scouts e água ou gelo nos Blue Scouts. Evite magia coletiva que acerte o alvo errado e provoque retaliação.
+Na grande sala visite as portas laterais antes de descer pelo meio. No setor sudeste procure a passagem ao sul para Rune Blade. Pise nos painéis das alas para liberar a travessia central.
+Atravesse a sequência de escadas e assista à cena de Masa e Mune. No elevador, enfrente as ondas de inimigos. Para um Magic Tab, faça a plataforma subir de novo e examine o brilho. Refaça o caminho pelas escadas.
+No piso de baixo acione os mecanismos das duas salas laterais e o painel do centro. Cruze a ponte e salve em outro espaço. Equipe Red Mail e Red Vest nos membros mais frágeis antes da porta dupla.
+Após os gêmeos, avance até Schala e aproxime-se da máquina com a Ruby Knife. A derrota no confronto seguinte é esperada na primeira partida. Quando recuperar o controle na vila, escolha seu grupo e vá à área comum.
+!Golem Twins|10.000 cada|Crono · Lucca · Marle|Faça Lucca usar Fire II para fixar a resposta em fogo. Com proteção vermelha, repita a magia. Se usar outra técnica, mande fogo logo em seguida. Evite deixar um golpe físico como última ação.|Acesso à máquina
++Antes de seguir|Leve Ayla na próxima formação. Mesmo sem equipamento ela continua batendo com os punhos.
+@12.000 a.C.|Fuga pelo teto|Blackbird > Asa esquerda > North Cape
+Examine a parede da cela para encontrar a entrada dos dutos. Caminhe sobre as grades e espie embaixo. Localize os guardas e os baús. Desça quando o soldado estiver de costas. Sem Ayla ou uma arma, ser pego manda o grupo de volta à cela.
+Comece pelo equipamento de quem vai lutar. Depois percorra os corredores usando as setas das esteiras para inverter o sentido. Procure cinco recuperações ao todo, uma para cada personagem ativo, uma para o dinheiro e outra para o inventário.
+No setor oeste procure a sala com escada para fora. Antes de subir, confira o menu. Na asa, avance para a esquerda segurando também para cima contra o vento. Ao atingir o extremo oeste, deixe o vento empurrar para baixo.
+Depois do combate na Epoch, siga as indicações da tela para testar as armas. De volta ao solo, salve antes de ir ao cabo ao norte da vila. Examine o brilho na ponta do penhasco.
+Quer o sétimo integrante? Recuse o duelo e caminhe de volta. Magus chama o grupo. Se aceitar com Frog na equipe, o duelo será individual e você perde a chance de recrutar Magus nesta campanha.
+!Golem Boss e Dalton Plus|15.000 e 2.800|Ayla · Marle · Frog|O primeiro tem medo de altura e foge se você esperar. Contra Dalton, recupere a vida e use duplas rápidas. A tentativa de convocar o ajudante encerra o confronto.|Epoch ganha asas
+@2300 d.C.|O ovo e a montanha|Fim dos Tempos > Leene Square > Death Peak
+!spoiler
+Fale com Gaspar sob o poste. Tente ir embora e volte quando ele chamar. Pegue o Time Egg. No Keeper’s Dome, converse com o Nu além da porta selada. Para trazer Crono de volta, você precisa de uma cópia dele.
+Se ainda não ganhou o clone, vá à tenda de Bekkler na feira de 1000. Entre com 40 Silver Points e dinheiro de reserva. Imite os movimentos. L e R correspondem aos braços à esquerda e à direita da tela, Y faz rir e A surpreende. Pegue o boneco no quarto de Crono, na casa da mãe dele.
+Volte ao Nu para liberar os três bonecos de apoio. Em Death Peak fale com o primeiro e fique bem atrás do tronco quando o vento apertar. Caminhe em vez de correr para não escorregar pelos lados. Na calmaria, corra para a próxima árvore.
+Suba pelas saliências à esquerda. Passe pela primeira cria e atravesse a caverna. Do outro lado examine o brilho que abre uma passagem na encosta. Volte pela caverna e use a abertura nova.
+Passe pela segunda cria. Na crista escorregadia, siga para a esquerda compensando a descida com leves toques para cima. Depois da terceira luta empurre a casca até a parede sob a escada quebrada, suba nela e alcance o cume.
+No instante congelado, examine Crono e faça a troca pelo boneco. Depois da cena, fale com Gaspar para ouvir as pistas das missões restantes.
+!Lavos Spawn|4.000 na cabeça por encontro|Ayla · Frog · Marle|Só selecione a cabeça. A casca responde até a ataques de área que a atingem por acidente. Use técnicas de alvo único e reserve uma cura coletiva.|A última casca vira degrau

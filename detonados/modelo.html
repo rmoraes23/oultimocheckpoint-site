@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+%%meta%%<title>Detonado Chrono Trigger (SNES) • Guia completo | O Último Checkpoint</title>
+<style>
+@font-face{font-family:pixel;src:url(%%font%%)}
+*{box-sizing:border-box}html{scroll-padding-top:24px;color-scheme:dark;--gold:#ffb943;--blue:#73e1e5;--line:#36333f;--bg:#100f15}
+body{margin:0;background:var(--bg);color:#e3e0e7;font:17px/1.72 Arial,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+button,summary,label{cursor:pointer}button,input{font:inherit;color:inherit}button{border:0;background:none;padding:0}
+header,.wrap,.cover{max-width:1200px;margin:auto}
+header{height:68px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font: bold 23px pixel}
+header a{color:white}header b,b,small,summary{color:var(--gold)}
+small,h4,figcaption,.path,footer,.tag{font: bold 13px/1.5 Consolas,monospace;letter-spacing:.06em}
+small,h4{text-transform:uppercase}header small{color:#aaa5b6}
+.cover{position:relative;isolation:isolate;background:linear-gradient(90deg,#12101b 2%,#12101bf2 23%,#12101b0a 77%),linear-gradient(0deg,var(--bg),transparent 36%),var(--art) right center/auto 115% no-repeat;padding:50px 4% 40px;border-top:1px solid var(--line)}
+.cover:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#13081830 3px 4px);z-index:-1}
+h1{font:1000 italic clamp(68px,8.1vw,109px)/.84 Arial;letter-spacing:-.075em;color:white;margin:20px 0 22px;text-shadow:0 5px #2e1d3f}
+h1 b{color:var(--gold)}.cover p{max-width:450px;line-height:1.45;margin:12px 0 24px;text-shadow:1px 2px 4px #000}
+.action{background:var(--gold);color:#17101b;padding:10px 20px;display:inline-block;font-weight:bold;box-shadow:0 4px #925620}
+.cover a+a{margin-left:20px;font-weight:bold;color:white}.tag{color:var(--blue)}
+.wrap{display:grid;grid-template-columns:290px minmax(0,760px);gap:5%;padding:24px 26px 100px}
+nav{position:sticky;top:16px;height:calc(100vh - 32px);display:flex;flex-direction:column;background:#18171f;border:1px solid var(--line);padding:18px 14px;z-index:4}
+nav button,.list>a{font-weight:bold;text-align:left}nav button{font: bold 21px pixel}
+progress{width:100%;accent-color:var(--gold);height:10px;margin:10px 0 14px}
+input[type=search]{width:100%;padding:10px;border:1px solid #494754;background:#100f15;font-size:16px}
+.list{overflow:auto;scrollbar-width:thin;scrollbar-color:#635967 transparent}
+.list a{display:flex;gap:10px;padding:7px 5px;color:#cbc8d5;font-size:14px;line-height:1.35}
+.list a[hidden],h4[hidden]{display:none}
+.list a:hover,.list a.on{color:#fff;background:#302b3a}.list a.done b{color:var(--blue)}.done b:before{content:"✓"}
+h4{color:var(--blue);margin:20px 0 6px}#count{float:right;font:14px Arial;color:var(--gold)}
+article,.intro{border-top:1px solid var(--line);padding:34px 0}
+.intro{padding-top:14px}.intro>p{margin:8px 0 18px}
+h2,h3{color:white;margin:10px 0 15px;line-height:1.1;letter-spacing:-.035em;font-size:clamp(29px,3.7vw,43px)}
+h3{font-size:26px}.path{color:var(--blue);letter-spacing:0;font-size:15px;margin:12px 0 26px}
+details{border:1px solid var(--line);padding:13px 18px;margin:10px 0;background:#191820}
+summary{font-weight:bold}.guard{padding:0;border:0;background:none}.guard summary{padding:14px;background:#231f2b}
+.step{display:flex;gap:18px;margin:0 0 20px}.step b{font: bold 23px pixel;min-width:32px}
+aside,section{padding:20px 24px;background:#1e1b24;margin:24px 0;border-left:4px solid var(--gold)}
+aside{border-color:var(--blue);background:#152428}strong{display:block;color:var(--blue)}section div{font-size:15px;color:#cbc6d2}
+footer{color:var(--gold)}figure{margin:20px 0}
+.photo,img{display:block;width:100%;cursor:zoom-in}figcaption{color:#b5b1c5;margin-top:6px}
+label{font-weight:bold;display:flex;align-items:center;gap:9px;color:var(--blue);font-size:15px}input[type=checkbox]{width:20px;height:20px;accent-color:var(--blue)}
+dialog{border:none;padding:0;background:var(--bg);max-width:96vw}dialog::backdrop{background:#06030aea}dialog img{max-height:83vh;object-fit:contain;cursor:zoom-out}dialog button{padding:8px 16px}
+dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin:20px 0}
+dt{color:var(--blue);font:bold 13px monospace;text-transform:uppercase}dd{margin:0}
+pre{white-space:pre-wrap;font-size:12px;overflow-wrap:anywhere}
+#up{position:fixed;bottom:14px;right:12px;background:#312939;color:white;padding:6px 15px}
+@media(max-width:850px){
+#up{display:none}
+html{scroll-padding-top:84px}header{padding:0 15px;font-size:18px;height:54px}header small{font-size:10px}
+.cover{padding:145px 20px 30px;background:linear-gradient(0deg,var(--bg) 0%,#100f15dc 44%,transparent 83%),var(--art) top center/100% auto no-repeat}
+.cover p{font-size:16px}.cover a{font-size:15px}.wrap{display:block;padding:0 18px 80px}
+nav{top:0;height:auto;margin:0 -18px 18px;padding:13px 18px 8px;max-height:78dvh}
+nav button:before{content:"☰  "}nav.open button:before{content:"×  "}
+nav:not(.open) .list,nav:not(.open) input{display:none}progress{margin:6px 0;height:7px}
+article{padding:26px 0}.step{gap:8px}.step b{font-size:19px;min-width:26px}section,aside,details{padding:14px}dl{grid-template-columns:1fr}
+}
+@media(max-width:370px){header small{display:none}h1{font-size:57px}.cover{padding-inline:14px}.cover a+a{margin-left:10px}}
+%%sheet%%</style>
+<header id="topo"><a href="%%start%%"><b>⚑</b> O Último <b>Checkpoint</b></a><a id="centralLink" href="%%central%%" data-target="%%central%%">Detonados</a></header>%%hub%%
+<div class="cover">
+<div class="tag">DETONADO &nbsp; / &nbsp; SUPER NINTENDO &nbsp; • &nbsp; 1995</div>
+<h1>CHRONO<br><b>TRIGGER</b></h1>
+<p>Da Feira do Milênio ao último núcleo de Lavos. Siga a rota, marque onde parou e descubra o que mudou quando você voltou no tempo.</p>
+<a class="action" id="go" href="#c1">Começar &nbsp; ▶</a><a href="#ficha">Ficha técnica ↓</a>
+</div>
+<div class="wrap">
+<nav><button id="menu" aria-controls="links">Índice <span id="count">0 / %%num%%</span></button><progress value="0" max="%%num%%"></progress>
+<input type="search" placeholder="Buscar chefe, item, local…" aria-label="Pesquisar no detonado">
+<div class="list" id="links"><h4>Antes de jogar</h4><button style="font: bold 14px Arial;color:var(--blue);padding:7px 5px" onclick="toggle(false);window.scrollTo(0,0)">↑ Voltar ao topo</button><a href="#ficha">Ficha, comandos e equipe</a>
+<h4>Almanaque</h4><a href="#lista">Checklist de 100%</a><a href="#atlas">Mapas das dungeons</a><a href="#bestiario">Bestiário</a><a href="#arsenal">Equipamentos</a><a href="#segredos">Segredos por era</a><a href="#videos">Vídeos do canal</a>%%nav%%<h4>Extras</h4><a href="#finais">New Game + e finais</a><a href="#fontes">Fontes e créditos</a><p hidden id="empty">Nada encontrado. Tente o nome em inglês.</p></div></nav>
+<main>
+<div class="intro" id="ficha"><div class="quick"><a href="#atlas">Mapas</a><a href="#bestiario">Bestiário</a><a href="#arsenal">Equipamentos</a><a href="#segredos">Segredos</a><a href="#lista">Meu progresso</a></div><small>Manual do jogador &nbsp; / &nbsp; Edição SNES</small>
+<h2>Antes de ligar o console</h2>
+<p>Se o seu cartucho diz <i>Tonic</i> em vez de <i>Potion</i>, você está em casa. Usamos os nomes da edição americana do Super Nintendo. Esquerda e direita são sempre as da sua tela.</p>
+<dl><div><dt>Desenvolvimento e publicação</dt><dd>Square • Square Soft nos EUA</dd></div><div><dt>Lançamento</dt><dd>11/03/1995 no Japão • ago/1995 nos EUA</dd></div><div><dt>Gênero e jogadores</dt><dd>RPG • 1 jogador • ATB 2.0</dd></div><div><dt>Formato e progresso</dt><dd>Cartucho de 32 Mbit • 3 arquivos</dd></div></dl>
+<details><summary>Equipe criativa e diferenças entre versões</summary>
+<p>Hironobu Sakaguchi supervisionou o projeto. Yuji Horii trabalhou na história original, Masato Kato no roteiro e Akira Toriyama no desenho de personagens. A direção foi de Takashi Tokita, Yoshinori Kitase e Akihiko Matsui. Yasunori Mitsuda assina a maior parte da trilha, com contribuições de Nobuo Uematsu e Noriko Matsueda.</p>
+<p>O SNES já tem New Game +. As cenas animadas vieram no PlayStation. Lost Sanctum, Dimensional Vortex e o confronto com Dream Devourer pertencem às versões posteriores e ficam fora desta rota.</p>%%grupo%%</details>
+<details><summary>Controle de SNES e primeira configuração</summary>
+<p><strong>No mapa e nas cidades</strong>Direcional para andar, B para correr, A para falar, abrir e confirmar. X chama o menu e Y permite trocar a formação quando a história libera essa função. Nas batalhas, segure L e R para fugir quando for permitido.</p>
+<p><strong>Active ou Wait?</strong>Escolha Wait se quiser pensar enquanto procura uma técnica ou item no submenu. A barra continua correndo no menu principal de batalha. Para usar uma dupla, espere os dois personagens ficarem prontos e confira o MP de ambos.</p>
+<p>Salve no mapa ou no brilho dos pontos de salvamento. Reserve um arquivo para a campanha, um para decisões e outro para testar finais. Shelter recupera HP e MP nesses locais.</p></details>
+<details><summary>Quem levar e quais técnicas combinar</summary>
+<p><strong>Crono e Frog</strong>X Strike resolve os primeiros chefes de alvo único. Mais tarde, Crono cobre raio com Lightning II e Frog sustenta o grupo com Heal.</p>
+<p><strong>Lucca e Marle</strong>Antipode mistura fogo e gelo. Quando o inimigo absorve um dos elementos, prefira a magia individual indicada no capítulo. Haste de Marle encurta a espera até a próxima ação.</p>
+<p><strong>Robo e Ayla</strong>Robo cura os três com Heal Beam. Ayla rouba com Charm e usa Falcon Hit com Crono para cortar uma linha de inimigos. Antes de escolher o alvo, confira quem está piscando.</p>
+<p><strong>O sétimo integrante</strong>O recrutamento depende da escolha no capítulo 22. Ele cobre vários elementos e oferece magia de sombra, mas não participa de técnicas duplas.</p></details>
+<p style="font-size:14px;color:#bdb7ca">%%num%% etapas · %%boss%% fichas de combate · 12 finais de vitória. O progresso fica neste navegador quando o armazenamento local está disponível. A busca inclui trechos com spoilers.</p></div>
+%%body%%
+<article id="finais"><small>Depois dos créditos</small><h2>Uma dúzia de futuros</h2>
+<p>Para liberar New Game + no SNES, complete Black Omen e vença Lavos. Após os créditos, reinicie e escolha New Game + usando o arquivo avançado. Níveis, técnicas e boa parte do equipamento seguem com você. Dinheiro e itens essenciais da trama precisam ser obtidos novamente.</p>
+<p>As janelas abaixo indicam quando <b>vencer Lavos</b>. Use o brilho do Telepod direito na feira ou o balde do Fim dos Tempos quando estiver disponível. Os títulos servem de referência para a consulta. O cartucho não exibe uma galeria numerada.</p>
+<details><summary>Mostrar os 12 finais e as derrotas especiais</summary>%%ends%%</details></article>
+%%atlas%%<article id="fontes"><small>Expediente</small><h2>Fontes e créditos</h2>
+<p>Rota e quebra-cabeças conferidos com <a href="https://www.thonky.com/chrono-trigger/">Thonky</a>, <a href="https://www.finalfaqs.com.br/chrono-trigger-detonado/">Final Faqs</a> e <a href="https://criticalhits.com.br/detonados/chrono-trigger-detonado/">Critical Hits</a>. Para combates, <a href="https://rpg.retropixel.net/chronotrigger/bosses.html">RetroPixel</a> e <a href="https://www.thonky.com/chrono-trigger/final-battle">batalha final da Thonky</a>.</p>
+<p>Consultas específicas sobre <a href="https://strategywiki.org/wiki/Chrono_Trigger/Sealed_chests">baús selados</a>, <a href="https://www.thonky.com/chrono-trigger/endings">finais</a>, <a href="https://www.thonky.com/chrono-trigger/new-game-plus">New Game +</a> e <a href="https://shmuplations.com/chronotrigger/">produção do jogo</a>.</p>
+<p>Dados de combate consultados em <a href="https://rpg-guides.co.uk/chrono/chrono-trigger/bestiary/">RPG Guides</a>. Equipamentos cruzados com <a href="https://ggame.wiki/chrono-trigger/en/equipment/">GG Game Wiki</a> e <a href="https://shrines.rpgclassics.com/snes/ct/armor.shtml">RPGClassics</a>. Localização de Tabs consultada no <a href="https://rpg.retropixel.net/chronotrigger/tabs.html">RetroPixel</a> e no <a href="https://shrines.rpgclassics.com/snes/ct/tabsp.shtml">RPGClassics</a>.</p><p>Capturas de gameplay de Spazbo4, SNES Longplay 031 (<a href="https://www.youtube.com/watch?v=gDKW1iI7LcY">parte 1</a> e <a href="https://www.youtube.com/watch?v=omvbtveHFrQ">parte 2</a>).</p><p>Imagens do <a href="https://www.oultimocheckpoint.com.br/post/detonado-chrono-trigger-snes/">artigo original do canal</a>. Cenas de jogo via Overplay e ilustração do grupo via Caverna Games. Chrono Trigger pertence à Square Enix.</p>
+<details><summary>Licença da fonte Pixelify Sans</summary><pre>%%license%%</pre></details></article>
+</main></div>
+<a id="up" href="#topo" aria-label="Voltar ao topo">↑</a>
+<dialog><button>Fechar ×</button><img alt=""></dialog>
+<script>
+const $=q=>document.querySelector(q),all=q=>[...document.querySelectorAll(q)]
+$('.game img').src=$('#hero').src
+$('.cover').style.setProperty('--art','url('+$('#hero').src+')')
+const nav=$('nav'),search=$('nav input[type=search]'),links=all('.list a'),checks=all('.stage'),mobile=matchMedia('(max-width:850px)')
+function toggle(on){nav.classList.toggle('open',on);$('#menu').setAttribute('aria-expanded',on||!mobile.matches)}
+toggle(false)
+$('#menu').onclick=()=>{if(mobile.matches)toggle(!nav.classList.contains('open'));else search.focus()}
+mobile.onchange=()=>toggle(false)
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+const index=links.map(a=>norm($(a.hash).textContent))
+search.oninput=()=>{
+ const q=norm(search.value.trim())
+ links.forEach((a,i)=>a.hidden=!index[i].includes(q))
+ all('h4').forEach(h=>h.hidden=!!q)
+ $('#empty').hidden=links.some(a=>!a.hidden)
+ $('.list').scrollTop=0
+}
+links.forEach(a=>a.onclick=()=>{
+ if(search.value.trim())$(a.hash).querySelectorAll('details').forEach(el=>{if(norm(el.textContent).includes(norm(search.value.trim())))el.open=true})
+ toggle(false);search.blur()
+})
+search.onkeydown=e=>{if(e.key==='Enter')links.find(a=>!a.hidden)?.click()}
+let saved=[],key='%%key%%'
+try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
+function refresh(){
+ let ids=checks.filter(c=>c.checked).map(c=>c.value)
+ checks.forEach(c=>nav.querySelector('a[href="#'+c.value+'"]').classList.toggle('done',c.checked))
+ $('nav progress').value=ids.length;$('#count').textContent=ids.length+' / '+checks.length
+ const next=checks.find(c=>!c.checked)
+ $('#go').href=next?'#'+next.value:'#finais'
+ $('#go').textContent=!next?'Ver finais ▶':ids.length?'Retomar '+next.value.slice(1)+' ▶':'Começar ▶'
+ try{localStorage.setItem(key,JSON.stringify(ids))}catch{}
+}
+checks.forEach(c=>{c.checked=saved.includes(c.value);c.onchange=refresh})
+refresh()
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+ links.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))
+ const item=$('.list a.on'),list=$('.list')
+ if(item&&!search.value&&!mobile.matches)list.scrollTop+=item.getBoundingClientRect().top-list.getBoundingClientRect().top-80
+}}),{rootMargin:'0px 0px -75% 0px'})
+links.forEach(a=>obs.observe($(a.hash)))
+const dlg=$('dialog')
+all('.photo').forEach(btn=>btn.onclick=()=>{const im=btn.firstElementChild; $('dialog img').src=im.src;$('dialog img').alt=im.alt;dlg.showModal()})
+dlg.onclick=()=>dlg.close()
+document.onkeydown=e=>{if(e.key==='Escape')toggle(false)}
+%%scripts%%
+</script></html>

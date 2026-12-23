@@ -1,0 +1,131 @@
+from .atlas import read, maps, extras, seo, base, field
+from base64 import b64encode
+from html import escape
+import json
+
+site=base.parent
+slug='detonado-chrono-trigger-snes'
+games={slug:dict(title='Chrono Trigger',platform='Super Nintendo',year=1995,url='/post/'+slug+'/',key='ultimo-ct-snes-v1',image='/images/posts/chrono-trigger-castelo-magus.jpg',count=read('rota.txt').count('@')+read('rota2.txt').count('@')+read('rota3.txt').count('@'))}
+
+def hub(local=False):
+    sections=''
+    for console in sorted({x['platform'] for x in games.values()}):
+        sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
+        for game in games.values():
+            if game['platform']!=console: continue
+            link='' if local else game['url']
+            img='' if local else 'src="'+game['image']+'"'
+            sections+=f"""<div class="game" data-url="{link}" data-key="{game['key']}"><img {img} alt="{game['title']}"><div><small>{console} • {game['year']}</small><h2>{game['title']}</h2><span>{game['count']} etapas</span><progress max="{game['count']}" value="0"></progress><a class="action" href="{link}#c1">Começar ▶</a> <a href="{link}#lista">Checklist</a></div></div>"""
+        sections+='</div>'
+    return '<div id="hub" '+('hidden' if local else '')+'><small>Biblioteca • O Último Checkpoint</small><h1>Central de <b>detonados</b></h1><p>Escolha um jogo ou retome a primeira etapa pendente. As marcações ficam neste navegador.</p><input type="search" aria-label="Filtrar jogos" placeholder="Jogo ou console…">'+sections+'<p hidden id="nothing">Nenhum detonado encontrado.</p></div>'
+
+library_js="""
+function showLibrary(){
+ const box=document.querySelector('#hub input')
+ let shown=0
+ for(let card of document.querySelectorAll('.game')){
+  const max=card.querySelector('progress').max
+  let ids=[]
+  try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
+  let n=0,next=0
+  for(let j=1;j<=max;j++)if(ids.includes('c'+j))n++;else if(!next)next=j
+  card.querySelector('span').textContent=n+' de '+max+' etapas'
+  card.querySelector('progress').value=n
+  const a=card.querySelector('a')
+  a.href=card.dataset.url+(next?'#c'+next:'#lista')
+  a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
+  card.hidden=!card.textContent.toLowerCase().includes(box.value.trim().toLowerCase())
+  if(!card.hidden)shown++
+ }
+ document.querySelectorAll('.shelf').forEach(d=>d.hidden=!d.querySelector('.game:not([hidden])'))
+ document.querySelector('#nothing').hidden=!!shown
+}
+document.querySelector('#hub input').oninput=showLibrary
+window.addEventListener('storage',showLibrary)
+"""
+
+def central(domain):
+    css=read('modelo.html').split('<style>')[1].split('</style>')[0].replace('%%font%%','/detonados/pixel.ttf')
+    return f"""<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Central de Detonados | O Último Checkpoint</title><link rel="canonical" href="{domain}/detonados/"><meta name="description" content="Detonados em português por console, com mapas de rota, chefes, itens secretos e progresso salvo no navegador."><style>{css}{read('atlas.css')}</style><header><a href="/">⚑ O Último <b>Checkpoint</b></a></header>{hub()}<script>{library_js}window.addEventListener('pageshow',showLibrary);showLibrary()</script></html>"""
+
+def chrono_trigger(domain,local=False):
+    game=games[slug]
+    def data(path,mime):
+        return 'data:'+mime+';base64,'+b64encode(path.read_bytes()).decode()
+    def pic(name):
+        if (base/(name+'.webp')).is_file():
+            return data(base/(name+'.webp'),'image/webp') if local else '/detonados/'+name+'.webp'
+        path='/images/posts/chrono-trigger-'+name+'.jpg'
+        return data(site/('static'+path),'image/jpeg') if local else path
+    def photo(name,alt):
+        code='hero' if name=='castelo-magus' else name
+        return f'<figure><button class="photo" aria-label="Ampliar {alt}"><img id="{code}" src="{pic(name)}" alt="{alt}"></button><figcaption>{alt} · ampliar ↗</figcaption></figure>'
+    diagrams=maps()
+    shots={5:('arris','Arris Dome • o acesso ao subsolo'),15:('castelo','O corredor do castelo de Magus'),20:('algetty','O refúgio de Algetty'),26:('sol','Son of Sun • proteja o grupo contra fogo'),30:('omen','Black Omen • batalha contra os Panels')}
+    raw='\n'.join(read(x) for x in ['rota.txt','rota2.txt','rota3.txt'])
+    chapters=raw.strip().split('@')[1:]
+    nav=body=''
+    imgs={15:('castelo-magus','O encontro com Magus'),18:('epoch','Epoch, as asas do tempo'),21:('ocean-palace','Ocean Palace'),31:('lavos','O dia de Lavos')}
+    bosses=0
+    for n,c in enumerate(chapters,1):
+        top,*lines=escape(c.strip()).splitlines()
+        era,title,route=top.split('|')
+        id=f'c{n}'
+        if n in [1,8,16,23,24,30]:
+            nav+='<h4>'+{1:'Primeiros portais',8:'A espada lendária',16:'O reino de Zeal',23:'O ovo do tempo',24:'Missões opcionais',30:'Reta final'}[n]+'</h4>'
+        nav+=f'<a href="#{id}"><b>{n:02}</b> {title}</a>'
+        optional=next((s[1:] for s in lines if s.startswith('?')),'')
+        body+=f'<article id="{id}"><small>{n:02} &nbsp; / &nbsp; {era} &nbsp; {optional}</small><h2>{title}</h2>'
+        spoiler='!spoiler' in lines
+        if spoiler:body+='<details class="guard"><summary>Revelar trecho com spoilers</summary>'
+        body+='<div class="path">'+route.replace('&gt;', '<b> → </b>')+'</div>'
+        if n in diagrams:body+=diagrams[n].replace('<details ',f'<details id="map{n}" ',1)
+        if n in shots:body+=photo(*shots[n])
+        if n==26:body+=photo('ilha','Vista aérea durante a viagem com a Epoch')
+        if n in imgs:body+=photo(*imgs[n])
+        i=0
+        for line in lines:
+            if not line or line.startswith('?') or line=='!spoiler':continue
+            if line.startswith('+'):
+                a,b=line[1:].split('|')
+                body+=f'<aside><strong>★ &nbsp; {a}</strong>{b}</aside>'
+            elif line.startswith('!'):
+                bosses+=1
+                a,b,t,d,r=line[1:].split('|')
+                body+=f'<section><small>⚔ &nbsp; CHEFE</small><h3>{a}</h3><strong>{"Alvo" if b.startswith(("Rosto","6 acertos")) else "HP"} &nbsp; {b}</strong><div>Equipe sugerida &nbsp;·&nbsp; {t}</div><p>{d}</p><footer>◆ &nbsp; {r}</footer></section>'
+            else:
+                i+=1
+                body+=f'<div class="step"><b>{i:02}</b><span>{line}</span></div>'
+        if spoiler:body+='</details>'
+        body+=f'<label><input type="checkbox" class="stage" value="{id}"> Concluí esta etapa</label></article>'
+    ends=''
+    for line in read('finais.txt').strip().splitlines():
+        name,desc=line.split('|')
+        ends+=f'<p><strong>{name}</strong>{desc}</p>'
+    out=read('modelo.html')
+    font=data(site/'fontes/PixelifySans.ttf','font/ttf') if local else '/detonados/pixel.ttf'
+    for k,v in dict(nav=nav,body=body,ends=ends,grupo=photo('grupo','O grupo de Chrono Trigger'),font=font,license=escape((site/'fontes/OFL-PixelifySans.txt').read_text('utf8')),num=str(len(chapters)),boss=str(bosses),hub=hub(True),central='#central' if local else '/detonados/',atlas=extras(),sheet=read('atlas.css'),scripts=library_js+read('atlas.js'),meta=seo(game,domain),start='#topo' if local else '/',key=game['key']).items():
+        out=out.replace('%%'+k+'%%',v)
+    assert '%%' not in out
+    return out
+
+renderers={slug:chrono_trigger}
+
+def render(which,domain,local=False):
+    return renderers[which](domain,local)
+
+def assets(path):
+    import shutil
+    path.mkdir(exist_ok=True,parents=True)
+    for src in base.glob('*.webp'): shutil.copyfile(src,path/src.name)
+    shutil.copyfile(site/'fontes/PixelifySans.ttf',path/'pixel.ttf')
+
+if __name__=='__main__':
+    from datetime import datetime
+    dest=site.parent/'previas/chrono-snes'
+    dest.mkdir(exist_ok=True,parents=True)
+    domain='https://www.oultimocheckpoint.com.br'
+    page=render(slug,domain,True)
+    (dest/'Chrono-Trigger-Atlas.html').write_text(page,'utf8')
+    with (dest/'execucoes.log').open('a',encoding='utf8') as log:
+        print(datetime.now(),'Atlas',len(page),'bytes de texto',file=log)

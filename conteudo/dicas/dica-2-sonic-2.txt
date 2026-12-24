@@ -1,12 +1,12 @@
 TÍTULO: Sonic 2: o código de seleção de fases e como virar Super Sonic
 TEXTO:
-Sonic the Hedgehog 2 tem dois segredos clássicos que todo mundo comentava no recreio: o seletor de fases e o Super Sonic.
+Aprenda a selecionar fases e virar Super Sonic sem coletar as esmeraldas no Mega Drive. Confira os dois códigos ou acompanhe as sete fases especiais com o contador de anéis.
 
 1. Seleção de fases (versão ocidental)
 Vá em Options e, no Sound Test, toque os sons 19, 65, 09 e 17, nessa ordem. Você vai ouvir o som de um anel. Volte para a tela título, segure A e aperte Start: aparece o menu de seleção de fases. É a forma mais rápida de treinar aquela fase difícil.
 
 2. Como virar Super Sonic
-Para se transformar você precisa das 7 Esmeraldas do Caos. Elas são conseguidas nos Special Stages, que você acessa passando por um poste de checkpoint com pelo menos 50 anéis. Com as 7 esmeraldas, junte 50 anéis em qualquer fase, pule e aperte o botão de pulo de novo no ar. Sonic fica dourado, invencível e muito mais rápido, mas perde um anel por segundo. Acabaram os anéis, a transformação acaba.
+No Sound Test da seleção de fases, toque 04, 01, 02 e 06 com C para receber as sete esmeraldas. Também dá para ganhá-las nas fases especiais. Com as sete, junte pelo menos 50 anéis e dê um salto normal.
 
 3. Por que vale a pena
 Com as 7 esmeraldas, o final do jogo muda: você ganha um final diferente. Um ótimo motivo para encarar os Special Stages.

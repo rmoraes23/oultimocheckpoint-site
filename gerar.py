@@ -695,9 +695,13 @@ def barra_filtro(lista):
             '<option value="nota">Maior nota</option></select></label><a class="btn" href="/aleatorio/">🎲 JOGO ALEATÓRIO</a></div>')
 
 def pagina_post(p, posts):
-    if p['slug'] == 'como-virar-hyper-sonic-em-sonic-3-e-knuckles':
+    guia_interativo = {
+        'como-virar-hyper-sonic-em-sonic-3-e-knuckles': 'hyper-sonic.html',
+        'sonic-2-o-codigo-de-selecao-de-fases-e-como-virar-super-sonic': 'sonic-2.html',
+    }.get(p['slug'])
+    if guia_interativo:
         from pathlib import Path
-        guia = (Path(AQUI) / 'conteudo/dicas/hyper-sonic.html').read_text('utf8')
+        guia = (Path(AQUI) / 'conteudo/dicas' / guia_interativo).read_text('utf8')
         url = SITE + '/post/' + p['slug'] + '/'
         meta = (f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
                 f'<meta property="og:title" content="{esc(p["titulo"])}"><meta property="og:type" content="article">'

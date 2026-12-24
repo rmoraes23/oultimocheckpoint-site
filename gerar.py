@@ -696,6 +696,7 @@ def barra_filtro(lista):
 
 def pagina_post(p, posts):
     guia_interativo = {
+        'detonado-sonic-3-e-knuckles-mega-drive': 'sonic-3-knuckles.html',
         'sonic-1-no-mega-drive-codigos-esmeraldas-e-final-verdadeiro': 'sonic-1.html',
         'como-virar-hyper-sonic-em-sonic-3-e-knuckles': 'hyper-sonic.html',
         'sonic-2-o-codigo-de-selecao-de-fases-e-como-virar-super-sonic': 'sonic-2.html',

@@ -9,6 +9,9 @@ games={slug:dict(title='Chrono Trigger',platform='Super Nintendo',year=1995,url=
 
 def hub(local=False):
     sections=''
+    if not local:
+        url='/post/detonado-sonic-3-e-knuckles-mega-drive/'
+        sections+=f"""<div class="shelf"><h4>Mega Drive</h4><div class="game" data-url="{url}" data-key="uc.s3k.v1"><img src="/img/dicas/sonic-3-knuckles/abertura.jpg" alt="Super Sonic e Tails"><div><small>Mega Drive • 1994</small><h2>Sonic 3 &amp; Knuckles</h2><span>14 zonas</span><progress max="14" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#finais">Checklist</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
         for game in games.values():
@@ -25,15 +28,22 @@ function showLibrary(){
  const box=document.querySelector('#hub input')
  let shown=0
  for(let card of document.querySelectorAll('.game')){
-  const max=card.querySelector('progress').max
+  let max=card.querySelector('progress').max
   let ids=[]
   try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
+  const sonic=card.dataset.key==='uc.s3k.v1'
+  if(sonic){
+   const hero=ids.hero||'s'
+   max=card.querySelector('progress').max=({s:14,t:13,k:12})[hero]||14
+   ids=(ids.profiles?.[hero]?.done||[]).map(i=>'c'+(i+1))
+  }
   let n=0,next=0
   for(let j=1;j<=max;j++)if(ids.includes('c'+j))n++;else if(!next)next=j
   card.querySelector('span').textContent=n+' de '+max+' etapas'
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
+  if(sonic)a.href=card.dataset.url+(next?'#rota':'#finais')
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
   card.hidden=!card.textContent.toLowerCase().includes(box.value.trim().toLowerCase())
   if(!card.hidden)shown++

@@ -9,14 +9,15 @@ gerar.SAIDA=str(root)
 b.assets(root/'detonados')
 gerar.escrever('/detonados/', b.central(gerar.SITE))
 gerar.escrever('/', '<a href="/detonados/">Detonados</a>')
-for f in (b.site/'static/images/posts').glob('chrono-trigger-*.jpg'):
-    dest=root/'images/posts'/f.name
-    dest.parent.mkdir(parents=True,exist_ok=True)
-    shutil.copyfile(f,dest)
+import re
 assert set(b.games)==set(b.renderers)
 assert len(set(g['key'] for g in b.games.values()))==len(b.games)
 for slug,g in b.games.items():
     html=gerar.pagina_post({'slug':slug},[])
+    for rel in re.findall(r'/(images/[^"]+)"',html):
+        dest=root/rel
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(b.site/'static'/rel,dest)
     assert html.count('class="stage"')==g['count']
     assert 'data:image' not in html and '%%' not in html
     gerar.escrever(g['url'],html)

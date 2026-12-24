@@ -12,6 +12,7 @@ def hub(local=False):
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
         for game in games.values():
+            if local and game is not games[slug]: continue
             if game['platform']!=console: continue
             link='' if local else game['url']
             img='' if local else 'src="'+game['image']+'"'
@@ -110,6 +111,13 @@ def chrono_trigger(domain,local=False):
     return out
 
 renderers={slug:chrono_trigger}
+from . import aventuras
+for code,which,title,year,image in [
+    ('zelda','detonado-zelda-a-link-to-the-past-snes','The Legend of Zelda: A Link to the Past',1991,'zelda-a-link-to-the-past-snes-gameplay-01'),
+    ('terranigma','detonado-terranigma-snes','Terranigma',1995,'terranigma-snes-cartucho-esquecido-crysta')]:
+    entry=dict(code=code,title=title,platform='Super Nintendo',year=year,url='/post/'+which+'/',key='checkpoint-'+code+'-snes',image='/images/posts/'+image+'.jpg',count=len(read(code+'.txt').strip().splitlines()))
+    games[which]=entry
+    renderers[which]=lambda domain,local=False,g=entry: aventuras.build(game=g,domain=domain)
 
 def render(which,domain,local=False):
     return renderers[which](domain,local)

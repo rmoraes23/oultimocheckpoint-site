@@ -75,7 +75,7 @@ def carregar_dicas():
             if all(l.startswith('- ') for l in linhas):
                 corpo.append('<ul>' + ''.join(f'<li>{esc(l[2:])}</li>' for l in linhas) + '</ul>')
             else:
-                corpo.append('<p>' + '<br>'.join(esc(l) for l in linhas) + '</p>')
+                corpo.append('<p>' + '<br>'.join(_inline(l) if '](/post/' in l else esc(l) for l in linhas) + '</p>')
         chave = re.sub(r'^dica-\d+-', '', os.path.basename(f)[:-4])
         capa = '/img/quarto.jpg'
         if chave in DICA_CAPA:
@@ -695,6 +695,14 @@ def barra_filtro(lista):
             '<option value="nota">Maior nota</option></select></label><a class="btn" href="/aleatorio/">🎲 JOGO ALEATÓRIO</a></div>')
 
 def pagina_post(p, posts):
+    if p['slug'] == 'como-virar-hyper-sonic-em-sonic-3-e-knuckles':
+        from pathlib import Path
+        guia = (Path(AQUI) / 'conteudo/dicas/hyper-sonic.html').read_text('utf8')
+        url = SITE + '/post/' + p['slug'] + '/'
+        meta = (f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
+                f'<meta property="og:title" content="{esc(p["titulo"])}"><meta property="og:type" content="article">'
+                f'<meta property="og:image" content="{SITE}{p["capa"]}"><meta property="og:description" content="{esc(p["resumo"])}">')
+        return guia.replace('<!-- META -->', meta + ld_post(p, p['capa']))
     if ATLAS and p['slug'] in biblioteca.games:
         return biblioteca.render(p['slug'],SITE)
     mesmo = [x for x in posts if x is not p and p.get('console') and p['console'] != 'Vários' and x.get('console') == p['console']]

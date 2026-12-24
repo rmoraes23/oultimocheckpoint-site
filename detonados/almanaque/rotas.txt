@@ -1,0 +1,40 @@
+@zelda
+Pátio leste>Poço>Jardim>Prisão>Trono>Esgoto>Alavanca direita|2:Tio • espada e escudo|4:Mate o guarda da chave e abra a cela|6:Tochas guiam até a sala dos ratos
+Entrada>Bolas de ferro>Sala dos vasos>Big Key>Salão do baú>Olhos>Armos|2:Espere a bola maior no recuo lateral|3:Limpe a sala antes de levantar o vaso cercado|5:Pegue o arco antes de subir
+Monólito>Salão>Pedestal noroeste>Ala leste>Baú noroeste>Saída sudoeste>Quatro tochas>Lanmolas|3:Botas contra o pedestal • chave pequena|5:Power Glove para levantar as pedras|6:Vá ao sul buscar o coração e volte pela borda
+Cristal>Porão>Quatro tochas>Andares de estrelas>Buraco central>Baú>Moldorm|2:O cristal controla também as barreiras do piso vizinho|4:Troque o desenho do chão antes de saltar|5:Caia pelo norte até a Moon Pearl
+Clareira>Pedestal>Castelo>Muralha>Torre>Cortina>Agahnim|2:Use o fundo do pedestal|4:Barreira só cede à nova espada|6:Corte ao centro e passe por trás
+Kiki>Salão>Ponte rachada>Plataforma inferior>Ponte instável>Labirinto>Estátua>Olho verde>Porão|1:Reserve 110 rupees para o macaco|3:Use bomba e caia para alcançar a Big Key|6:Exploda à direita e abra o Hammer|7:Deixe a estátua sobre o botão
+Represa clara>Portal>Escada submersa>Comportas>Ala oeste>Centro>Dreno>Cachoeiras>Arrghus|1:Puxe à direita e volte pelo brilho|5:Caia do alto pelo lado direito para a chave|6:Hookshot no crânio da margem oposta|8:Segunda queda de água a partir da direita
+Bosque>Sala da estátua>Porta norte>Retorno ao bosque>Parede norte>Alavanca>Crânio gigante>Tochas>Vinhas|2:Puxe a estátua sobre o botão|5:Bomba no trecho trincado|6:Recolha Fire Rod antes de sair|7:Queime o focinho pelo exterior
+Gárgula>Quadrante inferior esquerdo>Passarela superior>Sótão>Subsolo>Cela>Estacas>Salão iluminado|1:Segure e puxe o tridente|2:Volte com a Big Key|4:Lance bomba na faixa clara do chão|7:Pegue Titan’s Mitt antes que as placas caiam
+Vila escura>Sapo>Espelho>Ferreiros>Bosque>Flores>Praça de Kakariko|2:Levante pedras escuras com a nova luva|4:Saia da região após pagar a têmpera|6:No mundo claro cave a noroeste|7:Toque diante da ave
+Ilha>Parede de gelo>Piso rachado>Correias>Blocos coloridos>Queda do bloco>Botão>Pedra grande>Kholdstare|2:Fire Rod derrete o guardião|4:Bomba no esqueleto desmontado|5:Se a cor bloquear o empurrão, troque o cristal e volte|7:Com Somaria já em mãos, teste um bloco mágico no botão
+Ponto 6>Portal>Ether>Gancho>Ala oeste>Passagem aberta>Ala leste>Sala escura>Vitreous|3:Use sobre o desenho do chão|5:Acenda as tochas das duas salas no mesmo ciclo|7:Corra sobre a ponte para chegar a Somaria|8:Deixe um bloco de magia no interruptor
+Estacas>Portal>Quake>Trilhos>Tochas>Tubos>Varanda>Escudo>Trinexx|1:Direita, cima, esquerda|4:Use Somaria na interrogação|7:Espelho na abertura leste leva ao coração|9:Gelo no vermelho e fogo no azul
+Loja escura>Pirâmide>Fonte>Torre>Ponte oculta>Armos de gelo>Baú central>Subida>Moldorm|2:Caminhe sem saltar com a bomba|3:Entregue espada temperada e arco separadamente|5:Revele o piso com Ether|6:Procure a chave ao norte|9:Gancho no baú além do vão
+Topo da torre>Buraco na pirâmide>Centro da arena>Tochas>Ganon azul>Porta norte|2:Entrar preparado evita repetir a subida por suprimentos|3:Fuja da borda quando o chão quebrar|4:Acenda ambas antes da espadada|5:Uma flecha de prata por janela de acerto
+@terranigma
+Quarto>Tecelagem>Ancião>Porta azul>Caixa>Vila congelada|4:Atire os vasos na madeira|5:Abra a sala de armas e equipe a lança
+Térreo>2º andar>3º andar>4º andar>Janela sudoeste>Correntes>Huballs|2:Primeiro cristal da torre|4:Confira o piso antes de sair pela janela|6:Suba por fora e entre no nível acima
+Estátuas>Escada>2º andar>4º andar>Ilha do botão>Cadets|1:Empurre só as de testa vermelha|4:Procure o Magirock antes do mecanismo|5:Arremesse o vaso sobre a água
+Ponte frágil>Subsolo>Escada>Parede direita>Guardner>Quatro chaves>Ponte diagonal|1:Caia uma vez para alcançar o cristal|4:Procure a passagem do S.Bulb|5:Use salto com ataque para evitar o sono
+Salão>Buraco central>Subsolo>Escada esquerda>Escada direita>Crystal Thread>Crysta|3:Cristal no patamar de cima|4:2º piso • Magirock|5:3º piso • Magirock|7:Entregue o fio e durma
+Elle>Barreira>Shadow Keeper>Mu>Polinésia>Buraco a leste|1:Equipe ElleCape no espaço ativo|4:Desvio opcional antes da superfície|6:Preserve um arquivo do submundo
+Tronco>Bifurcação>Escada norte>Lírio>Área de gás>Folhas>Parasite|4:Use as gotas, depois explore a direita para Leaf Suit|6:Cristal entre as folhas grandes|7:Volte à árvore para o GrassPin
+Grutas>RocSpear>Pedras pretas>Garras>Túneis de queda>Cume>Sanctuar|2:Equipe antes de golpear rochas|5:Escale acima do segundo túnel e depois caia pela direita|7:Converse com o rei das aves
+Altar 1>Altar 2>Parede fraca>Troncos>Leito seco>Altar 3>Altar 4|2:Magirock à esquerda|3:Alinhe o sopro do sapo com a rachadura|4:Empurre o primeiro na água e tire o outro da frente|5:Pegue o cristal abaixo do quarto altar antes da chuva
+Leões>Descida>Leim>Desníveis>Pedra>Mud Doll>Pais|3:Volte se o leão parar|5:Recolha a pedra no chão sob Leim e devolva ao inimigo
+Lago>Paredão>Ramo direito>Fonte>Avalanche>Abrigo>Cume|2:Suba a margem oposta e recolha o cristal|4:Com a folha, fique a sudoeste virado à direita|6:Fale com a cabra e procure a parede frágil
+Pousada>Zona leste>Casa oeste>Quarto de Meilin>Cemitério>Casa grande>Porão|2:Pegue Holy Seal|4:Equipe Red Scarf|5:Examine a lápide norte após limpar a área|6:Espere Turbo entrar primeiro
+Concurso>Prisão>Cabana de Molly>Mush>Químico>Cozinha>Tesouro|4:Floresta a leste da cabana|6:Use o sonífero junto à panela|7:Equipe Protect Bell antes de Norfest
+Norfest>Encontro com Meilin>Ponte>Apito>Cães>Ancião>Loire|2:Na próxima tela explore o nordeste|3:Na segunda travessia confira a margem distante|6:Abra os dois baús para recolher o retrato
+Fonte>Cozinha>Torre direita>Lustres>Retratos>Bloody Mary>Litz|1:Sapphire na água|2:Opal no fogão|3:Saia pela fachada para o Topaz|4:Ruby no salão|7:Durma antes de procurar o capitão
+Litz>Navio>Freedom>Nirlake>Gumin>Colorado>Ponte|3:Entre no prédio do porto|5:Junte nove toras antes de sair|6:Entregue uma por vez e entre de novo
+Barraca>Colina>Pousada>Colina>Porto>Mermaid Tower>Barco|1:Procure Meilin no algodão-doce|4:Só volte após dormir|6:Abra o baú e fale com as duas sereias|7:Primeiro desvio útil • ilha a noroeste da Austrália
+Nirlake>Bolhas>Túnel>Correnteza>Extremo esquerdo>Queda>Will|2:Mergulhe sobre a marca na água|4:Evite a queda no meio da sala|5:Encoste na margem e só então desça
+Pousada>Médico>Lon>Fyda>Perel>Guardas>Seis luzes>Parede falsa|3:Volte ao médico antes de entregar Ginseng|6:Aguarde o facho virar|7:Apague luzes com vasos de água|8:Na sala seguinte investigue em frente à primeira estátua da direita
+Will>Pista de Freedom>Mosque>Ponte>Laboratório>Dutos>Robô>Beruga|4:Explore a gruta antes de ir ao sul|6:Rasteje nas aberturas baixas|8:Examine o zumbi e fale de novo
+Groenlândia>Neotokio>Astarica>Airsrock>Saara>Dryvale|1:Visite a aldeia de gelo|2:Termine o resgate nos esgotos|3:Explore o ramo esquerdo antes da taça|4:Fale com o cientista no alto|5:Varra o canto nordeste|6:Confirme cinco pedras no inventário
+Storkolm>Sibéria>Garra>5º andar>Aeronave>Computadores>Popa|1:Leia a mensagem da ave|3:Espere o transporte no fim da passarela|6:Se faltar um terminal, entre na primeira saída direita e suba
+Columbus>Buraco>Crysta>Ancião>Estrela>Última forma>Casa|1:Última chance de voltar à superfície|5:Rebata a esfera luminosa da ponta da estrela|6:Bloqueie o raio antes de contra-atacar

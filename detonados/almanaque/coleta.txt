@@ -1,0 +1,105 @@
+@zelda
+1|Kakariko • poço|Salte da elevação no noroeste da vila para dentro do poço. Exploda a rachadura da parede superior.
+1|Kakariko • casa de Blind|Vá ao porão da casa com telhado verde ao norte da praça. Use uma bomba no trecho rachado atrás dos baús.
+2|A corrida dos irmãos|Na casa ao sul da vila exploda a divisória. Saia pela metade oeste, fale com a mulher e corra para a esquerda. Corte caminho pulando a cerca na abertura ao sul.
+2|Lost Woods|No esconderijo dos ladrões corte o arbusto central do quadrado de nove. Caia pelo buraco, em vez de entrar pela porta da frente.
+2|Represa|No prédio ao sul da casa empurre o bloco do meio para cima e um lateral para o lado. Puxe a alavanca direita. Recolha o coração fora, no leito drenado.
+3|Caverna de Aginah|No nordeste do deserto procure a sala do sábio. Exploda a parede sul na mesma sala.
+3|Desert Palace|Saia pela porta sudoeste do salão grande. Siga para baixo na beirada, sem pular no deserto.
+3|Oeste do Santuário|Use as botas contra o monte de pedras no alto do barranco. Entre pela escada que aparece.
+4|Spectacle Rock • interior|No alto da escada longa, procure o ponto de queda que leva à entrada na face sul da montanha. Suba dentro da caverna. Se cair no chão da base, volte e tente a abertura vizinha.
+4|Spectacle Rock • topo|No escuro posicione-se sobre a marca do rochedo e use o espelho. Recolha a peça antes de saltar para a torre.
+5|Árvore dos lenhadores|Depois de Agahnim volte à casa dos lenhadores. Corra contra a árvore de folhagem diferente e desça pelo tronco.
+6|Pirâmide|Ao chegar no mundo escuro desça as escadas e siga a borda leste. Procure o patamar abaixo antes de sair pelo sul.
+7|Rio de Zora|Após comprar as nadadeiras, desça pela primeira cachoeira ao sul do rei. Vire à esquerda antes da próxima e siga pelo banco de terra.
+7|Ilha do lago Hylia|No lago escuro nade até o círculo de pedras em água rasa a oeste. Use o espelho no centro para aparecer na ilha.
+7|Bosque da flauta|No mapa escuro fique no círculo de arbustos ao sul do bosque onde o garoto toca. Use o espelho e entre na caverna.
+8|Vila dos Exilados • baús|Entre na casa do jogo de baús e pague para abrir duas arcas. O prêmio é aleatório. Reserve dinheiro para novas tentativas.
+8|Campo de escavação|Vá ao equivalente escuro da corrida dos irmãos. Pague a rodada, cave em linhas sem repetir quadrados e tente de novo se o tempo terminar.
+9|Ferraria escura|Ao sul da oficina levante as pedras pretas e martele todas as estacas roxas. A árvore baixa vira uma escada.
+10|Caverna do para-choque|No sopé escuro da montanha entre na gruta a oeste do santuário. Use o gancho na abertura e atravesse a barreira azul com a Magic Cape. Saia na varanda.
+10|Cemitério|No mundo escuro suba a escada que dá no pequeno patamar norte do cemitério. Use o espelho, entre na gruta e abra caminho entre os blocos.
+12|Pântano de Misery Mire|Entre na boca de pedra a oeste da entrada principal. Desloque os blocos para chegar aos dois baús. Um guarda a peça.
+12|Canto nordeste do pântano|Encaixe Link no recuo circular do limite nordeste. Use o espelho e levante a pedra que esconde a caverna.
+13|Montanha leste • ponte invisível|A oeste de Turtle Rock levante a rocha grande. Use Ether para revelar o caminho sobre o abismo. Exploda a parede oeste e saia ao sul. Use o espelho no rochedo.
+13|Turtle Rock • varanda|Quando o caminho sair para a parede da montanha, pare diante da entrada leste. Use o espelho e derrote todos os inimigos da caverna clara.
+@terranigma
+2|Tower 1|2º andar, antes de procurar as janelas.
+2|Tower 1|3º andar, confira o piso inteiro antes de subir.
+2|Tower 1|4º andar, faça a coleta antes da janela quebrada.
+3|Tower 2|Térreo, durante a abertura das passagens com estátuas.
+3|Tower 2|2º andar, explore os lados da escadaria.
+3|Tower 2|4º andar, antes de concluir o mecanismo dos vasos.
+4|Tower 3|Caia junto com a ponte e procure no subsolo. Volte pela escada.
+4|Tower 3|Segunda sala do 3º andar.
+5|Tower 4|Suba pela escada esquerda até o 2º andar.
+5|Tower 4|Na sala de buracos do primeiro subsolo, permaneça no nível mais alto.
+5|Tower 4|Suba pelo lado direito até o 3º andar.
+7|Evegreen|Saia ao sul para o pequeno comércio de magia.
+7|Ra Tree|Vasculhe as passagens da sala das folhas gigantes.
+7|Ra Tree|A partir do lírio de Ra Dewdrops siga à direita até a sala do Leaf Suit.
+7|GrassPin|Converse com a árvore depois de vencer Parasite. Conte a recompensa inteira de uma vez.|4
+8|Grecliff|Área externa antes das pedras escuras obrigatórias.
+8|Grecliff|Desça pelo primeiro túnel de queda e olhe embaixo da saída.
+8|Grecliff|Dentro da sala das cabeças que quicam.
+8|Grecliff|Escale acima do segundo túnel antes de cair.
+8|Grecliff|Durante a segunda queda mantenha a direção para a direita.
+8|WindPin|Confira o total ao receber o pin das aves.|2
+9|Zue|Procure à esquerda do segundo altar.
+9|Zue • antes da chuva|Desça ao leito seco abaixo do quarto altar ANTES de acionar o terceiro. Confira esta pedra antes de salvar por cima.
+9|Zue|Caminhe à esquerda do terceiro altar.
+11|Eklemata|Na primeira tela desça até a flor do canto esquerdo.
+11|Eklemata|Cruze o lago e suba o paredão da margem oposta.
+11|Eklemata|No alto da mesma parede siga a bifurcação direita para a gruta.
+11|Eklemata|Quando a neve cobrir o lago atravesse a primeira caverna e confira a saída.
+11|Bone Pin|Inclua a pedra recebida com o pin.
+12|Louran|Entre no ponto isolado a nordeste da cidade.
+12|Louran|Revise a casa de Meilin antes de seguir o cão.
+12|Louran|Rota superior do bairro leste, dentro da casa da Light Rod.
+12|Louran|Primeira residência na rota inferior do lado leste.
+12|Louran|Desça ao porão do esconderijo de Meilin.
+12|Louran|Explore também o último andar do esconderijo.
+12|Louran|Entre na praça vindo do bairro norte.
+12|Louran|No norte, entre na residência mais próxima do cemitério.
+13|Loire|Visite a área pequena a leste da cidade.
+13|Castelo de Loire|Entre na despensa real durante a visita às cozinhas.
+13|Castelo de Loire|Suba a torre até a tesouraria.
+14|Norfest|Quando Meilin se juntar a Ark, avance uma tela e vá ao canto nordeste.
+14|Norfest|Depois de atravessar a ponte pela segunda vez olhe no alto à direita.
+14|Norfest|Antes da última ponte siga o ramo inferior do caminho.
+14|Loire|Após resolver o concurso da princesa, vença a competição de comer depressa.
+15|Sylvain|Procure perto da cama nos aposentos reais.
+15|Sylvain|Verifique a corda entre os aposentos e a capela. Volte saltando para a corda.
+15|Sylvain|Torre direita, ilha lateral do lago com a chave do ácido.
+16|Freedom|Entre no edifício do porto logo após desembarcar.
+16|Freedom • Bell|Ao conversar com Bell sobre Amanda, diga a verdade para ganhar o cristal.
+16|Freedom ampliada|Na primeira expansão entre no quarto dos fundos da casa de Stoma.
+16|Colorado|Retorne depois de entregar as nove toras. Atravesse a ponte nova.
+16|Sanctuar|Liberte a ave no mercado clandestino de Freedom. Volte ao rei das aves para conferir o chão ao lado dele.
+17|América do Sul|Ao sul da escala das gaivotas, complete o labirinto dentro do tempo.
+17|Liotto|Entre no restaurante e procure a sala dos fundos.
+17|Liotto|Vença o desafio Cream-a-Cat.
+17|Waterpin das sereias|Fale com as duas sereias no caminho de volta ao cais.|6
+17|Nova Zelândia|Desembarque na pequena área da ilha.
+17|Escandinávia|Visite a ilha ao norte da península.
+17|Litz ampliada|Procure no extremo noroeste da cidade após a expansão.
+17|Litz ampliada|Entre na oficina de artesanato à esquerda da igreja.
+19|Yunkou|Procure no limite nordeste da cidade.
+19|Yunkou • Chija|Comece oferecendo uma flor à criança no acampamento dos nômades. Leve os recados entre Chija e os pais até receber a recompensa.
+21|Neotokio|Entre na primeira casa à esquerda. No térreo visite o quarto esquerdo.
+21|Neotokio|No subsolo, porta esquerda, vença a disputa de macarrão.
+10|Safarium • retorno|Volte após restaurar os humanos. Na sala lateral dos leões ganhe o minijogo de acertar as cabeças.
+21|Penginea|Procure dentro do primeiro iglu à esquerda.
+18|Great Lakes|Depois de inundar a sala, nade até a ilha que ficou no meio.
+18|HornPin|Completando o resgate de Will, conte o conjunto recebido com o pin.|4
+19|Dragoon|Na prisão desça ao canto inferior esquerdo.
+19|Dragoon|Na ala leste atravesse a fileira inferior de fossos.
+19|Dragoon|Procure a ilha lateral no esgoto da ala leste.
+20|Mosque|Casa nordeste, no quarto de trás.
+21|Nirlake reconstruída|Depois da reconstrução procure ao lado do prédio no alto à direita.
+21|Suncoast • segundo Waterpin|Leve o remédio para febre ao casal do quarto esquerdo, no segundo piso da pousada da cidade ampliada.|6
+21|Suncoast ampliada|Na casa ao centro da fileira norte, suba e entre no quarto do prefeito à esquerda.
+21|Astarica|Na divisão do caminho explore o lado esquerdo antes de beber a taça.
+21|Esgoto de Neotokio|Na sala do lago procure à direita da saída.
+21|Esgoto de Neotokio|Na sala dos robôs pegue a passagem da direita.
+22|Lab Tower|Investigue a sala anterior à segunda escada antes de prosseguir para a aeronave.

@@ -1,0 +1,10 @@
+#meter{display:block;height:16px;margin:12px 0}#faltam,#todos,select{color:var(--blue);background:#192733;padding:10px 12px;font-size:14px;border:0;margin:0 0 16px}
+.trail>div{min-height:90px}.trail span{padding-block:13px}.trail em{color:#82e5e5;font-size:14px}
+.pick{padding:12px 0 18px;border-top:1px solid var(--line)}
+.pick label{align-items:flex-start;font-weight:400;color:#eee;line-height:1.6;font-size:16px}
+.pick input{flex:none;margin-top:4px}.pick a{display:inline-block;margin-left:38px;color:var(--gold);font-size:14px}
+.pick:has(input:checked) label{color:#a9acbb}.pick:has(input:checked) strong{text-decoration:line-through}
+#feras td:first-child,#arsenal td:nth-child(2){color:var(--blue);font-weight:bold}
+#feras table{font-size:14px}#feras td:last-child{max-width:220px}
+#coleta button[aria-pressed=true]{background:var(--gold);color:#14131b}
+@media(max-width:850px){.trail>div{min-height:110px}#feras td:last-child{display:block;max-width:none}#feras td:not(:first-child):not(:last-child){display:inline-block;margin-right:14px}#feras tr{padding-block:14px}.trail em{font-size:13px}#feras td{overflow-wrap:anywhere}}

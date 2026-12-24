@@ -2,6 +2,7 @@ from .atlas import read,base,escape,field
 from base64 import b64encode
 import json
 from pathlib import Path
+from .almanaque import upgrade
 
 def build(folder=None, *, game=None, domain=None):
     site=base.parent
@@ -108,6 +109,7 @@ Hero Armor • confira a armadura ao despertar em Storkolm'''
         s=s.replace("$('.game img').src=$('#hero').src",'').replace('Chrono Trigger',title).replace('#finais','#lista').replace('Ver finais','Ver extras').replace('Ficha, comandos e equipe','Ficha técnica').replace('>Detonados</a></header>','>Central</a></header>')
         for k,v in dict(meta='<meta name="robots" content="noindex"><meta name="description" content="'+intro+'">',font=asset(site/'fontes/PixelifySans.ttf','font/ttf'),sheet=css,start='#topo',central='Central.html',hub='',num=str(len(data)),license=escape((site/'fontes/OFL-PixelifySans.txt').read_text('utf8')),key='checkpoint-'+code+'-snes',scripts=js).items():s=s.replace('%%'+k+'%%',v)
         assert '%%' not in s
+        s=upgrade(code,s)
         if game:
             url=domain+game['url']
             image=domain+game['image']

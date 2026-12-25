@@ -14,6 +14,9 @@ def hub(local=False, publicados=(), smw=None):
         sections+=f"""<div class="shelf"><h4>Mega Drive</h4><div class="game" data-url="{url}" data-key="uc.s3k.v1"><img src="/img/dicas/sonic-3-knuckles/abertura.jpg" alt="Super Sonic e Tails"><div><small>Mega Drive • 1994</small><h2>Sonic 3 &amp; Knuckles</h2><span>14 zonas</span><progress max="14" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#finais">Checklist</a></div></div></div>"""
         url='/post/detonado-sonic-cd-sega-cd/'
         sections+=f"""<div class="shelf"><h4>Sega CD</h4><div class="game" data-url="{url}" data-key="ouc.soniccd.v1"><img src="/img/dicas/sonic-cd/titulo.png" alt="Sonic CD"><div><small>Sega CD • 1993</small><h2>Sonic CD</h2><span>21 atos</span><progress max="21" value="0"></progress><a class="action" href="{url}#ficha">Começar ▶</a> <a href="{url}#fim">Checklist</a></div></div></div>"""
+        if 'detonado-resident-evil-2-ps1' in publicados:
+            url='/post/detonado-resident-evil-2-ps1/'
+            sections+=f"""<div class="shelf"><h4>PlayStation</h4><div class="game" data-url="{url}" data-key="ouc.re2.ps1.v1"><img src="/img/dicas/resident-evil-2/steam0.jpg" alt="Resident Evil 2"><div><small>PS1 • 1998</small><h2>Resident Evil 2</h2><span>4 campanhas</span><progress max="30" value="0"></progress><a class="action" href="{url}#campanha">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a></div></div></div>"""
         if 'detonado-sonic-mania' in publicados:
             url='/post/detonado-sonic-mania/'
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
@@ -42,6 +45,16 @@ function showLibrary(){
   let max=card.querySelector('progress').max
   let ids=[]
   try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
+  const re2=card.dataset.key==='ouc.re2.ps1.v1'
+  let route,steps
+  if(re2){
+   const campaigns={"LA":[1,2,3,8,9,11,12,13,16,18,19,20,22,23,24,27,29,30,31,33,35,38,39,40,41,43,46,47,49,51],"CB":[4,5,6,7,8,10,11,15,16,19,21,22,25,26,27,29,30,32,34,37,38,39,40,42,44,45,46,48,53,54,55,56],"CA":[1,2,3,8,11,12,13,16,17,18,19,21,22,26,27,29,30,32,33,36,38,39,40,41,43,46,47,50,51],"LB":[4,5,6,7,8,9,11,14,16,19,20,22,23,24,27,28,29,30,31,34,35,38,39,40,42,44,45,46,48,52,54,55,56]}
+   route=Object.hasOwn(campaigns,ids.active)?ids.active:'LA'
+   steps=campaigns[route]
+   max=card.querySelector('progress').max=steps.length
+   const checked=new Set(Array.isArray(ids.done?.[route])?ids.done[route]:[])
+   ids=steps.map((id,i)=>checked.has('etapa'+id)?'c'+(i+1):'')
+  }
   const dkc=card.dataset.key==='ouc.dkc.snes.v1'
   // 33 fases, 67 salas e K. Rool. Os seis chefes regionais ficam fora da porcentagem.
   if(dkc)ids=Array.isArray(ids.marks)?ids.marks.slice(0,101).map((done,i)=>done?'c'+(i+1):''):[]
@@ -87,6 +100,12 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
+  if(re2){
+   const name=(route[0]==='L'?'Leon ':'Claire ')+route[1]
+   card.querySelector('span').textContent=name+' • '+n+' de '+max+' etapas'
+   a.href=card.dataset.url+(n&&next?'#etapa'+steps[next-1]:'#campanha')
+   a.textContent=!next?'Trocar rota ▶':n?'Retomar ▶':'Começar ▶'
+  }
   if(dkc){
    const alvo=!n||!next?'mapa':next<=33?'f'+next:next<=100?'b'+(next-33):'final'
    a.href=card.dataset.url+'#'+alvo

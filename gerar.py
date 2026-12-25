@@ -762,6 +762,7 @@ def barra_filtro(lista):
 def pagina_post(p, posts):
     guia_interativo = p.get('guia') or {
         'detonado-donkey-kong-country-snes': 'donkey-kong-country.html',
+        'detonado-resident-evil-2-ps1': 'resident-evil-2.html',
         'detonado-sonic-mania': 'sonic-mania.html',
         'detonado-sonic-cd-sega-cd': 'sonic-cd.html',
         'detonado-sonic-3-e-knuckles-mega-drive': 'sonic-3-knuckles.html',

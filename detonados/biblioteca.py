@@ -19,6 +19,9 @@ def hub(local=False, publicados=(), smw=None):
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
+        if console == 'Super Nintendo' and 'detonado-donkey-kong-country-snes' in publicados:
+            url='/post/detonado-donkey-kong-country-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.dkc.snes.v1"><img src="/images/posts/donkey-kong-country-snes-titulo-screen.jpg" alt="Donkey Kong Country"><div><small>Super Nintendo • 1994</small><h2>Donkey Kong Country</h2><span>101%</span><progress max="101" value="0"></progress><a class="action" href="{url}#mapa">Começar ▶</a> <a href="{url}#audit">Travei em 100%</a></div></div>"""
         if smw and console == 'Super Nintendo':
             url=f'/post/{smw}/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.smw.snes.v1"><img src="/images/posts/super-mario-world-snes-titulo-screen.jpg" alt="Super Mario World"><div><small>Super Nintendo • 1990</small><h2>Super Mario World</h2><span>96 saídas</span><progress max="96" value="0"></progress><a class="action" href="{url}#mapa">Começar ▶</a> <a href="{url}#audit">Travei em 95</a></div></div>"""
@@ -39,6 +42,9 @@ function showLibrary(){
   let max=card.querySelector('progress').max
   let ids=[]
   try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
+  const dkc=card.dataset.key==='ouc.dkc.snes.v1'
+  // 33 fases, 67 salas e K. Rool. Os seis chefes regionais ficam fora da porcentagem.
+  if(dkc)ids=Array.isArray(ids.marks)?ids.marks.slice(0,101).map((done,i)=>done?'c'+(i+1):''):[]
   const smw=card.dataset.key==='ouc.smw.snes.v1'
   if(smw)ids=Array.isArray(ids.exits)?ids.exits.map((done,i)=>done?'c'+(i+1):''):[]
   const sonic=card.dataset.key==='uc.s3k.v1'
@@ -81,6 +87,12 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
+  if(dkc){
+   const alvo=!n||!next?'mapa':next<=33?'f'+next:next<=100?'b'+(next-33):'final'
+   a.href=card.dataset.url+'#'+alvo
+   a.textContent=!next?'Ver ficha ▶':n?'Retomar ▶':'Começar ▶'
+   card.querySelector('span').textContent=n+'% de 101%'
+  }
   card.hidden=!card.textContent.toLowerCase().includes(box.value.trim().toLowerCase())
   if(!card.hidden)shown++
  }

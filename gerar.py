@@ -301,6 +301,32 @@ def atualizar_guia_smw(posts):
             p['atualizado'] = agenda['data']
 
 
+def vincular_detonado_dkc(posts):
+    por_slug = {p['slug']: p for p in posts}
+    guia = por_slug.get('detonado-donkey-kong-country-snes')
+    if not guia:
+        return
+    url = f'/post/{guia["slug"]}/'
+    links = {
+        'donkey-kong-country-snes': (
+            'Terminar Donkey Kong Country',
+            f'Seu arquivo parou em 100%? Use o <a href="{url}#audit">guia das 67 salas bônus de Donkey Kong Country</a> para descobrir qual entrada ficou para trás.'),
+        'donkey-kong-country-a-historia-completa': (
+            'Minas, cipós, geleiras',
+            f'Quer refazer a viagem da dupla até o navio? O <a href="{url}#ilha">detonado de Donkey Kong Country para SNES</a> mostra o caminho pelas 33 fases da ilha e como vencer cada chefe.'),
+    }
+    for slug, (trecho, link) in links.items():
+        artigo = por_slug.get(slug)
+        if not artigo:
+            continue
+        html = artigo['html']
+        inicio = html.find(trecho)
+        fim = html.find('</p>', inicio) if inicio >= 0 else -1
+        pos = fim + 4 if fim >= 0 else len(html)
+        artigo['html'] = html[:pos] + '<p>' + link + '</p>' + html[pos:]
+        artigo['atualizado'] = max(artigo.get('atualizado', artigo['data']), guia['data'])
+
+
 def carregar():
     posts = [json.load(open(f, encoding='utf8')) for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.json'))]
     posts = [p for p in posts if not p['slug'].startswith('bem-vindo')]
@@ -309,6 +335,7 @@ def carregar():
     for d, t in agendados: print('agendado', d, t)
     posts = [p for p in posts if ja_publicado(p)]
     atualizar_guia_smw(posts)
+    vincular_detonado_dkc(posts)
     for p in posts:
         p['resumo'] = re.sub(r'[*️]+', '', p.get('resumo', '')).strip()
         if 'Ficha T' in p['resumo']:  # resumo do Wix começa pela ficha técnica: usa o 1º parágrafo do texto
@@ -716,6 +743,7 @@ def barra_filtro(lista):
 
 def pagina_post(p, posts):
     guia_interativo = p.get('guia') or {
+        'detonado-donkey-kong-country-snes': 'donkey-kong-country.html',
         'detonado-sonic-mania': 'sonic-mania.html',
         'detonado-sonic-cd-sega-cd': 'sonic-cd.html',
         'detonado-sonic-3-e-knuckles-mega-drive': 'sonic-3-knuckles.html',

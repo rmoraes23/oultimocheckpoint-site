@@ -219,6 +219,7 @@ def carregar_md():
         htm = markdown(corpo)
         texto = [re.sub('<[^>]+>', '', x) for x in re.findall(r'<p>(.*?)</p>', htm)]
         posts.append({'titulo': titulo, 'slug': os.path.basename(f)[:-3], 'data': meta.get('date', date.today().isoformat()),
+                      'hora_publicacao': meta.get('publishHour', HORA_PUBLICACAO),
                       'categoria': meta.get('category') or categoria_por_tags(tags), 'capa': capa,
                       'resumo': (meta.get('description') or next((x for x in texto if len(x) > 60), ''))[:220],
                       'console': meta.get('console', ''), 'youtube': meta.get('youtube', ''), 'origem': meta.get('origem', ''), 'nota': meta.get('rating', ''), 'ano': meta.get('year', ''), 'dev': meta.get('developer', ''), 'genero': meta.get('genre', ''), 'tags': tags, 'html': htm})
@@ -238,7 +239,9 @@ def agora():
 def ja_publicado(p):
     from datetime import datetime, timezone, timedelta
     try:
-        quando = datetime.fromisoformat(p['data'][:10]).replace(hour=HORA_PUBLICACAO, tzinfo=timezone(timedelta(hours=-3)))
+        hora = str(p.get('hora_publicacao', HORA_PUBLICACAO))
+        hora = int(hora) if hora in {str(h) for h in range(24)} else HORA_PUBLICACAO
+        quando = datetime.fromisoformat(p['data'][:10]).replace(hour=hora, tzinfo=timezone(timedelta(hours=-3)))
     except ValueError:
         return True
     return agora() >= quando
@@ -696,6 +699,7 @@ def barra_filtro(lista):
 
 def pagina_post(p, posts):
     guia_interativo = {
+        'detonado-sonic-cd-sega-cd': 'sonic-cd.html',
         'detonado-sonic-3-e-knuckles-mega-drive': 'sonic-3-knuckles.html',
         'sonic-1-no-mega-drive-codigos-esmeraldas-e-final-verdadeiro': 'sonic-1.html',
         'como-virar-hyper-sonic-em-sonic-3-e-knuckles': 'hyper-sonic.html',

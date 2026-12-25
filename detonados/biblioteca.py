@@ -12,6 +12,8 @@ def hub(local=False):
     if not local:
         url='/post/detonado-sonic-3-e-knuckles-mega-drive/'
         sections+=f"""<div class="shelf"><h4>Mega Drive</h4><div class="game" data-url="{url}" data-key="uc.s3k.v1"><img src="/img/dicas/sonic-3-knuckles/abertura.jpg" alt="Super Sonic e Tails"><div><small>Mega Drive • 1994</small><h2>Sonic 3 &amp; Knuckles</h2><span>14 zonas</span><progress max="14" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#finais">Checklist</a></div></div></div>"""
+        url='/post/detonado-sonic-cd-sega-cd/'
+        sections+=f"""<div class="shelf"><h4>Sega CD</h4><div class="game" data-url="{url}" data-key="ouc.soniccd.v1"><img src="/img/dicas/sonic-cd/titulo.png" alt="Sonic CD"><div><small>Sega CD • 1993</small><h2>Sonic CD</h2><span>21 atos</span><progress max="21" value="0"></progress><a class="action" href="{url}#ficha">Começar ▶</a> <a href="{url}#fim">Checklist</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
         for game in games.values():
@@ -32,6 +34,15 @@ function showLibrary(){
   let ids=[]
   try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
   const sonic=card.dataset.key==='uc.s3k.v1'
+  const cd=card.dataset.key==='ouc.soniccd.v1'
+  if(cd){
+   const checked=new Set(Array.isArray(ids.checked)?ids.checked:[])
+   ids=[]
+   for(let i=0;i<7;i++){
+    const acts=['a'+(2*i),'a'+(2*i+1),'b'+i]
+    acts.forEach((id,j)=>{if(checked.has(id))ids.push('c'+(3*i+j+1))})
+   }
+  }
   if(sonic){
    const hero=ids.hero||'s'
    max=card.querySelector('progress').max=({s:14,t:13,k:12})[hero]||14
@@ -44,6 +55,10 @@ function showLibrary(){
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
   if(sonic)a.href=card.dataset.url+(next?'#rota':'#finais')
+  if(cd){
+   a.href=card.dataset.url+(next?'#ficha':'#fim')
+   card.querySelector('span').textContent=n+' de '+max+' atos'
+  }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
   card.hidden=!card.textContent.toLowerCase().includes(box.value.trim().toLowerCase())
   if(!card.hidden)shown++

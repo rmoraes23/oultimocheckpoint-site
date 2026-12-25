@@ -279,6 +279,28 @@ def console_de(p):
         if re.search(padrao, p['titulo'], re.I): return nome
     return ''
 
+def atualizar_guia_smw(posts):
+    # Mantém o slug gerado pela dica original. Uma única decisão controla guia, análise e Central.
+    agenda = {'data': '2027-01-18', 'hora_publicacao': 12}
+    if not ja_publicado(agenda):
+        return
+    dica = next((p for p in posts if p.get('dica') == 'super-mario-world'), None)
+    if not dica:
+        return
+    dica.update(guia='super-mario-world.html', atualizado=agenda['data'],
+                titulo='Super Mario World (SNES) — detonado completo com as 96 saídas',
+                resumo='Marque as 96 saídas de Super Mario World, encontre os caminhos secretos da Star Road e descubra qual fase ficou faltando no seu arquivo.')
+    for p in posts:
+        if p['slug'] == 'super-mario-world-snes':
+            link = (f'<p>Faltou uma saída no seu arquivo? No <a href="/post/{dica["slug"]}/">'
+                    'detonado de Super Mario World com as 96 saídas</a>, você pode marcar cada caminho '
+                    'e conferir quais traves da Star World ainda faltam.</p>')
+            fim = p['html'].find('</p>', p['html'].find('Somando tudo, são 96 saídas'))
+            pos = fim + 4 if fim >= 0 else len(p['html'])
+            p['html'] = p['html'][:pos] + link + p['html'][pos:]
+            p['atualizado'] = agenda['data']
+
+
 def carregar():
     posts = [json.load(open(f, encoding='utf8')) for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.json'))]
     posts = [p for p in posts if not p['slug'].startswith('bem-vindo')]
@@ -286,6 +308,7 @@ def carregar():
     agendados = sorted((p['data'], p['titulo']) for p in posts if not ja_publicado(p))
     for d, t in agendados: print('agendado', d, t)
     posts = [p for p in posts if ja_publicado(p)]
+    atualizar_guia_smw(posts)
     for p in posts:
         p['resumo'] = re.sub(r'[*️]+', '', p.get('resumo', '')).strip()
         if 'Ficha T' in p['resumo']:  # resumo do Wix começa pela ficha técnica: usa o 1º parágrafo do texto
@@ -692,7 +715,7 @@ def barra_filtro(lista):
             '<option value="nota">Maior nota</option></select></label><a class="btn" href="/aleatorio/">🎲 JOGO ALEATÓRIO</a></div>')
 
 def pagina_post(p, posts):
-    guia_interativo = {
+    guia_interativo = p.get('guia') or {
         'detonado-sonic-mania': 'sonic-mania.html',
         'detonado-sonic-cd-sega-cd': 'sonic-cd.html',
         'detonado-sonic-3-e-knuckles-mega-drive': 'sonic-3-knuckles.html',
@@ -958,7 +981,7 @@ def nome_do_jogo(titulo):
 def ld_post(p, og):
     url = f'{SITE}/post/{p["slug"]}/'
     base = {'@context': 'https://schema.org', 'headline': p['titulo'][:110], 'image': [SITE + og], 'datePublished': p['data'][:10],
-            'dateModified': p['data'][:10], 'author': {'@type': 'Person', 'name': 'Raoni Moraes', 'url': SITE + '/sobre/'}, 'publisher': ORG, 'mainEntityOfPage': url, 'description': p['resumo'][:200], 'inLanguage': 'pt-BR'}
+            'dateModified': p.get('atualizado', p['data'])[:10], 'author': {'@type': 'Person', 'name': 'Raoni Moraes', 'url': SITE + '/sobre/'}, 'publisher': ORG, 'mainEntityOfPage': url, 'description': p['resumo'][:200], 'inLanguage': 'pt-BR'}
     if p.get('nota') in NOTA_NUM:
         item = {'@type': 'VideoGame', 'name': nome_do_jogo(p['titulo'])}
         if p.get('console') and p['console'] != 'Vários': item['gamePlatform'] = p['console']
@@ -1172,7 +1195,8 @@ def main():
     if ATLAS:
         from pathlib import Path
         biblioteca.assets(Path(SAIDA) / 'detonados')
-        escrever('/detonados/', biblioteca.central(SITE, {post['slug'] for post in posts}))
+        smw = next((p['slug'] for p in posts if p.get('guia') == 'super-mario-world.html'), None)
+        escrever('/detonados/', biblioteca.central(SITE, {post['slug'] for post in posts}, smw=smw))
     for c in CATEGORIAS: escrever(f'/categoria/{c}/', pagina_categoria(c, posts))
     montar_series(posts)
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))

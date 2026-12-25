@@ -7,7 +7,7 @@ site=base.parent
 slug='detonado-chrono-trigger-snes'
 games={slug:dict(title='Chrono Trigger',platform='Super Nintendo',year=1995,url='/post/'+slug+'/',key='ultimo-ct-snes-v1',image='/images/posts/chrono-trigger-castelo-magus.jpg',count=read('rota.txt').count('@')+read('rota2.txt').count('@')+read('rota3.txt').count('@'))}
 
-def hub(local=False, publicados=()):
+def hub(local=False, publicados=(), smw=None):
     sections=''
     if not local:
         url='/post/detonado-sonic-3-e-knuckles-mega-drive/'
@@ -19,6 +19,9 @@ def hub(local=False, publicados=()):
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
+        if smw and console == 'Super Nintendo':
+            url=f'/post/{smw}/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.smw.snes.v1"><img src="/images/posts/super-mario-world-snes-titulo-screen.jpg" alt="Super Mario World"><div><small>Super Nintendo • 1990</small><h2>Super Mario World</h2><span>96 saídas</span><progress max="96" value="0"></progress><a class="action" href="{url}#mapa">Começar ▶</a> <a href="{url}#audit">Travei em 95</a></div></div>"""
         for game in games.values():
             if local and game is not games[slug]: continue
             if game['platform']!=console: continue
@@ -36,6 +39,8 @@ function showLibrary(){
   let max=card.querySelector('progress').max
   let ids=[]
   try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
+  const smw=card.dataset.key==='ouc.smw.snes.v1'
+  if(smw)ids=Array.isArray(ids.exits)?ids.exits.map((done,i)=>done?'c'+(i+1):''):[]
   const sonic=card.dataset.key==='uc.s3k.v1'
   const mania=card.dataset.key==='ouc.mania.v1'
   if(mania){
@@ -71,6 +76,10 @@ function showLibrary(){
    a.href=card.dataset.url+(next?'#rota':'#fim')
    card.querySelector('span').textContent=n+' de '+max+' atos'
   }
+  if(smw){
+   a.href=card.dataset.url+(next&&n?'#s'+next:'#mapa')
+   card.querySelector('span').textContent=n+' de '+max+' saídas'
+  }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
   card.hidden=!card.textContent.toLowerCase().includes(box.value.trim().toLowerCase())
   if(!card.hidden)shown++
@@ -82,9 +91,9 @@ document.querySelector('#hub input').oninput=showLibrary
 window.addEventListener('storage',showLibrary)
 """
 
-def central(domain, publicados=()):
+def central(domain, publicados=(), smw=None):
     css=read('modelo.html').split('<style>')[1].split('</style>')[0].replace('%%font%%','/detonados/pixel.ttf')
-    return f"""<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Central de Detonados | O Último Checkpoint</title><link rel="canonical" href="{domain}/detonados/"><meta name="description" content="Detonados em português por console, com mapas de rota, chefes, itens secretos e progresso salvo no navegador."><style>{css}{read('atlas.css')}</style><header><a href="/">⚑ O Último <b>Checkpoint</b></a></header>{hub(publicados=publicados)}<script>{library_js}window.addEventListener('pageshow',showLibrary);showLibrary()</script></html>"""
+    return f"""<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Central de Detonados | O Último Checkpoint</title><link rel="canonical" href="{domain}/detonados/"><meta name="description" content="Detonados em português por console, com mapas de rota, chefes, itens secretos e progresso salvo no navegador."><style>{css}{read('atlas.css')}</style><header><a href="/">⚑ O Último <b>Checkpoint</b></a></header>{hub(publicados=publicados, smw=smw)}<script>{library_js}window.addEventListener('pageshow',showLibrary);showLibrary()</script></html>"""
 
 def chrono_trigger(domain,local=False):
     game=games[slug]

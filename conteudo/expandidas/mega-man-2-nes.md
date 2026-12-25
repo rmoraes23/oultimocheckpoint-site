@@ -8,6 +8,7 @@ genre: "Ação / Plataforma"
 rating: "A"
 coverImage: "/images/posts/mega-man-2-nes-boxart.jpg"
 tags: ["Retro", "Nintendo (NES)", "Capcom", "Locadora", "Análise"]
+description: "Mega Man 2, de 1988, definiu a fórmula da série: oito Robot Masters, armas que viram fraqueza e uma trilha inesquecível. O auge do robô azul no NES."
 ---
 
 ## 📋 Ficha Técnica Rápida
@@ -22,69 +23,42 @@ tags: ["Retro", "Nintendo (NES)", "Capcom", "Locadora", "Análise"]
 
 ---
 
-## 📖 História e Ambientação
-O Dr. Wily não aprendeu a lição e volta com oito novos Robot Masters: Metal Man, Air Man, Bubble Man, Quick Man, Crash Man, Flash Man, Heat Man e Wood Man. Cada um domina uma fase com tema próprio, de uma fábrica cheia de esteiras a uma floresta com coelhos robóticos, e Mega Man precisa derrotar todos antes de invadir a fortaleza do cientista.
+Por qual chefe começar? A pergunta abre qualquer conversa sobre *Mega Man 2* e resume o jogo que a Capcom lançou em dezembro de 1988 no Japão e em 1989 nos Estados Unidos. Há oito portas abertas, e a ordem em que você entra nelas decide o quanto vai sofrer.
+
+O primeiro *Mega Man*, de 1987, tinha boas ideias e execução áspera: seis chefes, dificuldade punitiva, poucos recursos para o jogador. A continuação foi feita por uma equipe pequena, em paralelo a outros projetos da Capcom, depois do desempenho modesto do original. Os chefes saíram de um concurso: a empresa pediu desenhos aos jogadores japoneses e escolheu os vencedores. A lista de melhorias é grande: oito Robot Masters em vez de seis, senhas para continuar, tanques de energia para guardar, itens de apoio e uma curva de dificuldade que, sem ficar fácil, finalmente parece justa.
 
 ![Tela de título de Mega Man 2](/images/posts/mega-man-2-nes-titulo-screen.jpg)
 
-A abertura já mostrava que a Capcom queria algo maior: o texto da história sobe na tela, a câmera percorre um prédio até o topo e Mega Man aparece com o cabelo balançando ao vento, enquanto a música cresce. Para um jogo de NES, era uma introdução de cinema.
+## A ordem secreta é o verdadeiro jogo
 
----
+A estrutura é a que o mundo inteiro copiou depois: oito fases abertas desde o início, cada uma com um chefe no fim, e cada chefe derrotado entrega sua arma. O truque é que cada arma é a fraqueza de outro chefe, formando uma corrente. A Metal Blade é o terror do Bubble Man; o escudo de folhas do Wood Man derruba o Air Man; os tornados do Air Man acabam com o Crash Man. O resto do ciclo se descobre experimentando, errando e anotando.
 
-## 🏗️ Uma continuação feita nas horas vagas
-O primeiro Mega Man, de 1987, não vendeu muito, e a Capcom não tinha planos para uma continuação. A equipe, que incluía Keiji Inafune no desenho dos personagens, conseguiu autorização para fazer o segundo jogo desde que continuasse trabalhando nos outros projetos da empresa. Boa parte de Mega Man 2 foi feita assim, nas horas vagas.
+Começar pelo chefe errado significa gastar uma barra de vida inteira do inimigo só com o canhão básico, numa luta longa. Começar pelo certo vira bola de neve: cada vitória facilita a próxima.
 
-No Japão, o jogo saiu em dezembro de 1988 com o nome *Rockman 2: Dr. Wily no Nazo*. Nos Estados Unidos chegou em 1989. Deu tão certo que Mega Man 2 virou o jogo mais vendido da série clássica, com mais de 1,5 milhão de cópias, e garantiu que o robô azul ganhasse uma continuação por ano durante quase toda a vida do NES.
+Cada mestre tem a sua fase: Metal Man numa fábrica de engrenagens e esteiras; Air Man nas nuvens, com cabeças gigantes que servem de plataforma e inimigos que sopram você para o buraco; Bubble Man debaixo d'água, onde o pulo flutua e o teto tem espinhos; Quick Man num labirinto de feixes de laser que descem em velocidade absurda; Crash Man subindo por escadas e plataformas móveis; Flash Man num chão de cristal escorregadio; Heat Man sobre lava, com blocos que aparecem e somem no ritmo; e Wood Man numa floresta com animais robôs, incluindo cachorros que cospem fogo.
 
-Os chefes também têm uma origem curiosa: a Capcom fez um concurso entre os jogadores japoneses para criar os Robot Masters, e os oito escolhidos saíram de desenhos enviados pelo público.
+## A Metal Blade e outros desequilíbrios deliciosos
 
----
+A Metal Blade, arma do Metal Man, atira lâminas circulares em oito direções, consome pouquíssima energia e resolve praticamente qualquer situação: inimigo no teto, inimigo no chão, chefe, subchefe, o que vier. Na revanche da fortaleza, ela destrói até o próprio Metal Man em poucos golpes. É desequilibrada, e o jogo fica mais divertido por causa disso.
 
-## 🕹️ Jogabilidade e Dinâmica
-Você escolhe a ordem das fases, e cada chefe derrotado entrega uma arma nova, que é a fraqueza de outro chefe. Descobrir essa corrente de fraquezas é metade da diversão: a Metal Blade, por exemplo, atira em oito direções, gasta pouca energia e serve para quase tudo, inclusive para derrotar o próprio Metal Man em poucos golpes.
+Três itens de apoio completam o arsenal: o Item-1 cria plataformas flutuantes, o Item-2 é um trenó voador para atravessar abismos e o Item-3 é um elevador que gruda na parede. Alguns trechos da fortaleza do Dr. Wily só passam com eles. E os Energy Tanks, que restauram toda a vida quando usados, introduzem uma gestão de recursos: guardar para o chefe final ou gastar agora para não perder a fase?
 
-As outras armas também mudam o jeito de jogar. O Leaf Shield cria um escudo de folhas, o Time Stopper congela tudo na tela (e é a resposta para a fase do Quick Man), e o Crash Bomber gruda nas paredes e explode depois de um tempo, abrindo passagens. Cada arma tem uma barra própria de energia, então é preciso escolher bem quando usar cada uma.
-
-O jogo trouxe senhas em grade, com bolinhas vermelhas numa tabela, fáceis de anotar num pedaço de papel, e os Energy Tanks, que recuperam a vida na hora do aperto. Eles podem ser guardados para usar contra os chefes mais difíceis.
-
-Também ganhou três itens de apoio, liberados ao vencer certos chefes: uma plataforma que sobe, um trenó voador que atravessa abismos e uma plataforma que escala paredes. Eles servem para alcançar áreas escondidas e são obrigatórios em alguns trechos do castelo do Dr. Wily.
+As senhas em grade, com bolinhas posicionadas num quadriculado, eram outro alívio: fáceis de anotar num papel e de digitar de volta, bem melhores que as sequências de letras de outros jogos da época. A versão norte-americana ainda trouxe dois níveis de dificuldade, Normal e Difficult; o Difficult equivale ao jogo japonês original.
 
 ![Gameplay de Mega Man 2](/images/posts/mega-man-2-nes-gameplay-01.jpg)
 
----
+## A fortaleza do Wily e a música que ninguém esquece
 
-## 🏰 O castelo do Dr. Wily
-Depois dos oito chefes, começa a parte mais lembrada do jogo: uma sequência de fases no castelo do Dr. Wily, cada uma com o seu chefe exclusivo. Há um dragão mecânico que persegue Mega Man sobre plataformas no vazio, um tanque gigante e um chefe formado por canhões que só pode ser destruído com o Crash Bomber, numa quantidade exata de bombas. Se gastar demais antes, não tem jeito: é preciso perder uma vida para recarregar.
+Depois dos oito mestres, vem a fortaleza do Dr. Wily, uma sequência de fases que mistura tudo: o dragão mecânico que persegue Mega Man sobre plataformas minúsculas, a sala de canhões que só cai com o Crash Bomber, numa quantidade contada de bombas (gastou antes, precisa morrer para recarregar), o retorno dos oito Robot Masters em cápsulas de teletransporte e, no fim, um último inimigo que só sente uma das armas mais fracas do jogo.
 
-No final, todos os Robot Masters voltam para uma revanche, um depois do outro, antes do confronto com o Dr. Wily. E o último inimigo só sofre dano com uma das armas mais fracas do jogo, um detalhe que pegou muita gente de surpresa.
+E há a trilha sonora, composta principalmente por Takashi Tateishi. O tema da primeira fase da fortaleza do Wily é, provavelmente, a música mais famosa do NES depois dos temas do Mario: uma linha melódica urgente, heroica, que transforma uma fase difícil numa cena de filme. Mas o resto não fica atrás: os temas do Bubble Man, do Flash Man e do Heat Man grudam na cabeça do mesmo jeito.
 
----
+A capa norte-americana traz um Mega Man adulto, de pistola na mão, que não se parece em nada com o personagem do jogo. Virou piada entre os fãs. Outra piada veio do Japão: em 2007, a música de fãs *Air Man ga Taosenai* ("Não consigo derrotar o Air Man") virou fenômeno na internet de lá.
 
-## 🎮 Análise e Veredito Crítico
-> "Mega Man 2 tem uma das melhores trilhas do NES e uma das fórmulas mais copiadas da história."
+## Por que começar por ele
 
-As músicas, compostas principalmente por Takashi Tateishi, são lembradas até hoje, principalmente a da primeira fase do castelo do Dr. Wily, que aparece em listas de melhores trilhas de videogame de todos os tempos. Os inimigos são criativos, as fases bem variadas, e a dificuldade é mais justa que a do primeiro jogo.
+Para conhecer a série clássica por um jogo só, o 2 é a escolha mais segura. Ele tem o elenco de chefes mais carismático, a melhor trilha, a dificuldade mais bem dosada e a estrutura que todos os seguintes seguiram. Os jogos posteriores adicionaram o cachorro Rush, o tiro carregado e o deslize. Aqui é só correr, pular, atirar e escolher a ordem.
 
-Ainda existem mortes instantâneas, quedas e trechos que pedem memorização. A fase do Quick Man tem raios que atravessam a tela e matam com um toque, e a do Heat Man exige atravessar um rio de lava sobre blocos que aparecem e somem. São momentos que fazem qualquer um perder a paciência, mas que ficam bem mais fáceis com a arma ou o item certo.
-
-O jogo também é relativamente curto para quem já sabe a ordem dos chefes. Isso não chega a ser defeito: Mega Man 2 é daqueles jogos que convidam a jogar de novo, tentando terminar mais rápido ou sem usar os Energy Tanks. Mesmo com as suas pedras no caminho, é um clássico obrigatório.
-
----
-
-## 🔁 Onde jogar hoje
-Mega Man 2 foi relançado várias vezes. Ele faz parte da coletânea *Mega Man Legacy Collection*, de 2015, disponível em consoles atuais e no PC, que traz os seis jogos do NES com opções de salvar a qualquer momento. Para quem quer ver como a série evoluiu nos 16 bits, vale conhecer também [Mega Man X no Super Nintendo](/post/mega-man-x-snes/).
-
----
-
-## 💡 Curiosidades de Locadora & Bastidores
-- A versão americana ganhou um modo "Normal" mais fácil; o jogo japonês original equivale ao modo "Difficult" daqui.
-- A capa americana mostra um Mega Man adulto, de pistola na mão, bem diferente do personagem do jogo, e virou piada entre os fãs.
-- O Air Man ganhou uma música feita por fãs no Japão, *Air Man ga Taosenai* ("Não consigo derrotar o Air Man"), que virou fenômeno na internet japonesa em 2007.
-- Mega Man 2 foi o primeiro jogo da série a ter os Energy Tanks, que se tornaram um item fixo em praticamente todas as continuações.
-
----
-
-## 💬 E você, jogou esse clássico?
-Você chegou a alugar essa fita no final de semana ou zerou só anos depois nos emuladores? Deixe sua lembrança nos comentários!
+Hoje ele está na *Mega Man Legacy Collection*, de 2015, com os seis jogos do NES e opção de salvar. Na primeira vez, não procure a ordem dos chefes: apanhar de um e tentar outro é o jogo. Depois, se quiser ver onde a fórmula foi parar nos 16 bits, siga para [Mega Man X](/post/mega-man-x-snes/).
 
 *Imagens: ScreenScraper.fr. Todos os jogos e marcas pertencem aos seus respectivos donos.*

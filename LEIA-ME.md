@@ -13,7 +13,7 @@ Gerador estático do blog oultimocheckpoint.com.br.
 
 A versão expandida de uma análise substitui a curta numa data marcada, com o mesmo slug, então a URL não muda.
 
-1. Salve a versão expandida em `conteudo/expandidas/<slug>.md`, com o mesmo nome do arquivo curto em `conteudo/posts/<slug>.md`.
+1. Salve a versão expandida em `conteudo/expandidas/<slug>.md`, com o mesmo nome do arquivo curto em `conteudo/posts/<slug>.md`. Se a curta for `.json` (posts importados do Wix), a expandida também é: `conteudo/expandidas/<slug>.json`, e só `html` e `resumo` são usados.
 2. Marque a data em `conteudo/expandidas/agenda.json`:
    ```json
    { "castlevania-nes": "2026-12-20" }

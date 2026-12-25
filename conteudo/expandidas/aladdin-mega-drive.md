@@ -8,6 +8,7 @@ genre: "Plataforma"
 rating: "A-"
 coverImage: "/images/posts/aladdin-mega-drive-boxart.jpg"
 tags: ["Retro", "Mega Drive", "Virgin Games", "Locadora", "Análise"]
+description: "Aladdin do Mega Drive, da Virgin Games em 1993, foi desenhado por animadores da Disney. Espada, maçãs e a versão que rivaliza com a do SNES até hoje."
 ---
 
 ## 📋 Ficha Técnica Rápida
@@ -22,68 +23,40 @@ tags: ["Retro", "Mega Drive", "Virgin Games", "Locadora", "Análise"]
 
 ---
 
-## 📖 História e Ambientação
-O jogo acompanha o filme de 1992: Aladdin, o ladrão de Agrabah, se apaixona pela princesa Jasmine, encontra a lâmpada do Gênio e precisa enfrentar o vilão Jafar. As fases passam pelo mercado, pelo deserto, pelos telhados da cidade, pela masmorra do sultão, pela Caverna das Maravilhas, pelo palácio e até pelo interior da lâmpada.
+Nos anos 90, jogo baseado em filme era quase sinônimo de decepção. *Aladdin*, do Mega Drive, feito pela Virgin Games e publicado pela Sega em 1993, foi a grande exceção.
+
+O motivo é que animadores da própria Disney desenharam os personagens. A equipe do estúdio da Flórida fez cerca de 1.400 quadros à mão, que a Virgin digitalizava com um processo chamado Digicel. O resultado é um Aladdin que corre, pula, escorrega e balança a cimitarra com a fluidez de um personagem de cinema. Os guardas de Agrabah têm expressões, o Gênio rouba cada cena em que aparece e até os inimigos menores têm personalidade no movimento.
 
 ![Tela de título de Aladdin](/images/posts/aladdin-mega-drive-titulo-screen.jpg)
 
-O roteiro segue a ordem do filme e usa pequenas cenas entre as fases para contar o que está acontecendo. Quem tinha visto o desenho no cinema ou em VHS reconhecia cada lugar, e quem não tinha visto entendia a história do mesmo jeito.
+## Espada na mão, maçã no bolso
 
----
+Nesta versão, Aladdin luta com uma cimitarra. Nada de pular na cabeça dos inimigos como num jogo de plataforma comum: o combate é de espada, com golpes em pé e agachado, combinados com maçãs arremessáveis para atingir quem está longe. As maçãs são munição limitada, coletadas pelo caminho, e gerenciam um ritmo interessante: guardar para o guarda difícil ou gastar no caminho para não apanhar? As gemas são a moeda do jogo: um vendedor ambulante aparece pelas fases e as troca por vidas e continues. Os corações azuis restauram a energia.
 
-## 🎨 Quando a Disney desenhou um videogame
-Em 1993, jogos licenciados de filmes tinham fama de ser apressados e fracos. Aladdin quebrou essa regra. A Virgin Games trabalhou junto com animadores da própria Disney, que desenharam os quadros de animação dos personagens à mão, como num desenho animado. Esses desenhos eram digitalizados e adaptados para o Mega Drive pela equipe da Virgin, que tinha o programador David Perry entre os nomes principais.
+O desenho das fases segue o filme de 1992 com liberdade criativa: o mercado de Agrabah, com barracas e guardas; o deserto; os telhados da cidade, com cordas e varais para atravessar; a masmorra do sultão; a Caverna das Maravilhas, com seu tesouro proibido; a fuga da caverna em alta velocidade sobre o tapete mágico, desviando de lava e pedras; o interior da lâmpada, uma fase surreal de plataformas flutuantes com a cara do Gênio por todo lado; e o palácio, para o confronto final com Jafar, primeiro como feiticeiro, depois transformado em serpente gigante, como no filme.
 
-O resultado parecia um desenho animado em movimento. Aladdin escorrega quando para de correr, se equilibra na beira das plataformas, e os inimigos reagem de forma cômica quando levam uma maçã na cabeça. Cada tipo de inimigo tem as suas próprias reações, e muitas delas parecem tiradas de uma cena do filme.
+Entre as fases, há os bônus: a roleta do Gênio, que distribui vidas, gemas e maçãs conforme os símbolos que param, e as fases especiais do Abu, o macaquinho, em que você desvia de objetos que caem para coletar tesouros. O acesso aos dois vem de fichas espalhadas pelas fases, uma com o rosto do Gênio e outra com o do Abu.
 
-O jogo chegou às lojas no fim de 1993 e virou um dos mais vendidos do Mega Drive, com vendas estimadas em milhões de cópias no mundo. Para muita gente, foi a prova de que o console da Sega também podia ter um jogo com a cara de "desenho animado jogável".
+Na trilha, Donald Griffin arranjou cinco temas do filme e compôs outros cinco, e Tommy Tallarico passou tudo para o chip de som do Mega Drive. As canções de Alan Menken estão lá: "Arabian Nights", "One Jump Ahead", "Friend Like Me", "Prince Ali", "A Whole New World". O timbre metálico do console muda a cara delas, mas dá para reconhecer cada uma nas primeiras notas.
 
----
+## O debate eterno: Mega Drive ou Super Nintendo?
 
-## 🕹️ Jogabilidade e Dinâmica
-Aladdin ataca com uma cimitarra e arremessa maçãs, além de usar o tecido da roupa para planar em quedas. A espada é a arma principal para quem está perto, e as maçãs, que são limitadas, servem para acertar inimigos à distância ou ativar mecanismos.
+No mesmo ano de 1993, a Capcom lançou um *Aladdin* completamente diferente para o Super Nintendo: outro desenho de fases, outra jogabilidade. Lá, Aladdin não tem espada: derrota inimigos pulando neles, usa as maçãs só para atordoar e se pendura em varais e saliências. São dois jogos distintos com o mesmo nome e o mesmo filme.
 
-Pelo caminho dá para coletar gemas, maçãs e corações, e encontrar fichas especiais. As fichas com o rosto do Gênio levam a uma roleta de prêmios ao final da fase, e as do macaquinho Abu abrem uma fase bônus em que ele precisa pegar objetos que caem do céu. As gemas também têm uso: um vendedor ambulante aparece em alguns pontos e troca as gemas por vidas extras e continues.
-
-Há fases de perseguição no tapete mágico e momentos de fuga em alta velocidade, como a saída da Caverna das Maravilhas em meio à lava. O ritmo alterna bem entre exploração e correria, e quase toda fase tem um momento que lembra uma cena do filme.
+O do Mega Drive ganha em espetáculo, com a animação da Disney e a espada. O do Super Nintendo costuma ser defendido pelo desenho das fases e pelo controle nos pulos. Quem quer o jogo com mais cara de filme fica com o da Virgin.
 
 ![Gameplay de Aladdin](/images/posts/aladdin-mega-drive-gameplay-01.jpg)
 
----
+## Onde o tapete tropeça
 
-## 🧞 As fases que todo mundo lembra
-- **Mercado de Agrabah:** a primeira fase apresenta os guardas, os moradores que jogam vasos das janelas e as cordas para escalar. É ótima para aprender os controles.
-- **Caverna das Maravilhas:** cheia de tesouros proibidos, termina numa fuga desesperada no tapete mágico, com as paredes desabando.
-- **Dentro da lâmpada:** a fase mais maluca do jogo, com cenários coloridos e cheios de referências ao Gênio e às transformações dele no filme.
-- **Palácio e Jafar:** a luta final acontece em duas partes, com Jafar como feiticeiro e depois transformado em cobra gigante, como no filme.
+O jogo é curto. Quem conhece o caminho termina numa tarde, e as fases, embora bonitas, nem sempre aproveitam o tamanho que parecem ter: há trechos em que a exploração é mais aparente que real, com becos que só guardam uma gema. Alguns pulos exigem precisão em plataformas que o cenário exuberante disfarça um pouco, e a detecção de dano da espada às vezes pede que você chegue mais perto do guarda do que gostaria. A fuga no tapete, empolgante na primeira vez, vira decoreba nas seguintes, porque os obstáculos surgem sempre nos mesmos lugares.
 
----
+## O que veio depois
 
-## 🎮 Análise e Veredito Crítico
-> "Aladdin no Mega Drive é animação da Disney com controle na mão, e envelheceu muito bem."
+Parte da equipe da Virgin, com o programador David Perry à frente, fundou logo depois a Shiny Entertainment. O gosto por animação exagerada foi junto e apareceu no ano seguinte em [Earthworm Jim](/post/earthworm-jim-mega-drive/).
 
-As animações são o grande espetáculo: os personagens têm movimentos cheios de personalidade, e o Gênio rouba a cena sempre que aparece. A trilha adapta as músicas de Alan Menken com o som característico do Mega Drive, e canções como "Friend Like Me" e "Prince Ali" ficam reconhecíveis logo nas primeiras notas.
+Dá para jogar hoje na coletânea *Disney Classic Games*, de 2019, que traz o original do Mega Drive e uma versão "Final Cut" com ajustes. A edição ampliada de 2021 incluiu também o *Aladdin* do Super Nintendo, então os dois rivais agora cabem no mesmo menu.
 
-É curto e pode ser terminado em uma tarde, e alguns pulos exigem precisão em plataformas pouco visíveis, já que nem sempre fica claro o que é cenário e o que é chão.
-
-Mesmo assim, é um dos jogos licenciados mais caprichados da era 16 bits. Os controles respondem bem, a dificuldade é justa e a sensação de estar dentro do filme é algo que poucos jogos da época conseguiram.
-
----
-
-## 🔁 Onde jogar hoje
-Em 2019, a coletânea *Disney Classic Games: Aladdin and The Lion King* relançou o jogo para consoles atuais e PC. Ela traz a versão de Mega Drive, uma versão "Final Cut" com ajustes de câmera e de dificuldade, outras versões do jogo, além de material de bastidores com desenhos e entrevistas.
-
----
-
-## 💡 Curiosidades de Locadora & Bastidores
-- A versão de Super Nintendo foi feita pela Capcom e é um jogo completamente diferente, com Aladdin pulando nos inimigos em vez de usar espada.
-- Desde então os fãs discutem qual das duas versões é melhor, uma das rivalidades mais divertidas da era Sega x Nintendo.
-- A coletânea de 2019 não inclui a versão de Super Nintendo, que foi produzida pela Capcom.
-- Parte da equipe da Virgin seguiu fazendo jogos de plataforma com animação caprichada, como Earthworm Jim, lançado em 1994 pela Shiny Entertainment, de David Perry.
-
----
-
-## 💬 E você, jogou esse clássico?
-Você chegou a alugar essa fita no final de semana ou zerou só anos depois nos emuladores? Deixe sua lembrança nos comentários!
+E você, ficou com o da espada ou com o do Super Nintendo?
 
 *Imagens: ScreenScraper.fr. Todos os jogos e marcas pertencem aos seus respectivos donos.*

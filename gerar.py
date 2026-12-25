@@ -170,31 +170,32 @@ def categoria_por_tags(tags):
 
 def carregar_agenda_expandidas():
     """conteudo/expandidas/agenda.json: {"slug": "AAAA-MM-DD"}. Ao meio-dia (Brasília) da data, conteudo/expandidas/<slug>.md
-    substitui conteudo/posts/<slug>.md no build. Chaves que começam com "_" são comentários."""
+    substitui conteudo/posts/<slug>.md no build. Posts importados do Wix (.json) trocam por conteudo/expandidas/<slug>.json.
+    Chaves que começam com "_" são comentários."""
     pasta = os.path.join(AQUI, 'conteudo', 'expandidas')
     arq = os.path.join(pasta, 'agenda.json')
     bruta = json.load(open(arq, encoding='utf8')) if os.path.exists(arq) else {}
     agenda = {}
     for slug, data in bruta.items():
         if slug.startswith('_'): continue
-        if not os.path.exists(os.path.join(pasta, slug + '.md')):
-            print(f'aviso: agenda das expandidas cita {slug}, mas não existe conteudo/expandidas/{slug}.md'); continue
-        if not os.path.exists(os.path.join(AQUI, 'conteudo', 'posts', slug + '.md')):
-            print(f'aviso: expandida {slug} não tem versão curta em conteudo/posts/{slug}.md com o mesmo nome, então nunca entra no ar'); continue
+        ext = '.json' if os.path.exists(os.path.join(AQUI, 'conteudo', 'posts', slug + '.json')) else '.md'
+        if not os.path.exists(os.path.join(pasta, slug + ext)):
+            print(f'aviso: agenda das expandidas cita {slug}, mas não existe conteudo/expandidas/{slug}{ext}'); continue
+        if not os.path.exists(os.path.join(AQUI, 'conteudo', 'posts', slug + ext)):
+            print(f'aviso: expandida {slug} não tem versão curta em conteudo/posts/{slug}{ext} com o mesmo nome, então nunca entra no ar'); continue
         try:
             date.fromisoformat(str(data)[:10])
         except ValueError:
             print(f'aviso: data inválida para a expandida {slug} ({data!r}); continua no ar a versão curta'); continue
         agenda[slug] = str(data)[:10]
-    for f in sorted(glob.glob(os.path.join(pasta, '*.md'))):
-        slug = os.path.basename(f)[:-3]
-        if slug not in bruta:
-            print(f'aviso: conteudo/expandidas/{slug}.md não está em agenda.json, fica fora do ar')
+    for f in sorted(glob.glob(os.path.join(pasta, '*.md')) + glob.glob(os.path.join(pasta, '*.json'))):
+        slug, ext = os.path.splitext(os.path.basename(f))
+        if slug != 'agenda' and slug not in bruta:
+            print(f'aviso: conteudo/expandidas/{slug}{ext} não está em agenda.json, fica fora do ar')
     return agenda
 
-def carregar_md():
+def carregar_md(agenda_exp):
     posts = []
-    agenda_exp = carregar_agenda_expandidas()
     for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.md')):
         slug_f = os.path.basename(f)[:-3]
         meta, corpo = _frontmatter(open(f, encoding='utf8').read())
@@ -327,10 +328,27 @@ def vincular_detonado_dkc(posts):
         artigo['atualizado'] = max(artigo.get('atualizado', artigo['data']), guia['data'])
 
 
+def carregar_json(agenda_exp):
+    """Posts importados do Wix. Com a data da agenda vencida, texto e resumo vêm de conteudo/expandidas/<slug>.json; o resto fica igual."""
+    posts = []
+    for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.json')):
+        p = json.load(open(f, encoding='utf8'))
+        nome = os.path.basename(f)[:-5]
+        if nome in agenda_exp:
+            if ja_publicado({'data': agenda_exp[nome]}):
+                exp = json.load(open(os.path.join(AQUI, 'conteudo', 'expandidas', nome + '.json'), encoding='utf8'))
+                p['html'], p['resumo'] = exp['html'], exp['resumo']
+                print('expandida no ar', agenda_exp[nome], nome)
+            else:
+                print('expandida agendada', agenda_exp[nome], nome)
+        posts.append(p)
+    return posts
+
 def carregar():
-    posts = [json.load(open(f, encoding='utf8')) for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.json'))]
+    agenda_exp = carregar_agenda_expandidas()
+    posts = carregar_json(agenda_exp)
     posts = [p for p in posts if not p['slug'].startswith('bem-vindo')]
-    posts += carregar_dicas() + carregar_md()
+    posts += carregar_dicas() + carregar_md(agenda_exp)
     agendados = sorted((p['data'], p['titulo']) for p in posts if not ja_publicado(p))
     for d, t in agendados: print('agendado', d, t)
     posts = [p for p in posts if ja_publicado(p)]

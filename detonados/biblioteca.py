@@ -14,6 +14,9 @@ def hub(local=False, publicados=(), smw=None):
         sections+=f"""<div class="shelf"><h4>Mega Drive</h4><div class="game" data-url="{url}" data-key="uc.s3k.v1"><img src="/img/dicas/sonic-3-knuckles/abertura.jpg" alt="Super Sonic e Tails"><div><small>Mega Drive • 1994</small><h2>Sonic 3 &amp; Knuckles</h2><span>14 zonas</span><progress max="14" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#finais">Checklist</a></div></div></div>"""
         url='/post/detonado-sonic-cd-sega-cd/'
         sections+=f"""<div class="shelf"><h4>Sega CD</h4><div class="game" data-url="{url}" data-key="ouc.soniccd.v1"><img src="/img/dicas/sonic-cd/titulo.png" alt="Sonic CD"><div><small>Sega CD • 1993</small><h2>Sonic CD</h2><span>21 atos</span><progress max="21" value="0"></progress><a class="action" href="{url}#ficha">Começar ▶</a> <a href="{url}#fim">Checklist</a></div></div></div>"""
+        if 'detonado-pokemon-firered-leafgreen' in publicados:
+            url='/post/detonado-pokemon-firered-leafgreen/'
+            sections+=f"""<div class="shelf"><h4>Game Boy Advance</h4><div class="game" data-url="{url}" data-key="ouc.frlg.1"><img src="/img/dicas/pokemon-frlg/capa6.png" alt="Charizard"><div><small>GBA • 2004</small><h2>Pokémon FireRed e LeafGreen</h2><span>40 etapas</span><progress max="40" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#dex">Pokédex</a></div></div></div>"""
         if 'detonado-resident-evil-2-ps1' in publicados:
             url='/post/detonado-resident-evil-2-ps1/'
             sections+=f"""<div class="shelf"><h4>PlayStation</h4><div class="game" data-url="{url}" data-key="ouc.re2.ps1.v1"><img src="/img/dicas/resident-evil-2/steam0.jpg" alt="Resident Evil 2"><div><small>PS1 • 1998</small><h2>Resident Evil 2</h2><span>4 campanhas</span><progress max="30" value="0"></progress><a class="action" href="{url}#campanha">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a></div></div></div>"""
@@ -45,6 +48,12 @@ function showLibrary(){
   let max=card.querySelector('progress').max
   let ids=[]
   try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
+  const frlg=card.dataset.key==='ouc.frlg.1'
+  const leaf=frlg&&ids.v==='L'
+  if(frlg){
+   const marks=ids[leaf?'L':'F']?.done
+   ids=Array.isArray(marks)?marks.filter(x=>/^s[0-9]+$/.test(x)).map(x=>'c'+x.slice(1)):[]
+  }
   const re2=card.dataset.key==='ouc.re2.ps1.v1'
   let route,steps
   if(re2){
@@ -100,6 +109,10 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
+  if(frlg){
+   card.querySelector('span').textContent=(leaf?'LeafGreen':'FireRed')+' • '+n+' de '+max+' etapas'
+   a.href=card.dataset.url+(!next?'#fim':n?'#s'+next:'#start')
+  }
   if(re2){
    const name=(route[0]==='L'?'Leon ':'Claire ')+route[1]
    card.querySelector('span').textContent=name+' • '+n+' de '+max+' etapas'

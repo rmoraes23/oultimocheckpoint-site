@@ -23,6 +23,9 @@ def hub(local=False, publicados=(), smw=None):
             gba+=f"""<div class="game" data-url="{url}" data-key="ouc.emerald.1"><img src="/img/dicas/pokemon-emerald/capa384.png" alt="Rayquaza"><div><small>GBA • 2004</small><h2>Pokémon Emerald</h2><span>43 etapas</span><progress max="43" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#dex">Pokédex</a> <a href="{url}#front">Battle Frontier</a></div></div>"""
         if gba:
             sections+=f'<div class="shelf"><h4>Game Boy Advance</h4>{gba}</div>'
+        if 'detonado-pokemon-crystal' in publicados:
+            url='/post/detonado-pokemon-crystal/'
+            sections+=f"""<div class="shelf"><h4>Game Boy Color</h4><div class="game" data-url="{url}" data-key="ouc.crystal.1"><img src="/img/dicas/pokemon-crystal/capa245.png" alt="Suicune"><div><small>GBC • 2000</small><h2>Pokémon Crystal</h2><span>53 etapas</span><progress max="53" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#dex">Pokédex</a> <a href="{url}#plano">Red</a></div></div></div>"""
         if 'detonado-resident-evil-2-ps1' in publicados:
             url='/post/detonado-resident-evil-2-ps1/'
             sections+=f"""<div class="shelf"><h4>PlayStation</h4><div class="game" data-url="{url}" data-key="ouc.re2.ps1.v1"><img src="/img/dicas/resident-evil-2/steam0.jpg" alt="Resident Evil 2"><div><small>PS1 • 1998</small><h2>Resident Evil 2</h2><span>4 campanhas</span><progress max="30" value="0"></progress><a class="action" href="{url}#campanha">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a></div></div></div>"""
@@ -55,10 +58,10 @@ function showLibrary(){
   let ids=[]
   try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
   const frlg=card.dataset.key==='ouc.frlg.1'
-  const emerald=card.dataset.key==='ouc.emerald.1'
+  const singleGame=['ouc.emerald.1','ouc.crystal.1'].includes(card.dataset.key)
   const leaf=frlg&&ids.v==='L'
-  if(frlg||emerald){
-   const marks=emerald?ids.done:ids[leaf?'L':'F']?.done
+  if(frlg||singleGame){
+   const marks=singleGame?ids.done:ids[leaf?'L':'F']?.done
    ids=Array.isArray(marks)?marks.filter(x=>/^s[0-9]+$/.test(x)).map(x=>'c'+x.slice(1)):[]
   }
   const re2=card.dataset.key==='ouc.re2.ps1.v1'
@@ -116,8 +119,8 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
-  if(frlg||emerald){
-   const prefix=emerald?'':(leaf?'LeafGreen':'FireRed')+' • '
+  if(frlg||singleGame){
+   const prefix=singleGame?'':(leaf?'LeafGreen':'FireRed')+' • '
    card.querySelector('span').textContent=prefix+n+' de '+max+' etapas'
    a.href=card.dataset.url+(!next?'#fim':n?'#s'+next:'#start')
   }

@@ -764,6 +764,7 @@ def pagina_post(p, posts):
         'detonado-donkey-kong-country-snes': 'donkey-kong-country.html',
         'detonado-pokemon-firered-leafgreen': 'pokemon-frlg.html',
         'detonado-pokemon-emerald': 'pokemon-emerald.html',
+        'detonado-pokemon-crystal': 'pokemon-crystal.html',
         'detonado-resident-evil-2-ps1': 'resident-evil-2.html',
         'detonado-sonic-mania': 'sonic-mania.html',
         'detonado-sonic-cd-sega-cd': 'sonic-cd.html',

@@ -2,7 +2,6 @@
 Conteudo:
   conteudo/posts/*.json   posts (importados do Wix ou novos)
   ../posts/dica-*.txt     posts de Dicas (TITULO:/TEXTO:)
-  ../wallpapers/*.jpg     galeria de wallpapers
 Uso: python gerar.py"""
 import json, os, re, glob, shutil, html, unicodedata
 from datetime import date
@@ -30,7 +29,7 @@ CATEGORIAS = {
 CANAL_ID = 'UCprtQO7hmIF7GStn6zCsXgA'
 MENU = [('Início', '/'), ('Vídeos', '/videos/'), ('Calendário gamer', '/calendario-gamer/'), ('Quiz', '/quiz/'), ('Ranking', '/melhores/'), ('Consoles', '/consoles/'), ('Séries', '/franquias/'), ('Review', '/categoria/review/'), ('Dicas', '/categoria/dicas/'),
         ('Cartucho Esquecido', '/categoria/cartucho-esquecido/'), ('Histórias', '/categoria/historias/'),
-        ('Listas', '/categoria/listas/'), ('Wallpapers', '/wallpapers/')]
+        ('Listas', '/categoria/listas/')]
 
 def esc(s): return html.escape(s, quote=True)
 
@@ -344,7 +343,7 @@ def pagina(titulo, corpo, desc='', ativo='/', og_img='/img/quarto.jpg', caminho=
 <main class="wrap">{corpo}</main>
 <footer><div class="wrap rod"><div><div class="logo"><img src="/img/selo.png" alt=""><span><small>O ÚLTIMO</small>CHECKPOINT</span></div>
 <p>Salve o seu jogo e até a próxima viagem no tempo.</p></div>
-<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/wallpapers/">Wallpapers</a><a href="/franquias/">Séries</a><a href="/revista/">Revista</a><a href="/sobre/">Sobre</a><a href="/como-avaliamos/">Como avaliamos</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
+<div class="links"><a href="{YOUTUBE}" target="_blank" rel="noopener">YouTube</a><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a><a href="{AFILIADO}" target="_blank" rel="sponsored noopener">Jogos com desconto</a><a href="/rss.xml">RSS</a><a href="/franquias/">Séries</a><a href="/revista/">Revista</a><a href="/sobre/">Sobre</a><a href="/como-avaliamos/">Como avaliamos</a><a href="/contato/">Contato</a><a href="/politica-de-privacidade/">Privacidade</a></div>
 <p class="legal">Todos os jogos e marcas citados pertencem aos seus respectivos donos. © {date.today().year} O Último Checkpoint.</p></div></footer>
 {CONSENTIMENTO}</body></html>'''
 
@@ -511,7 +510,7 @@ def home(posts):
              + '</div>' + lateral(posts) + '</section>' + bloco_revista_home()
              + secao('DICAS', por('dicas'), '/categoria/dicas/')
              + secao('CARTUCHO ESQUECIDO', por('cartucho-esquecido'), '/categoria/cartucho-esquecido/')
-             + bloco_quiz_home() + bloco_instagram(posts) + bloco_wallpapers_home() + bloco_afiliado() + bloco_youtube())
+             + bloco_quiz_home() + bloco_instagram(posts) + bloco_afiliado() + bloco_youtube())
     return pagina('', corpo, extra_head=LD_SITE)
 
 def revista_dados():
@@ -526,11 +525,6 @@ def bloco_revista_home():
 <p>A revista do canal, no estilo das revistas de videogame dos anos 90: {esc(ed['resumo_home'])} {ed['paginas']} páginas, grátis em PDF.{extra}</p>
 <a class="btn cheio ler" href="/revista/{esc(ed['pdf'])}" download>BAIXAR PDF</a> <a class="btn ler" href="/revista/">VER A REVISTA</a></div>
 <a href="/revista/"><img src="/revista/{esc(ed['capa'])}" alt="Capa da revista Checkpoint Nº {n}" loading="lazy"></a></section>'''
-
-def bloco_wallpapers_home():
-    return '''<section class="sec wpp"><div><h2>Wallpapers <em>retrô</em></h2>
-<p>Leve o quarto do canal para a tela do seu PC ou celular.</p><a class="btn cheio ler" href="/wallpapers/">BAIXAR</a></div>
-<img src="/wallpapers/quarto-retro-celular-1080x1920.jpg" alt="" loading="lazy"></section>'''
 
 def pagina_categoria(cat, posts):
     nome, desc = CATEGORIAS[cat]
@@ -745,15 +739,6 @@ def pagina_post(p, posts):
     og = gerar_og(p)
     return pagina(p['titulo'], corpo, p['resumo'][:155], f'/categoria/{p["categoria"]}/', og, f'/post/{p["slug"]}/', ld_post(p, og), 'article')
 
-def pagina_wallpapers():
-    itens = []
-    for f in sorted(glob.glob(os.path.join(AQUI, 'wallpapers', '*.jpg'))):
-        n = os.path.basename(f); w, h = Image.open(f).size
-        tipo = 'CELULAR' if h > w else 'PC'
-        itens.append(f'<div class="wp {"v" if h > w else "h"}"><img src="/wallpapers/{n}" alt="" loading="lazy"><div><span class="tag">{tipo} · {w}×{h}</span><a class="btn cheio" href="/wallpapers/{n}" download>BAIXAR</a></div></div>')
-    corpo = f'<section class="sec"><div class="topo-cat"><h1>Wallpapers</h1><p>Artes do canal para usar no PC e no celular. Uso pessoal liberado.</p></div><div class="galeria">{"".join(itens)}</div></section>'
-    return pagina('Wallpapers', corpo, 'Wallpapers retrô grátis do canal O Último Checkpoint para PC e celular.', '/wallpapers/', caminho='/wallpapers/')
-
 def botoes_compra(imp):
     """Botões da versão impressa; link vazio no revista.json = botão escondido."""
     lojas = [('uiclap', 'COMPRAR NA UICLAP'), ('clube_de_autores', 'COMPRAR NO CLUBE DE AUTORES')]
@@ -800,7 +785,6 @@ def pagina_links(posts):
     botoes += f'<a class="lk destaque" href="/post/{ult["slug"]}/"><span class="ic">★</span><span><b>Novo no blog</b><small>{esc(ult["titulo"][:60])}</small></span></a>'
     botoes += '<a class="lk" href="/"><span class="ic">⌂</span><span><b>Blog do canal</b><small>Reviews, dicas e histórias</small></span></a>'
     botoes += f'<a class="lk" href="{AFILIADO}" target="_blank" rel="sponsored noopener"><span class="ic">%</span><span><b>Jogos com desconto</b><small>Instant Gaming (link de afiliado)</small></span></a>'
-    botoes += '<a class="lk" href="/wallpapers/"><span class="ic">▣</span><span><b>Wallpapers grátis</b><small>Para PC e celular</small></span></a>'
     css = CSS + """
 body.links{background:var(--bg) url(/img/quarto.jpg) center/cover fixed}
 .lkwrap{max-width:460px;margin:0 auto;padding:44px 18px;min-height:100vh;background:rgba(14,13,18,.86)}
@@ -1142,7 +1126,7 @@ def rss(posts):
     return f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>O Último Checkpoint</title><link>{SITE}</link><description>Jogos retrô, reviews e dicas</description>{itens}</channel></rss>'
 
 def sitemap(posts):
-    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/como-avaliamos/', '/contato/', '/politica-de-privacidade/', '/wallpapers/', '/revista/', '/videos/', '/consoles/', '/franquias/'] + [f'/franquia/{s}/' for s in SERIES_ATIVAS] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
+    urls = ['/', '/melhores/', '/calendario-gamer/', '/quiz/', '/sobre/', '/como-avaliamos/', '/contato/', '/politica-de-privacidade/', '/revista/', '/videos/', '/consoles/', '/franquias/'] + [f'/franquia/{s}/' for s in SERIES_ATIVAS] + [f'/console/{slugify(n)}/' for n in consoles(posts)] + [f'/categoria/{c}/' for c in CATEGORIAS] + [f'/post/{p["slug"]}/' for p in posts]
     if ATLAS: urls.append('/detonados/')
     return '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{u}</loc></url>' for u in urls) + '</urlset>'
 
@@ -1182,7 +1166,6 @@ def main():
     posts = carregar()  # antes de copiar: gera as capas das dicas em static/
     if os.path.exists(SAIDA): shutil.rmtree(SAIDA)
     shutil.copytree(os.path.join(AQUI, 'static'), SAIDA)
-    shutil.copytree(os.path.join(AQUI, 'wallpapers'), os.path.join(SAIDA, 'wallpapers'))
     videos = carregar_videos()
     TOTAL_POSTS[0] = len(posts)
     escrever('/', home(posts))
@@ -1196,7 +1179,6 @@ def main():
     escrever('/franquias/', pagina_franquias())
     for s, (f, l) in SERIES_ATIVAS.items(): escrever(f'/franquia/{s}/', pagina_franquia(f, l))
     escrever('/aleatorio/', pagina_aleatorio(posts))
-    escrever('/wallpapers/', pagina_wallpapers())
     escrever('/revista/', pagina_revista())
     escrever('/links/', pagina_links(posts))
     ids = {v['id'] for v in videos}
@@ -1218,6 +1200,7 @@ def main():
         if p.get('origem'):
             antigo = p['origem'].replace(SITE, '').replace('https://www.oultimocheckpoint.com.br', '')
             red.append(f'{antigo} /post/{p["slug"]}/ 301')
+    red += ['/wallpapers / 301', '/wallpapers/* / 301']  # página de wallpapers removida em 25/12/2026
     # links curtos /r/<nome> (QR codes da revista Checkpoint): trocar o destino aqui sem reimprimir
     curtos = os.path.join(AQUI, 'conteudo', 'links-curtos.json')
     if os.path.exists(curtos):

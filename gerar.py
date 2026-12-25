@@ -699,6 +699,7 @@ def barra_filtro(lista):
 
 def pagina_post(p, posts):
     guia_interativo = {
+        'detonado-sonic-mania': 'sonic-mania.html',
         'detonado-sonic-cd-sega-cd': 'sonic-cd.html',
         'detonado-sonic-3-e-knuckles-mega-drive': 'sonic-3-knuckles.html',
         'sonic-1-no-mega-drive-codigos-esmeraldas-e-final-verdadeiro': 'sonic-1.html',
@@ -712,6 +713,9 @@ def pagina_post(p, posts):
         meta = (f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
                 f'<meta property="og:title" content="{esc(p["titulo"])}"><meta property="og:type" content="article">'
                 f'<meta property="og:image" content="{SITE}{p["capa"]}"><meta property="og:description" content="{esc(p["resumo"])}">')
+        publicados = {post['slug'] for post in posts}
+        guia = re.sub(r'<!-- se publicado ([\w-]+) -->(.*?)<!-- fim publicado -->',
+                      lambda m: m[2] if m[1] in publicados else '', guia, flags=re.S)
         return guia.replace('<!-- META -->', meta + ld_post(p, p['capa']))
     if ATLAS and p['slug'] in biblioteca.games:
         return biblioteca.render(p['slug'],SITE)
@@ -1185,7 +1189,7 @@ def main():
     if ATLAS:
         from pathlib import Path
         biblioteca.assets(Path(SAIDA) / 'detonados')
-        escrever('/detonados/', biblioteca.central(SITE))
+        escrever('/detonados/', biblioteca.central(SITE, {post['slug'] for post in posts}))
     for c in CATEGORIAS: escrever(f'/categoria/{c}/', pagina_categoria(c, posts))
     montar_series(posts)
     for p in posts: escrever(f'/post/{p["slug"]}/', pagina_post(p, posts))

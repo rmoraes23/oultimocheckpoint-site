@@ -899,7 +899,7 @@ REDES = [
 
 def pagina_links(posts):
     ult = next((p for p in posts if p['categoria'] != 'dicas'), posts[0])
-    botoes = f'<a class="lk destaque" href="/post/{ult["slug"]}/"><span class="ic">★</span><span><b>Novo no blog</b><small>{esc(ult["titulo"][:60])}</small></span></a>'
+    botoes = f'<a class="lk destaque" href="/post/{ult["slug"]}/"><span class="ic">★</span><span><b>Novo no blog</b><small>{esc(ult["titulo"])}</small></span></a>'
     botoes += '<a class="lk" href="/"><span class="ic">⌂</span><span><b>Blog do canal</b><small>Reviews, dicas e histórias</small></span></a>'
     botoes += ''.join(f'<a class="lk" href="{u}" target="_blank" rel="noopener"><span class="ic">{i}</span><span><b>{n}</b><small>{d}</small></span></a>' for i, n, d, u in REDES)
     botoes += f'<a class="lk" href="{AFILIADO}" target="_blank" rel="sponsored noopener"><span class="ic">%</span><span><b>Jogos com desconto</b><small>Instant Gaming (link de afiliado)</small></span></a>'

@@ -40,6 +40,9 @@ def hub(local=False, publicados=(), smw=None):
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
+        if console == 'Super Nintendo' and 'detonado-donkey-kong-country-2-snes' in publicados:
+            url='/post/detonado-donkey-kong-country-2-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.dkc2.snes.1"><img src="/images/posts/donkey-kong-country-2-snes-titulo-screen.jpg" alt="Donkey Kong Country 2"><div><small>Super Nintendo • 1995</small><h2>Donkey Kong Country 2</h2><span>39 fases</span><progress max="39" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#audit">102%</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-super-metroid-snes' in publicados:
             url='/post/detonado-super-metroid-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.supermetroid.1"><img src="/images/posts/super-metroid-snes-titulo-screen.jpg" alt="Super Metroid"><div><small>Super Nintendo • 1994</small><h2>Super Metroid</h2><span>48 etapas</span><progress max="48" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#fim">100%</a></div></div>"""
@@ -83,6 +86,8 @@ function showLibrary(){
    const checked=new Set(Array.isArray(ids.done?.[route])?ids.done[route]:[])
    ids=steps.map((id,i)=>checked.has('etapa'+id)?'c'+(i+1):'')
   }
+  const dkc2=card.dataset.key==='ouc.dkc2.snes.1'
+  if(dkc2)ids=Array.isArray(ids.done)?ids.done.filter(k=>/^f[0-9]+$/.test(k)).map(k=>'c'+k.slice(1)):[]
   const dkc=card.dataset.key==='ouc.dkc.snes.v1'
   // 33 fases, 67 salas e K. Rool. Os seis chefes regionais ficam fora da porcentagem.
   if(dkc)ids=Array.isArray(ids.marks)?ids.marks.slice(0,101).map((done,i)=>done?'c'+(i+1):''):[]
@@ -114,6 +119,10 @@ function showLibrary(){
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
+  if(dkc2){
+   a.href=card.dataset.url+(!next?'#audit':n?'#f'+next:'#start')
+   card.querySelector('span').textContent=n+' de '+max+' fases'
+  }
   if(sonic)a.href=card.dataset.url+(next?'#rota':'#finais')
   if(cd){
    a.href=card.dataset.url+(next?'#ficha':'#fim')

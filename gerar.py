@@ -305,6 +305,21 @@ def atualizar_guia_smw(posts):
             p['atualizado'] = agenda['data']
 
 
+def vincular_detonado_dkc2(posts):
+    por_slug = {p['slug']: p for p in posts}
+    guia = por_slug.get('detonado-donkey-kong-country-2-snes')
+    if guia:
+        url = f'/post/{guia["slug"]}/'
+        inserir_links_de_guia(por_slug, guia, {
+            'donkey-kong-country-2-snes': (
+                'Cada fase ainda esconde uma moeda DK',
+                f'Faltou uma moeda DK? Abra os <a href="{url}#mapa">mapas de Donkey Kong Country 2</a> e marque as fases que já completou para descobrir onde procurar.'),
+            'donkey-kong-country-2-a-historia-completa': (
+                'DK estava preso no',
+                f'Quer enfrentar K. Rool de novo e ver o outro final? Veja <a href="{url}#portas">como abrir as cinco entradas do Lost World em Donkey Kong Country 2</a>.'),
+        })
+
+
 def vincular_detonado_metroid(posts):
     por_slug = {p['slug']: p for p in posts}
     guia = por_slug.get('detonado-super-metroid-snes')
@@ -379,6 +394,7 @@ def carregar():
     atualizar_guia_smw(posts)
     vincular_detonado_dkc(posts)
     vincular_detonado_metroid(posts)
+    vincular_detonado_dkc2(posts)
     for p in posts:
         p['resumo'] = re.sub(r'[*️]+', '', p.get('resumo', '')).strip()
         if 'Ficha T' in p['resumo']:  # resumo do Wix começa pela ficha técnica: usa o 1º parágrafo do texto
@@ -788,6 +804,7 @@ def pagina_post(p, posts):
     guia_interativo = p.get('guia') or {
         'detonado-donkey-kong-country-snes': 'donkey-kong-country.html',
         'detonado-super-metroid-snes': 'super-metroid.html',
+        'detonado-donkey-kong-country-2-snes': 'donkey-kong-country-2.html',
         'detonado-pokemon-firered-leafgreen': 'pokemon-frlg.html',
         'detonado-pokemon-emerald': 'pokemon-emerald.html',
         'detonado-pokemon-crystal': 'pokemon-crystal.html',

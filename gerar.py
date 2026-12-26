@@ -766,6 +766,7 @@ def pagina_post(p, posts):
         'detonado-pokemon-emerald': 'pokemon-emerald.html',
         'detonado-pokemon-crystal': 'pokemon-crystal.html',
         'detonado-pokemon-yellow': 'pokemon-yellow.html',
+        'detonado-pokemon-platinum': 'pokemon-platinum.html',
         'detonado-resident-evil-2-ps1': 'resident-evil-2.html',
         'detonado-sonic-mania': 'sonic-mania.html',
         'detonado-sonic-cd-sega-cd': 'sonic-cd.html',

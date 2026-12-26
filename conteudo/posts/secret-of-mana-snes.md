@@ -1,6 +1,6 @@
 ---
 title: "Secret of Mana (Super Nintendo): o RPG de ação para jogar em três"
-date: "2027-01-09"
+date: "2027-01-19"
 console: "Super Nintendo"
 year: "1993"
 developer: "Square"

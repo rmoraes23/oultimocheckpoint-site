@@ -1,6 +1,6 @@
 ---
 title: "Metal Slug (Neo Geo): pixel art explosiva e fichas infinitas no fliperama"
-date: "2027-01-19"
+date: "2027-01-09"
 console: "Neo Geo"
 year: "1996"
 developer: "Nazca Corp / SNK"

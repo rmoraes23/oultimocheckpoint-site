@@ -899,9 +899,9 @@ REDES = [
 
 def pagina_links(posts):
     ult = next((p for p in posts if p['categoria'] != 'dicas'), posts[0])
-    botoes = ''.join(f'<a class="lk" href="{u}" target="_blank" rel="noopener"><span class="ic">{i}</span><span><b>{n}</b><small>{d}</small></span></a>' for i, n, d, u in REDES)
-    botoes += f'<a class="lk destaque" href="/post/{ult["slug"]}/"><span class="ic">★</span><span><b>Novo no blog</b><small>{esc(ult["titulo"][:60])}</small></span></a>'
+    botoes = f'<a class="lk destaque" href="/post/{ult["slug"]}/"><span class="ic">★</span><span><b>Novo no blog</b><small>{esc(ult["titulo"])}</small></span></a>'
     botoes += '<a class="lk" href="/"><span class="ic">⌂</span><span><b>Blog do canal</b><small>Reviews, dicas e histórias</small></span></a>'
+    botoes += ''.join(f'<a class="lk" href="{u}" target="_blank" rel="noopener"><span class="ic">{i}</span><span><b>{n}</b><small>{d}</small></span></a>' for i, n, d, u in REDES)
     botoes += f'<a class="lk" href="{AFILIADO}" target="_blank" rel="sponsored noopener"><span class="ic">%</span><span><b>Jogos com desconto</b><small>Instant Gaming (link de afiliado)</small></span></a>'
     css = CSS + """
 body.links{background:var(--bg) url(/img/quarto.jpg) center/cover fixed}
@@ -1320,11 +1320,13 @@ def main():
             antigo = p['origem'].replace(SITE, '').replace('https://www.oultimocheckpoint.com.br', '')
             red.append(f'{antigo} /post/{p["slug"]}/ 301')
     red += ['/wallpapers / 301', '/wallpapers/* / 301']  # página de wallpapers removida em 25/12/2026
-    # links curtos /r/<nome> (QR codes da revista Checkpoint): trocar o destino aqui sem reimprimir
+    # links curtos /r/<nome> (QR codes da revista Checkpoint e telas dos Shorts): trocar o destino aqui sem reimprimir
     curtos = os.path.join(AQUI, 'conteudo', 'links-curtos.json')
     if os.path.exists(curtos):
         for nome, destino in json.load(open(curtos, encoding='utf8')).items():
-            red.append(f'/r/{nome} {destino} 302')
+            m = re.match(r'/post/([^/?#]+)/', destino)
+            if m and m.group(1) not in {p['slug'] for p in posts}: continue  # post ainda não publicado: o atalho nasce junto com ele
+            red += [f'/r/{nome} {destino} 302', f'/r/{nome}/ {destino} 302']
     if ADSENSE: escrever('ads.txt', f'google.com, {ADSENSE.replace("ca-", "")}, DIRECT, f08c47fec0942fa0' + chr(10))
     escrever('_redirects', '\n'.join(red) + '\n')
     para_webp()

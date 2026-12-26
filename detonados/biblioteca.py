@@ -40,6 +40,9 @@ def hub(local=False, publicados=(), smw=None):
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
+        if console == 'Super Nintendo' and 'detonado-super-metroid-snes' in publicados:
+            url='/post/detonado-super-metroid-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.supermetroid.1"><img src="/images/posts/super-metroid-snes-titulo-screen.jpg" alt="Super Metroid"><div><small>Super Nintendo • 1994</small><h2>Super Metroid</h2><span>48 etapas</span><progress max="48" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#fim">100%</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-donkey-kong-country-snes' in publicados:
             url='/post/detonado-donkey-kong-country-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.dkc.snes.v1"><img src="/images/posts/donkey-kong-country-snes-titulo-screen.jpg" alt="Donkey Kong Country"><div><small>Super Nintendo • 1994</small><h2>Donkey Kong Country</h2><span>101%</span><progress max="101" value="0"></progress><a class="action" href="{url}#mapa">Começar ▶</a> <a href="{url}#audit">Travei em 100%</a></div></div>"""
@@ -64,7 +67,7 @@ function showLibrary(){
   let ids=[]
   try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
   const frlg=card.dataset.key==='ouc.frlg.1'
-  const singleGame=['ouc.emerald.1','ouc.crystal.1','ouc.yellow.1','ouc.platinum.1'].includes(card.dataset.key)
+  const singleGame=['ouc.emerald.1','ouc.crystal.1','ouc.yellow.1','ouc.platinum.1','ouc.supermetroid.1'].includes(card.dataset.key)
   const leaf=frlg&&ids.v==='L'
   if(frlg||singleGame){
    const marks=singleGame?ids.done:ids[leaf?'L':'F']?.done

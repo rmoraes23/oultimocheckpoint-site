@@ -217,9 +217,12 @@ def carregar_md(agenda_exp):
         if isinstance(tags, str): tags = [tags]
         capa = meta.get('coverImage', '')
         htm = markdown(corpo)
+        if slug_f == 'como-ligar-super-nintendo-e-mega-drive-em-tv-4k-sem-lag':
+            htm = re.sub(r'(<a href="#[^"]+") target="_blank"', r'\1', htm)
         texto = [re.sub('<[^>]+>', '', x) for x in re.findall(r'<p>(.*?)</p>', htm)]
         posts.append({'titulo': titulo, 'slug': os.path.basename(f)[:-3], 'data': meta.get('date', date.today().isoformat()),
                       'hora_publicacao': meta.get('publishHour', HORA_PUBLICACAO),
+                      **({'atualizado': meta['updated']} if meta.get('updated') else {}),
                       'categoria': meta.get('category') or categoria_por_tags(tags), 'capa': capa,
                       'resumo': (meta.get('description') or next((x for x in texto if len(x) > 60), ''))[:220],
                       'console': meta.get('console', ''), 'youtube': meta.get('youtube', ''), 'origem': meta.get('origem', ''), 'nota': meta.get('rating', ''), 'ano': meta.get('year', ''), 'dev': meta.get('developer', ''), 'genero': meta.get('genre', ''), 'tags': tags, 'html': htm})
@@ -302,6 +305,23 @@ def atualizar_guia_smw(posts):
             p['atualizado'] = agenda['data']
 
 
+def vincular_detonado_metroid(posts):
+    por_slug = {p['slug']: p for p in posts}
+    guia = por_slug.get('detonado-super-metroid-snes')
+    if not guia:
+        return
+    url = f'/post/{guia["slug"]}/'
+    links = {
+        'super-metroid-snes': (
+            'O jogo quer que você se perca',
+            f'Faltou aquele último 1%? Abra o <a href="{url}#mapa">mapa interativo de Super Metroid</a> e marque os itens que você já pegou.'),
+        'super-metroid-a-historia-completa': (
+            'Cada um guardava uma estátua',
+            f'Travou em um dos quatro guardiões? O <a href="{url}#chefes">detonado de Super Metroid para SNES</a> mostra como vencer cada um e abrir o caminho para Tourian.'),
+    }
+    inserir_links_de_guia(por_slug, guia, links)
+
+
 def vincular_detonado_dkc(posts):
     por_slug = {p['slug']: p for p in posts}
     guia = por_slug.get('detonado-donkey-kong-country-snes')
@@ -316,6 +336,10 @@ def vincular_detonado_dkc(posts):
             'Minas, cipós, geleiras',
             f'Quer refazer a viagem da dupla até o navio? O <a href="{url}#ilha">detonado de Donkey Kong Country para SNES</a> mostra o caminho pelas 33 fases da ilha e como vencer cada chefe.'),
     }
+    inserir_links_de_guia(por_slug, guia, links)
+
+
+def inserir_links_de_guia(por_slug, guia, links):
     for slug, (trecho, link) in links.items():
         artigo = por_slug.get(slug)
         if not artigo:
@@ -354,6 +378,7 @@ def carregar():
     posts = [p for p in posts if ja_publicado(p)]
     atualizar_guia_smw(posts)
     vincular_detonado_dkc(posts)
+    vincular_detonado_metroid(posts)
     for p in posts:
         p['resumo'] = re.sub(r'[*️]+', '', p.get('resumo', '')).strip()
         if 'Ficha T' in p['resumo']:  # resumo do Wix começa pela ficha técnica: usa o 1º parágrafo do texto
@@ -762,6 +787,7 @@ def barra_filtro(lista):
 def pagina_post(p, posts):
     guia_interativo = p.get('guia') or {
         'detonado-donkey-kong-country-snes': 'donkey-kong-country.html',
+        'detonado-super-metroid-snes': 'super-metroid.html',
         'detonado-pokemon-firered-leafgreen': 'pokemon-frlg.html',
         'detonado-pokemon-emerald': 'pokemon-emerald.html',
         'detonado-pokemon-crystal': 'pokemon-crystal.html',

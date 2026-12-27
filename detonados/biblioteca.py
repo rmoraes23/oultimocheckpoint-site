@@ -32,9 +32,17 @@ def hub(local=False, publicados=(), smw=None):
         if 'detonado-pokemon-platinum' in publicados:
             url='/post/detonado-pokemon-platinum/'
             sections+=f"""<div class="shelf"><h4>Nintendo DS</h4><div class="game" data-url="{url}" data-key="ouc.platinum.1"><img src="/img/dicas/pokemon-platinum/capa.png" alt="Giratina"><div><small>DS • 2008</small><h2>Pokémon Platinum</h2><span>49 etapas</span><progress max="49" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#dex">Pokédex</a> <a href="{url}#puzzles">Mundo Distorcido</a></div></div></div>"""
+        ps1 = {'detonado-resident-evil-2-ps1', 'detonado-mega-man-x4-ps1'}.intersection(publicados)
+        if ps1:
+            sections+='<div class="shelf"><h4>PlayStation</h4>'
         if 'detonado-resident-evil-2-ps1' in publicados:
             url='/post/detonado-resident-evil-2-ps1/'
-            sections+=f"""<div class="shelf"><h4>PlayStation</h4><div class="game" data-url="{url}" data-key="ouc.re2.ps1.v1"><img src="/img/dicas/resident-evil-2/steam0.jpg" alt="Resident Evil 2"><div><small>PS1 • 1998</small><h2>Resident Evil 2</h2><span>4 campanhas</span><progress max="30" value="0"></progress><a class="action" href="{url}#campanha">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a></div></div></div>"""
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.re2.ps1.v1"><img src="/img/dicas/resident-evil-2/steam0.jpg" alt="Resident Evil 2"><div><small>PS1 • 1998</small><h2>Resident Evil 2</h2><span>4 campanhas</span><progress max="30" value="0"></progress><a class="action" href="{url}#campanha">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a></div></div>"""
+        if 'detonado-mega-man-x4-ps1' in publicados:
+            url='/post/detonado-mega-man-x4-ps1/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.mmx4.ps1.1"><img src="/images/posts/mega-man-x4-guia.jpg" alt="Mega Man X4"><div><small>PS1 • 1997</small><h2>Mega Man X4</h2><span>2 campanhas</span><progress max="72" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Chefes</a> <a href="{url}#codigos">Códigos</a></div></div>"""
+        if ps1:
+            sections+='</div>'
         if 'detonado-sonic-mania' in publicados:
             url='/post/detonado-sonic-mania/'
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
@@ -88,6 +96,10 @@ function showLibrary(){
   }catch{}
   const frlg=card.dataset.key==='ouc.frlg.1'
   const singleGame=['ouc.emerald.1','ouc.crystal.1','ouc.yellow.1','ouc.platinum.1','ouc.supermetroid.1'].includes(card.dataset.key)
+  const mmx4=card.dataset.key==='ouc.mmx4.ps1.1'
+  const x4Count=k=>Array.isArray(ids[k])?ids[k].length:0
+  const x4X=mmx4?x4Count('X'):0, x4Z=mmx4?x4Count('Z'):0
+  if(mmx4)ids=Array.from({length:x4X+x4Z},(_,i)=>'c'+(i+1))
   const mmx=['ouc.mmx.snes.1','ouc.mmx2.snes.1','ouc.mmx3.snes.1'].includes(card.dataset.key)
   if(mmx)ids=Array.isArray(ids.done)?ids.done.map((_,i)=>'c'+(i+1)):[]
   const leaf=frlg&&ids.v==='L'
@@ -160,6 +172,11 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
+  if(mmx4){
+   card.querySelector('span').textContent='X '+x4X+'/38 • Zero '+x4Z+'/34'
+   a.href=card.dataset.url+'#start'
+   a.textContent=n===72?'Revisar ▶':n?'Retomar ▶':'Começar ▶'
+  }
   if(frlg||singleGame){
    const prefix=singleGame?'':(leaf?'LeafGreen':'FireRed')+' • '
    card.querySelector('span').textContent=prefix+n+' de '+max+' etapas'

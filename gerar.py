@@ -311,6 +311,9 @@ def vincular_detonado_dkc3(posts):
     if guia:
         url = f'/post/{guia["slug"]}/'
         inserir_links_de_guia(por_slug, guia, {
+            'donkey-kong-country-3-snes': (
+                'ficam pra quem começar um arquivo novo',
+                f'Já começou a caçada? No <a href="{url}#mapa">detonado de Donkey Kong Country 3 com mapas interativos</a>, dá pra marcar as moedas DK, conferir os bônus que faltam e acompanhar os 15 pássaros-banana.'),
             'donkey-kong-country-3-a-historia-completa': (
                 'Quem libertasse todos os',
                 f'Faltou um filhote para libertar a Rainha? No <a href="{url}#aves">detonado de Donkey Kong Country 3</a>, você pode marcar os 15 pássaros-banana e conferir quais cavernas e trocas com os ursos ainda faltam.'),

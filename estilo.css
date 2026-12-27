@@ -347,3 +347,13 @@ section.hoje{display:flex;align-items:center;gap:14px;background:var(--card);bor
 .btn.sorteio{margin-right:8px;padding-left:12px;padding-right:12px}
 .comentarios{margin:30px 0}.comentarios h3{font-family:Anton;font-size:26px;text-transform:uppercase}.comentarios p{color:var(--sub);margin:4px 0 14px}
 @media(max-width:560px){.fr-item{grid-template-columns:44px 90px 1fr}.fr-item img{width:90px}.fr-item .nota{grid-column:3;justify-self:start}.fr-ano{font-size:18px}.fr-txt b{font-size:15px}}
+
+/* Análise DKC3 */
+.article-hero img.capa[src*="donkey-kong-country-3-snes-"],.post img[src*="donkey-kong-country-3-snes-"]{image-rendering:pixelated}
+.post figure img[src*="donkey-kong-country-3-snes-"]{width:100%;max-width:640px}
+@media(max-width:900px){
+  body:has(.ah-media .capa[src*="donkey-kong-country-3-snes-"]) .article-wrap{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+  .hero-overlay .ah-media:has(.capa[src*="donkey-kong-country-3-snes-"]) .ah-txt{position:relative;padding:16px;background:#171521}
+  .hero-overlay .ah-media:has(.capa[src*="donkey-kong-country-3-snes-"]) h1{font-size:clamp(23px,6.9vw,36px)}
+  .hero-overlay .ah-media .capa[src*="donkey-kong-country-3-snes-"]{height:auto;max-height:260px;aspect-ratio:16/9;object-position:center 45%}
+}

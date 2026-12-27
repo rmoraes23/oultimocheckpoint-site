@@ -43,6 +43,9 @@ def hub(local=False, publicados=(), smw=None):
         if console == 'Super Nintendo' and 'detonado-donkey-kong-country-2-snes' in publicados:
             url='/post/detonado-donkey-kong-country-2-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.dkc2.snes.1"><img src="/images/posts/donkey-kong-country-2-snes-titulo-screen.jpg" alt="Donkey Kong Country 2"><div><small>Super Nintendo • 1995</small><h2>Donkey Kong Country 2</h2><span>39 fases</span><progress max="39" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#audit">102%</a></div></div>"""
+        if console == 'Super Nintendo' and 'detonado-donkey-kong-country-3-snes' in publicados:
+            url='/post/detonado-donkey-kong-country-3-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.dkc3.snes.1."><img src="/images/donkey-kong-country-3-a-historia-completa.jpg" alt="Donkey Kong Country 3"><div><small>Super Nintendo • 1996</small><h2>Donkey Kong Country 3</h2><span>40 fases</span><progress max="40" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#codigo">105%</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-super-metroid-snes' in publicados:
             url='/post/detonado-super-metroid-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.supermetroid.1"><img src="/images/posts/super-metroid-snes-titulo-screen.jpg" alt="Super Metroid"><div><small>Super Nintendo • 1994</small><h2>Super Metroid</h2><span>48 etapas</span><progress max="48" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#fim">100%</a></div></div>"""
@@ -68,7 +71,12 @@ function showLibrary(){
  for(let card of document.querySelectorAll('.game')){
   let max=card.querySelector('progress').max
   let ids=[]
-  try{ids=JSON.parse(localStorage.getItem(card.dataset.key))||[]}catch{}
+  const dkc3=card.dataset.key==='ouc.dkc3.snes.1.'
+  let saveKey=card.dataset.key
+  try{
+   if(dkc3)saveKey+=localStorage.getItem(saveKey+'last')||'normal'
+   ids=JSON.parse(localStorage.getItem(saveKey))||[]
+  }catch{}
   const frlg=card.dataset.key==='ouc.frlg.1'
   const singleGame=['ouc.emerald.1','ouc.crystal.1','ouc.yellow.1','ouc.platinum.1','ouc.supermetroid.1'].includes(card.dataset.key)
   const leaf=frlg&&ids.v==='L'
@@ -87,7 +95,7 @@ function showLibrary(){
    ids=steps.map((id,i)=>checked.has('etapa'+id)?'c'+(i+1):'')
   }
   const dkc2=card.dataset.key==='ouc.dkc2.snes.1'
-  if(dkc2)ids=Array.isArray(ids.done)?ids.done.filter(k=>/^f[0-9]+$/.test(k)).map(k=>'c'+k.slice(1)):[]
+  if(dkc2||dkc3)ids=Array.isArray(ids.done)?ids.done.filter(k=>/^f[0-9]+$/.test(k)).map(k=>'c'+k.slice(1)):[]
   const dkc=card.dataset.key==='ouc.dkc.snes.v1'
   // 33 fases, 67 salas e K. Rool. Os seis chefes regionais ficam fora da porcentagem.
   if(dkc)ids=Array.isArray(ids.marks)?ids.marks.slice(0,101).map((done,i)=>done?'c'+(i+1):''):[]
@@ -119,7 +127,7 @@ function showLibrary(){
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
-  if(dkc2){
+  if(dkc2||dkc3){
    a.href=card.dataset.url+(!next?'#audit':n?'#f'+next:'#start')
    card.querySelector('span').textContent=n+' de '+max+' fases'
   }

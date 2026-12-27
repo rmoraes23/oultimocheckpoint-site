@@ -305,6 +305,18 @@ def atualizar_guia_smw(posts):
             p['atualizado'] = agenda['data']
 
 
+def vincular_detonado_dkc3(posts):
+    por_slug = {p['slug']: p for p in posts}
+    guia = por_slug.get('detonado-donkey-kong-country-3-snes')
+    if guia:
+        url = f'/post/{guia["slug"]}/'
+        inserir_links_de_guia(por_slug, guia, {
+            'donkey-kong-country-3-a-historia-completa': (
+                'Quem libertasse todos os',
+                f'Faltou um filhote para libertar a Rainha? No <a href="{url}#aves">detonado de Donkey Kong Country 3</a>, você pode marcar os 15 pássaros-banana e conferir quais cavernas e trocas com os ursos ainda faltam.'),
+        })
+
+
 def vincular_detonado_dkc2(posts):
     por_slug = {p['slug']: p for p in posts}
     guia = por_slug.get('detonado-donkey-kong-country-2-snes')
@@ -395,6 +407,7 @@ def carregar():
     vincular_detonado_dkc(posts)
     vincular_detonado_metroid(posts)
     vincular_detonado_dkc2(posts)
+    vincular_detonado_dkc3(posts)
     for p in posts:
         p['resumo'] = re.sub(r'[*️]+', '', p.get('resumo', '')).strip()
         if 'Ficha T' in p['resumo']:  # resumo do Wix começa pela ficha técnica: usa o 1º parágrafo do texto
@@ -805,6 +818,7 @@ def pagina_post(p, posts):
         'detonado-donkey-kong-country-snes': 'donkey-kong-country.html',
         'detonado-super-metroid-snes': 'super-metroid.html',
         'detonado-donkey-kong-country-2-snes': 'donkey-kong-country-2.html',
+        'detonado-donkey-kong-country-3-snes': 'donkey-kong-country-3.html',
         'detonado-pokemon-firered-leafgreen': 'pokemon-frlg.html',
         'detonado-pokemon-emerald': 'pokemon-emerald.html',
         'detonado-pokemon-crystal': 'pokemon-crystal.html',

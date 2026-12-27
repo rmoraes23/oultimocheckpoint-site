@@ -1,4 +1,5 @@
 ---
+updated: "2026-12-27"
 year: "1996"
 title: "Donkey Kong Country 3: a história completa do jogo"
 date: "2026-12-05"
@@ -90,6 +91,8 @@ Quem libertasse todos os **Banana Birds** via eles cantarem juntos para quebrar 
 ![O ovo](/images/historias/donkey-kong-country-3-a-historia-completa/14.jpg)
 
 No final verdadeiro, a Rainha persegue K. Rool e solta **uma casca de ovo gigante** em cima dele. Fim da trilogia.
+
+E como é voltar a jogar essa aventura hoje? Na [análise de Donkey Kong Country 3 para Super Nintendo](/post/donkey-kong-country-3-snes/), conto por que ainda prefiro o segundo jogo, mas escolheria o terceiro pra passar uma manhã explorando o mapa.
 
 ## Curiosidades
 

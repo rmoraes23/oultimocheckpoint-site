@@ -1,4 +1,5 @@
 ---
+updated: "2026-12-27"
 title: "Donkey Kong Country 2 (Super Nintendo): mais difícil, mais bonito e sem o Donkey"
 date: "2026-12-04"
 console: "Super Nintendo"
@@ -35,6 +36,8 @@ A aventura acontece no território inimigo, a Crocodile Isle, a ilha dos Kremlin
 Sem o peso do Donkey, a dupla Diddy e Dixie é mais leve — e o jogo foi desenhado em volta disso. Diddy continua o rápido, com a cambalhota que atravessa vãos. Dixie traz a novidade que muda tudo: ela gira o rabo de cavalo como uma hélice e **plana**, descendo devagar e permitindo corrigir a trajetória no ar. Um pulo errado que no primeiro jogo era morte, aqui vira um pouso feio e uma segunda chance. Em compensação, nenhum dos dois tem a força do Donkey: inimigos grandes precisam ser evitados ou atingidos com barril, não atropelados.
 
 A outra novidade é o arremesso de parceiro. Um Kong pode pegar o outro no colo e jogá-lo para cima ou para os lados, alcançando plataformas e segredos que nenhum pulo alcança. Isso transforma a dupla numa ferramenta: trocar de personagem deixa de ser só "quem está com vida" e vira decisão de fase — Diddy para correr, Dixie para planar, arremesso para subir. Quem joga em dupla, com dois controles, descobre que cooperar aqui é mais interessante que no primeiro jogo, justamente porque os dois se completam mais.
+
+Já no terceiro jogo, vale prestar atenção em quem está nos ombros de quem. Na [análise de Donkey Kong Country 3](/post/donkey-kong-country-3-snes/), mostro como a Dixie e o Kiddy usam esse mesmo arremesso pra alcançar uma plataforma ou abrir um buraco no chão.
 
 Os animais voltam com funções mais criativas: a aranha Squitter cospe teias que viram plataformas — você constrói o caminho sobre o abismo; a cobra Rattly pula altíssimo; o papagaio Squawks agora voa carregando os Kongs e cospe ovos nos inimigos. Há fases inteiras em que você **vira** o animal, sem Kong na tela. Rambi e Enguarde também retornam.
 

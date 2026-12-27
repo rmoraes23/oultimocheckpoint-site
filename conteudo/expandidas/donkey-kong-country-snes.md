@@ -1,4 +1,5 @@
 ---
+updated: "2026-12-27"
 title: "Donkey Kong Country (Super Nintendo): o jogo que parecia de outra geração"
 date: "2026-11-24"
 console: "Super Nintendo"
@@ -27,6 +28,8 @@ tags: ["Retro", "Super Nintendo", "Rare", "Locadora", "Análise"]
 Tem jogo que a gente lembra pelo que jogou. Donkey Kong Country, muita gente lembra primeiro pelo que **viu** — de pé, atrás de alguém, olhando a TV da locadora perto do balcão. Em 1994, o papo já era PlayStation, Saturn, 32 bits. Aí aparecia um gorila com textura e volume de verdade, correndo por uma selva com camadas de fundo em velocidades diferentes. A pergunta era sempre a mesma: "isso é Super Nintendo mesmo?"
 
 Era. Não havia chip especial milagroso no cartucho: era o SNES de sempre, o mesmo do Mario e do Street Fighter II, mostrando uma imagem que parecia da geração seguinte. Na guerra SNES x Mega Drive do pátio da escola, aquilo era munição pesada — o Mega tinha o Sonic e a velocidade, mas ninguém tinha visto um 16 bits com aquela cara.
+
+Já o terceiro jogo me faz lembrar da TV da casa do meu tio e de uma cadeira de plástico verde. Contei essa história na [análise de Donkey Kong Country 3](/post/donkey-kong-country-3-snes/).
 
 A história, em si, cabe num guardanapo: numa noite de tempestade, os Kremlings do King K. Rool invadem a Ilha Donkey Kong, prendem o Diddy num barril e levam embora todo o estoque de bananas. Donkey acorda, encontra a caverna vazia e parte ilha afora com o sobrinho para recuperar o que é deles. (Contamos essa história em detalhes em [Donkey Kong Country: a história completa](/post/donkey-kong-country-a-historia-completa/).) O enredo é desculpa; o espetáculo é outro.
 

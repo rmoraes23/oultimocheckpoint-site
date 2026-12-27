@@ -43,6 +43,9 @@ def hub(local=False, publicados=(), smw=None):
         if console == 'Super Nintendo' and 'detonado-donkey-kong-country-2-snes' in publicados:
             url='/post/detonado-donkey-kong-country-2-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.dkc2.snes.1"><img src="/images/posts/donkey-kong-country-2-snes-titulo-screen.jpg" alt="Donkey Kong Country 2"><div><small>Super Nintendo • 1995</small><h2>Donkey Kong Country 2</h2><span>39 fases</span><progress max="39" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#audit">102%</a></div></div>"""
+        if console == 'Super Nintendo' and 'detonado-mega-man-x2-snes' in publicados:
+            url='/post/detonado-mega-man-x2-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.mmx2.snes.1"><img src="/images/posts/mega-man-x2-guia.jpg" alt="Mega Man X2"><div><small>Super Nintendo • 1994</small><h2>Mega Man X2</h2><span>34 objetivos</span><progress max="34" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#zero">Zero</a> <a href="{url}#mapa">Chefes</a> <a href="{url}#senhas">Passwords</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-mega-man-x-snes' in publicados:
             url='/post/detonado-mega-man-x-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.mmx.snes.1"><img src="/images/posts/mega-man-x-snes-boxart.jpg" alt="Mega Man X"><div><small>Super Nintendo • 1993</small><h2>Mega Man X</h2><span>30 objetivos</span><progress max="30" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Chefes</a> <a href="{url}#senhas">Passwords</a></div></div>"""
@@ -82,7 +85,7 @@ function showLibrary(){
   }catch{}
   const frlg=card.dataset.key==='ouc.frlg.1'
   const singleGame=['ouc.emerald.1','ouc.crystal.1','ouc.yellow.1','ouc.platinum.1','ouc.supermetroid.1'].includes(card.dataset.key)
-  const mmx=card.dataset.key==='ouc.mmx.snes.1'
+  const mmx=['ouc.mmx.snes.1','ouc.mmx2.snes.1'].includes(card.dataset.key)
   if(mmx)ids=Array.isArray(ids.done)?ids.done.map((_,i)=>'c'+(i+1)):[]
   const leaf=frlg&&ids.v==='L'
   if(frlg||singleGame){
@@ -134,7 +137,7 @@ function showLibrary(){
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
   if(mmx){
    a.href=card.dataset.url+'#start'
-   card.querySelector('span').textContent=n+' de 30 objetivos'
+   card.querySelector('span').textContent=n+' de '+max+' objetivos'
   }
   if(dkc2||dkc3){
    a.href=card.dataset.url+(!next?'#audit':n?'#f'+next:'#start')

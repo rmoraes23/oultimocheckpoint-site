@@ -172,7 +172,7 @@ footer{border-top:1px solid var(--borda);margin-top:70px;padding:34px 0;color:va
 .mb-av,.ab-av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ambar);color:#111;font-family:var(--pix);font-size:14px}
 .meta-bar .nota{position:static}
 .article-wrap{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px;align-items:start}
-.article-wrap .post{max-width:none;margin:0}
+.article-wrap .post{min-width:0;max-width:none;margin:0}
 .aside-single{position:sticky;top:130px;background:var(--card);border:1px solid #23202b;border-radius:12px;padding:18px}
 .as-head{font-family:var(--pix);font-size:14px;color:var(--ambar);margin-bottom:12px}
 .toc{list-style:none;display:flex;flex-direction:column;gap:10px}

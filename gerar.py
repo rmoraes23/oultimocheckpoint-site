@@ -438,6 +438,20 @@ if(v==='1')ga();else if(v===null)c.hidden=false;
 c.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;localStorage.setItem(k,b.dataset.ok);c.hidden=true;if(b.dataset.ok==='1')ga();});})();</script>"""
 # ---------- layout ----------
 CSS = open(os.path.join(AQUI, 'estilo.css'), encoding='utf8').read()
+CSS_ACERVO = """
+.acervo-jogos{margin:26px 0;min-width:0;color:#f4f0fa;overflow-wrap:anywhere}
+.acervo-jogos h3{font:700 19px/1.4 Inter,Arial,sans-serif;color:#ffd16e;margin:20px 0 8px}
+.acervo-jogos ul{margin:0 0 14px;padding:0;list-style:none}
+.acervo-jogos li{margin:0;padding:0;border-bottom:1px solid #363440}
+.acervo-jogos li a{display:block;padding:11px 4px;font:600 15px/1.55 Inter,Arial,sans-serif;color:#f4f0fa;text-decoration:none}
+.acervo-jogos li a:hover,.acervo-jogos li a:focus-visible{color:#ffd16e;text-decoration:underline}
+.acervo-jogos li a span{color:#76e1db;font:700 13px/1.5 Inter,Arial,sans-serif;margin-right:7px}
+.acervo-jogos details{background:#1d1b27;border:1px solid #383549;border-radius:8px;margin:10px 0;padding:0 14px}
+.acervo-jogos details details{background:transparent;border:0;border-top:1px solid #393545;margin:0;padding:0}
+.acervo-jogos details summary{cursor:pointer;color:#ffd16e;font:700 16px/1.5 Inter,Arial,sans-serif;padding:13px 0}
+.acervo-jogos details details summary{color:#ece7fa;font-size:15px}
+"""
+CSS += CSS_ACERVO
 
 def curto(t):
     """Título para mostrar na página: sem o sufixo de SEO e sem o console repetido. O <title> continua completo."""
@@ -858,12 +872,87 @@ def arquivo_guia(p):
     }.get(p['slug'])
 
 
+def destinos_texto(texto):
+    return set(re.findall(r'''href=["'](?:https?://(?:www\.)?oultimocheckpoint\.com\.br)?/post/([\w-]+)(?=[/#?"'])''', texto))
+
+
+def dados_acervo(p):
+    slug = p['slug']
+    arquivo = arquivo_guia(p)
+    guia = TITULOS_GUIAS.get(arquivo)
+    if ATLAS and slug in biblioteca.games:
+        guia = biblioteca.games[slug]['title']
+    if guia:
+        tipo = 'Detonado' if slug.startswith('detonado-') or arquivo == 'super-mario-world.html' else 'Guia'
+        titulo = guia
+    elif p['categoria'] in ('review', 'cartucho-esquecido', 'historias'):
+        tipo = {'review': 'Análise', 'cartucho-esquecido': 'Cartucho Esquecido', 'historias': 'História'}[p['categoria']]
+        titulo = nome_do_jogo(p['titulo'])
+        titulo = re.sub(r'[:,] a história completa.*$', '', titulo, flags=re.I)
+        if slug == 'terranigma-snes-cartucho-esquecido':
+            titulo = 'Terranigma'
+    elif p.get('dica') in ('super-metroid', 'super-mario-bros-3', 'super-castlevania-iv'):
+        tipo, titulo = 'Dica', p['titulo']
+    else:
+        return None
+    jogo = p.get('dica') or slugify(titulo).removeprefix('the-legend-of-')
+    serie = (franquia_de(p) or {}).get('nome')
+    if jogo in ('contra', 'contra-iii'):
+        serie = 'Contra'
+    return jogo, serie, tipo, titulo, bool(guia)
+
+
+def acervo_relacionado(atual, posts, existentes, cards=()):
+    dados = dados_acervo(atual)
+    if not dados:
+        return ''
+    jogo, serie, _, _, em_guia = dados
+    diretos, franquia, consoles = [], [], {}
+    for p in posts:
+        slug = p['slug']
+        if slug == atual['slug'] or slug in existentes:
+            continue
+        info = dados_acervo(p)
+        if not info:
+            continue
+        alvo, familia, tipo, titulo, guia = info
+        if em_guia and guia:  # A navegação dos detonados já cobre esses destinos.
+            continue
+        if alvo == jogo:
+            grupo = diretos
+        elif serie and familia == serie:
+            grupo = franquia
+        elif slug in cards or tipo == 'Dica':
+            continue
+        else:
+            console = p.get('console') or 'Vários'
+            grupo = consoles.setdefault(console, [])
+        grupo.append((titulo, tipo, slug))
+
+    def lista(itens):
+        return '<ul>' + ''.join(
+            f'<li><a href="/post/{esc(slug)}/"><span>{esc(tipo)}</span> {esc(titulo)}</a></li>'
+            for titulo, tipo, slug in sorted(itens)) + '</ul>'
+    partes = []
+    if diretos:
+        partes.append('<h3>Sobre este jogo</h3>' + lista(diretos))
+    if franquia:
+        partes.append(f'<h3>Mais de {esc(serie)}</h3>' + lista(franquia))
+    if consoles:
+        rotulo = 'Análises e histórias por console' if em_guia else 'Análises, histórias e guias por console'
+        grupos = ''.join(f'<details><summary>{esc(c)} ({len(itens)})</summary>{lista(itens)}</details>'
+                         for c, itens in sorted(consoles.items(), key=lambda par: (par[0] != atual.get('console'), par[0])))
+        partes.append(f'<details><summary>{rotulo}</summary>{grupos}</details>')
+    return '<div class="acervo-jogos">' + ''.join(partes) + '</div>' if partes else ''
+
+
 def interligar_guias(pagina, atual, posts):
     # A lista já passou pelo filtro de publicação, inclusive a troca da dica de Mario.
     mesmo_jogo, por_console = [], {}
     serie = next((s for s in ('pokemon', 'sonic', 'donkey-kong-country')
                   if s in (arquivo_guia(atual) or '')), None)
-    existentes = set(re.findall(r'href=["\'](?:https?://[^/]+)?/post/([\w-]+)/', pagina))
+    existentes = destinos_texto(pagina)
+    acervo = acervo_relacionado(atual, posts, existentes)
     for outro in posts:
         slug = outro['slug']
         if slug == atual['slug'] or slug in existentes:
@@ -891,9 +980,11 @@ def interligar_guias(pagina, atual, posts):
     if por_console:
         grupos = ''.join(f'<h4>{esc(c)}</h4>' + lista(por_console[c]) for c in sorted(por_console))
         blocos.append('<details><summary>Outros detonados por console</summary>' + grupos + '</details>')
-    if not blocos:
+    if not blocos and not acervo:
         return pagina
-    bloco = '<div class="guias-relacionados">' + ''.join(blocos) + '</div>'
+    bloco = '<div class="guias-relacionados">' + ''.join(blocos) + '</div>' + acervo
+    if acervo:
+        pagina = pagina.replace('</style>', CSS_ACERVO + '</style>', 1)
     pos = pagina.rindex('</main>') if ATLAS and atual['slug'] in biblioteca.games else pagina.index('<footer')
     return pagina[:pos] + bloco + pagina[pos:]
 
@@ -919,6 +1010,20 @@ def pagina_post(p, posts):
     nome = CATEGORIAS[p['categoria']][0]
     htm, toc = com_ancoras(p['html'])
     htm = ficha_card(htm)
+    acervo = ''
+    dados = dados_acervo(p)
+    if dados:
+        existentes = destinos_texto(htm)
+        candidatos = mesmo or [x for x in posts if x['categoria'] == p['categoria'] and x is not p]
+        rel = []
+        for candidato in candidatos:
+            info = dados_acervo(candidato)
+            if candidato['slug'] in existentes or (info and (dados[0] == info[0] or (dados[1] and dados[1] == info[1]))):
+                continue
+            rel.append(candidato)
+            if len(rel) == 4:
+                break
+        acervo = acervo_relacionado(p, posts, existentes, {x['slug'] for x in rel})
     indice = ''.join(f'<li><a href="#{a}"><span>{i:02d}</span>{esc(x)}</a></li>' for i, (a, x) in enumerate(toc, 1))
     lado = f'<aside class="aside-single"><div class="as-head">NESTA MATÉRIA</div><ol class="toc">{indice}</ol></aside>' if len(toc) > 1 else ''
     detalhes = ' · '.join(esc(x) for x in (p.get('console'), p.get('ano'), p.get('dev')) if x and x != 'Vários')
@@ -932,7 +1037,7 @@ def pagina_post(p, posts):
     corpo = SCRIPT_PROGRESSO + f'''<div class="breadcrumb"><a href="/">HOME</a> › <a href="/categoria/{p["categoria"]}/">{nome.upper()}</a> › <span>{esc(curto(p["titulo"]))}</span></div>
 {hero}
 <div class="article-wrap"><article class="post"><div class="conteudo">{htm}</div>
-{caixa_nota(p)}{caixa_onde_jogar(p)}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}{bloco_comentarios()}
+{caixa_nota(p)}{caixa_onde_jogar(p)}{acervo}{barra_compartilhar(p)}{linha_tags(p)}{bio_autor()}{bloco_comentarios()}
 <div class="cta"><p>Gostou? Tem vídeo novo toda semana no canal.</p><a class="btn cheio" href="{YOUTUBE}" target="_blank" rel="noopener">INSCREVA-SE NO YOUTUBE</a></div>
 <div class="nl-post"><h3>Receba as matérias por e-mail</h3><p>As novidades do blog, direto na sua caixa de entrada. Sem spam.</p>{form_newsletter()}</div>
 </article>{lado}</div>

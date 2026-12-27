@@ -816,8 +816,29 @@ def barra_filtro(lista):
             '<option value="7">C+ ou mais</option></select></label><label>ORDEM <select id="f-ordem"><option value="data">Mais recentes</option>'
             '<option value="nota">Maior nota</option></select></label><a class="btn" href="/aleatorio/">🎲 JOGO ALEATÓRIO</a></div>')
 
-def pagina_post(p, posts):
-    guia_interativo = p.get('guia') or {
+TITULOS_GUIAS = {
+    'pokemon-frlg.html': 'Pokémon FireRed e LeafGreen',
+    'pokemon-emerald.html': 'Pokémon Emerald',
+    'pokemon-crystal.html': 'Pokémon Crystal',
+    'pokemon-yellow.html': 'Pokémon Yellow',
+    'pokemon-platinum.html': 'Pokémon Platinum',
+    'donkey-kong-country.html': 'Donkey Kong Country',
+    'donkey-kong-country-2.html': 'Donkey Kong Country 2',
+    'donkey-kong-country-3.html': 'Donkey Kong Country 3',
+    'sonic-1.html': 'Sonic the Hedgehog',
+    'sonic-2.html': 'Sonic the Hedgehog 2',
+    'sonic-3-knuckles.html': 'Sonic 3 & Knuckles',
+    'hyper-sonic.html': 'Como virar Hyper Sonic',
+    'sonic-cd.html': 'Sonic CD',
+    'sonic-mania.html': 'Sonic Mania',
+    'super-mario-world.html': 'Super Mario World',
+    'super-metroid.html': 'Super Metroid',
+    'resident-evil-2.html': 'Resident Evil 2',
+}
+
+
+def arquivo_guia(p):
+    return p.get('guia') or {
         'detonado-donkey-kong-country-snes': 'donkey-kong-country.html',
         'detonado-super-metroid-snes': 'super-metroid.html',
         'detonado-donkey-kong-country-2-snes': 'donkey-kong-country-2.html',
@@ -835,6 +856,50 @@ def pagina_post(p, posts):
         'como-virar-hyper-sonic-em-sonic-3-e-knuckles': 'hyper-sonic.html',
         'sonic-2-o-codigo-de-selecao-de-fases-e-como-virar-super-sonic': 'sonic-2.html',
     }.get(p['slug'])
+
+
+def interligar_guias(pagina, atual, posts):
+    # A lista já passou pelo filtro de publicação, inclusive a troca da dica de Mario.
+    mesmo_jogo, por_console = [], {}
+    serie = next((s for s in ('pokemon', 'sonic', 'donkey-kong-country')
+                  if s in (arquivo_guia(atual) or '')), None)
+    existentes = set(re.findall(r'href=["\'](?:https?://[^/]+)?/post/([\w-]+)/', pagina))
+    for outro in posts:
+        slug = outro['slug']
+        if slug == atual['slug'] or slug in existentes:
+            continue
+        arquivo = arquivo_guia(outro)
+        titulo = TITULOS_GUIAS.get(arquivo)
+        if ATLAS and slug in biblioteca.games:
+            titulo = biblioteca.games[slug]['title']
+        if not titulo:
+            continue
+        console = outro['console']
+        destaque = serie and serie in (arquivo or '')
+        texto = f'{titulo} · {console}' if destaque else titulo
+        item = f'<li><a href="/post/{esc(slug)}/">{esc(texto)}</a></li>'
+        grupo = mesmo_jogo if destaque else por_console.setdefault(console, [])
+        grupo.append((titulo, item))
+
+    def lista(itens):
+        return '<ul>' + ''.join(item for _, item in sorted(itens)) + '</ul>'
+
+    blocos = []
+    if mesmo_jogo:
+        nome = {'pokemon': 'Pokémon', 'sonic': 'Sonic', 'donkey-kong-country': 'Donkey Kong Country'}[serie]
+        blocos.append(f'<h3>Mais guias de {nome}</h3>' + lista(mesmo_jogo))
+    if por_console:
+        grupos = ''.join(f'<h4>{esc(c)}</h4>' + lista(por_console[c]) for c in sorted(por_console))
+        blocos.append('<details><summary>Outros detonados por console</summary>' + grupos + '</details>')
+    if not blocos:
+        return pagina
+    bloco = '<div class="guias-relacionados">' + ''.join(blocos) + '</div>'
+    pos = pagina.rindex('</main>') if ATLAS and atual['slug'] in biblioteca.games else pagina.index('<footer')
+    return pagina[:pos] + bloco + pagina[pos:]
+
+
+def pagina_post(p, posts):
+    guia_interativo = arquivo_guia(p)
     if guia_interativo:
         from pathlib import Path
         guia = (Path(AQUI) / 'conteudo/dicas' / guia_interativo).read_text('utf8')
@@ -845,9 +910,10 @@ def pagina_post(p, posts):
         publicados = {post['slug'] for post in posts}
         guia = re.sub(r'<!-- se publicado ([\w-]+) -->(.*?)<!-- fim publicado -->',
                       lambda m: m[2] if m[1] in publicados else '', guia, flags=re.S)
+        guia = interligar_guias(guia, p, posts)
         return guia.replace('<!-- META -->', meta + ld_post(p, p['capa']))
     if ATLAS and p['slug'] in biblioteca.games:
-        return biblioteca.render(p['slug'],SITE)
+        return interligar_guias(biblioteca.render(p['slug'],SITE), p, posts)
     mesmo = [x for x in posts if x is not p and p.get('console') and p['console'] != 'Vários' and x.get('console') == p['console']]
     rel = (mesmo + [x for x in posts if x['categoria'] == p['categoria'] and x is not p and x not in mesmo])[:4]
     nome = CATEGORIAS[p['categoria']][0]

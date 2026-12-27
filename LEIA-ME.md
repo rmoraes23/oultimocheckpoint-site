@@ -3,6 +3,7 @@
 Gerador estático do blog oultimocheckpoint.com.br.
 
 - Posts novos: `conteudo/posts/<slug>.md` com cabeçalho `title`, `date`, `console`, `coverImage`, `tags`.
+- Rascunhos: `conteudo/rascunhos/` fica fora do build (roteiros e outro material interno). Para publicar um deles, mova o `.md` para `conteudo/posts/`.
 - Capas: `static/images/` (use `coverImage: "/images/arquivo.jpg"`).
 - Dicas: `conteudo/dicas/dica-N-*.txt`.
 - Gerar localmente: `python gerar.py` (saída em `publico/`).

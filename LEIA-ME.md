@@ -1,5 +1,23 @@
 # O Último Checkpoint — site
 
+## Links automáticos entre jogos e matérias
+
+Cada geração refaz os links nas páginas novas e antigas a partir dos posts já liberados pela agenda. A navegação destaca o mesmo jogo e a série, agrupa o restante por console e preserva os links editoriais. Links literais escritos no texto não são agendados por esse mecanismo. Para um destino futuro, deixe o gerador cuidar da ligação.
+
+- Use `category: "review"` para análises e `category: "historias"` para histórias. Títulos como “Ilha Azul (SNES)” e “Ilha Azul: a história completa” apontam para o mesmo jogo.
+- Para um detonado, use um arquivo `detonado-*.md` em `conteudo/posts/`, a tag Detonado ou `category: "detonado"`. O texto em Markdown já funciona por conta própria.
+- Se houver uma versão interativa, coloque o HTML completo em `conteudo/dicas/`. O gerador procura o nome do post com extensão HTML, depois o nome sem o prefixo `detonado-`, depois o nome normalizado do jogo. Para indicar outro arquivo, use `guia: "mapa-ilha.html"`. O HTML recebe os links perto do rodapé. Mantenha `<!-- META -->` no cabeçalho para os metadados do site.
+- Em títulos livres, variantes de nome ou jogos homônimos, identifique o jogo no cabeçalho. Use o mesmo valor nas matérias relacionadas e inclua a versão quando for preciso distingui-la. Para séries novas com nomes diferentes, indique a franquia. Exemplo de campos opcionais para um post de título livre
+
+```yaml
+jogo: "Ilha Azul"
+franquia: "Ilhas"
+```
+
+Os dados de identificação também passam para a versão expandida. Uma expansão pode substituir esses campos. Para verificar a estreia, o reagendamento e a retirada de um guia em arquivos temporários, execute `python -m unittest test_acervo`.
+
+## Publicação
+
 Gerador estático do blog oultimocheckpoint.com.br.
 
 - Posts novos: `conteudo/posts/<slug>.md` com cabeçalho `title`, `date`, `console`, `coverImage`, `tags`.

@@ -198,13 +198,16 @@ def carregar_md(agenda_exp):
     posts = []
     for f in glob.glob(os.path.join(AQUI, 'conteudo', 'posts', '*.md')):
         slug_f = os.path.basename(f)[:-3]
-        meta, corpo = _frontmatter(open(f, encoding='utf8').read())
+        with open(f, encoding='utf8') as entrada:
+            meta, corpo = _frontmatter(entrada.read())
+        identidade = {k: meta[k] for k in ('jogo', 'franquia', 'guia') if meta.get(k)}
         exp = os.path.join(AQUI, 'conteudo', 'expandidas', slug_f + '.md')
         if slug_f in agenda_exp and os.path.exists(exp):
             if ja_publicado({'data': agenda_exp[slug_f]}):
                 # versão expandida entra no ar na data marcada: mesmo slug (mesma URL) e mesma data de publicação da curta
                 data_curta = meta.get('date')
-                meta, corpo = _frontmatter(open(exp, encoding='utf8').read())
+                with open(exp, encoding='utf8') as entrada:
+                    meta, corpo = _frontmatter(entrada.read())
                 if data_curta:
                     if meta.get('date') and meta['date'][:10] != data_curta[:10]:
                         print(f'aviso: expandida {slug_f} tem date {meta["date"]}, mantida a da curta ({data_curta})')
@@ -215,6 +218,23 @@ def carregar_md(agenda_exp):
         titulo = meta.get('title') or os.path.basename(f)[:-3]
         tags = meta.get('tags', [])
         if isinstance(tags, str): tags = [tags]
+        identidade.update({k: meta[k] for k in ('jogo', 'franquia', 'guia') if meta.get(k)})
+        categoria = meta.get('category') or categoria_por_tags(tags)
+        categoria = {'analise': 'review', 'analises': 'review', 'historia': 'historias',
+                     'historias': 'historias', 'reviews': 'review'}.get(slugify(categoria), categoria)
+        if categoria in ('detonado', 'detonados'):
+            tags = list(dict.fromkeys(tags + ['Detonado']))
+        if eh_detonado(slug_f, titulo, tags) and not (ATLAS and slug_f in biblioteca.games):
+            categoria = 'dicas'
+            if not identidade.get('guia'):
+                for nome in (slug_f, slug_f.removeprefix('detonado-'), slugify(identidade.get('jogo') or nome_acervo(titulo))):
+                    if nome and os.path.isfile(os.path.join(AQUI, 'conteudo', 'dicas', nome + '.html')):
+                        identidade['guia'] = nome + '.html'
+                        break
+        if identidade.get('guia'):
+            if not re.fullmatch(r'[\w-]+\.html', identidade['guia']):
+                raise ValueError(f"Nome de guia inválido em {slug_f}")
+            categoria = 'dicas'
         capa = meta.get('coverImage', '')
         htm = markdown(corpo)
         if slug_f == 'como-ligar-super-nintendo-e-mega-drive-em-tv-4k-sem-lag':
@@ -223,7 +243,7 @@ def carregar_md(agenda_exp):
         posts.append({'titulo': titulo, 'slug': os.path.basename(f)[:-3], 'data': meta.get('date', date.today().isoformat()),
                       'hora_publicacao': meta.get('publishHour', HORA_PUBLICACAO),
                       **({'atualizado': meta['updated']} if meta.get('updated') else {}),
-                      'categoria': meta.get('category') or categoria_por_tags(tags), 'capa': capa,
+                      **identidade, 'categoria': categoria, 'capa': capa,
                       'resumo': (meta.get('description') or next((x for x in texto if len(x) > 60), ''))[:220],
                       'console': meta.get('console', ''), 'youtube': meta.get('youtube', ''), 'origem': meta.get('origem', ''), 'nota': meta.get('rating', ''), 'ano': meta.get('year', ''), 'dev': meta.get('developer', ''), 'genero': meta.get('genre', ''), 'tags': tags, 'html': htm})
     return posts
@@ -425,6 +445,7 @@ def carregar():
         if p['titulo'].lower().startswith('cartucho esquecido'): p['categoria'] = 'cartucho-esquecido'
         p['min'] = leitura(p['html'])
     posts.sort(key=lambda p: (p['data'], -p.get('ordem', 0)), reverse=True)
+    organizar_acervo(posts)
     return posts
 
 
@@ -876,30 +897,84 @@ def destinos_texto(texto):
     return set(re.findall(r'''href=["'](?:https?://(?:www\.)?oultimocheckpoint\.com\.br)?/post/([\w-]+)(?=[/#?"'])''', texto))
 
 
+def eh_detonado(slug, titulo, tags):
+    return (slug.startswith('detonado-') or bool(re.match(r'^detonado\b', titulo, re.I))
+            or any(t.casefold() == 'detonado' for t in tags))
+
+
+def nome_acervo(titulo):
+    nome = nome_do_jogo(titulo)
+    nome = re.sub(r'^(?:detonado|guia|análise|história|a história)(?: complet[oa])?(?: d[aeo])?[\s:–—-]+', '', nome, flags=re.I)
+    nome = re.split(r'\s+[–—]\s+|[:,]\s+(?:a )?(?:história completa|detonado|análise)\b', nome, flags=re.I)[0]
+    return nome.strip() or titulo
+
+
+def chave_jogo(nome):
+    chave = slugify(nome).removeprefix('the-legend-of-')
+    return re.sub(r'^sonic-the-hedgehog(?=-|$)', 'sonic', chave)
+
+
 def dados_acervo(p):
+    if '_acervo' not in p:
+        p['_acervo'] = identificar_acervo(p)
+    return p['_acervo']
+
+
+def organizar_acervo(posts):
+    # Só títulos já publicados podem criar associações na página de outro jogo.
+    grupos = {}
+    for p in posts:
+        dados = identificar_acervo(p)
+        p['_acervo'] = dados
+        if dados:
+            grupos.setdefault(dados[0], []).append(p)
+    series = {}
+    for jogo, itens in grupos.items():
+        nomes = [p['franquia'] for p in itens if p.get('franquia')]
+        nomes += [p['_acervo'][1] for p in itens if p['_acervo'][1]]
+        if nomes:
+            series[jogo] = nomes[0]
+    for jogo in grupos:
+        base = re.sub(r'-(?:[2-9]|[1-9]\d+|ii|iii|iv|v|vi|vii|viii|ix|x)$', '', jogo)
+        if base != jogo and base in grupos:
+            nome = series.get(base) or series.get(jogo) or grupos[base][0]['_acervo'][3]
+            series.setdefault(base, nome)
+            series.setdefault(jogo, nome)
+    for jogo, itens in grupos.items():
+        for p in itens:
+            chave, _, tipo, titulo, guia = p['_acervo']
+            p['_acervo'] = chave, series.get(jogo), tipo, titulo, guia
+
+
+def identificar_acervo(p):
     slug = p['slug']
     arquivo = arquivo_guia(p)
     guia = TITULOS_GUIAS.get(arquivo)
     if ATLAS and slug in biblioteca.games:
         guia = biblioteca.games[slug]['title']
-    if guia:
-        tipo = 'Detonado' if slug.startswith('detonado-') or arquivo == 'super-mario-world.html' else 'Guia'
-        titulo = guia
+    detonado = eh_detonado(slug, p['titulo'], p.get('tags', []))
+    if guia or arquivo or detonado:
+        tipo = 'Detonado' if detonado or arquivo == 'super-mario-world.html' else 'Guia'
+        titulo = guia or nome_acervo(p['titulo'])
     elif p['categoria'] in ('review', 'cartucho-esquecido', 'historias'):
         tipo = {'review': 'Análise', 'cartucho-esquecido': 'Cartucho Esquecido', 'historias': 'História'}[p['categoria']]
-        titulo = nome_do_jogo(p['titulo'])
-        titulo = re.sub(r'[:,] a história completa.*$', '', titulo, flags=re.I)
+        titulo = nome_acervo(p['titulo'])
         if slug == 'terranigma-snes-cartucho-esquecido':
             titulo = 'Terranigma'
     elif p.get('dica') in ('super-metroid', 'super-mario-bros-3', 'super-castlevania-iv'):
         tipo, titulo = 'Dica', p['titulo']
     else:
         return None
-    jogo = p.get('dica') or slugify(titulo).removeprefix('the-legend-of-')
-    serie = (franquia_de(p) or {}).get('nome')
-    if jogo in ('contra', 'contra-iii'):
-        serie = 'Contra'
-    return jogo, serie, tipo, titulo, bool(guia)
+    titulo = p.get('jogo') or titulo
+    jogo = chave_jogo(p.get('jogo') or p.get('dica') or titulo)
+    serie = p.get('franquia') or (franquia_de(p) or {}).get('nome')
+    if not serie:
+        for inicio, nome in (('contra', 'Contra'), ('pokemon', 'Pokémon'), ('sonic', 'Sonic'),
+                             ('resident-evil', 'Resident Evil'), ('final-fantasy', 'Final Fantasy')):
+            if jogo == inicio or jogo.startswith(inicio + '-') or (inicio == 'sonic' and arquivo == 'hyper-sonic.html'):
+                serie = nome
+                break
+    return jogo, serie, tipo, titulo, tipo in ('Detonado', 'Guia')
 
 
 def acervo_relacionado(atual, posts, existentes, cards=()):
@@ -916,11 +991,11 @@ def acervo_relacionado(atual, posts, existentes, cards=()):
         if not info:
             continue
         alvo, familia, tipo, titulo, guia = info
-        if em_guia and guia:  # A navegação dos detonados já cobre esses destinos.
+        if em_guia and guia and (arquivo_guia(atual) or (ATLAS and atual['slug'] in biblioteca.games)):
             continue
         if alvo == jogo:
             grupo = diretos
-        elif serie and familia == serie:
+        elif serie and familia and slugify(familia) == slugify(serie):
             grupo = franquia
         elif slug in cards or tipo == 'Dica':
             continue
@@ -939,7 +1014,7 @@ def acervo_relacionado(atual, posts, existentes, cards=()):
     if franquia:
         partes.append(f'<h3>Mais de {esc(serie)}</h3>' + lista(franquia))
     if consoles:
-        rotulo = 'Análises e histórias por console' if em_guia else 'Análises, histórias e guias por console'
+        rotulo = 'Análises e histórias por console' if em_guia and (arquivo_guia(atual) or (ATLAS and atual['slug'] in biblioteca.games)) else 'Análises, histórias e guias por console'
         grupos = ''.join(f'<details><summary>{esc(c)} ({len(itens)})</summary>{lista(itens)}</details>'
                          for c, itens in sorted(consoles.items(), key=lambda par: (par[0] != atual.get('console'), par[0])))
         partes.append(f'<details><summary>{rotulo}</summary>{grupos}</details>')
@@ -949,22 +1024,19 @@ def acervo_relacionado(atual, posts, existentes, cards=()):
 def interligar_guias(pagina, atual, posts):
     # A lista já passou pelo filtro de publicação, inclusive a troca da dica de Mario.
     mesmo_jogo, por_console = [], {}
-    serie = next((s for s in ('pokemon', 'sonic', 'donkey-kong-country')
-                  if s in (arquivo_guia(atual) or '')), None)
+    serie = dados_acervo(atual)[1]
     existentes = destinos_texto(pagina)
     acervo = acervo_relacionado(atual, posts, existentes)
     for outro in posts:
         slug = outro['slug']
         if slug == atual['slug'] or slug in existentes:
             continue
-        arquivo = arquivo_guia(outro)
-        titulo = TITULOS_GUIAS.get(arquivo)
-        if ATLAS and slug in biblioteca.games:
-            titulo = biblioteca.games[slug]['title']
-        if not titulo:
+        info = dados_acervo(outro)
+        if not info or not info[4]:
             continue
-        console = outro['console']
-        destaque = serie and serie in (arquivo or '')
+        _, familia, _, titulo, _ = info
+        console = outro['console'] or 'Vários'
+        destaque = serie and familia and slugify(serie) == slugify(familia)
         texto = f'{titulo} · {console}' if destaque else titulo
         item = f'<li><a href="/post/{esc(slug)}/">{esc(texto)}</a></li>'
         grupo = mesmo_jogo if destaque else por_console.setdefault(console, [])
@@ -975,8 +1047,7 @@ def interligar_guias(pagina, atual, posts):
 
     blocos = []
     if mesmo_jogo:
-        nome = {'pokemon': 'Pokémon', 'sonic': 'Sonic', 'donkey-kong-country': 'Donkey Kong Country'}[serie]
-        blocos.append(f'<h3>Mais guias de {nome}</h3>' + lista(mesmo_jogo))
+        blocos.append(f'<h3>Mais guias de {esc(serie)}</h3>' + lista(mesmo_jogo))
     if por_console:
         grupos = ''.join(f'<h4>{esc(c)}</h4>' + lista(por_console[c]) for c in sorted(por_console))
         blocos.append('<details><summary>Outros detonados por console</summary>' + grupos + '</details>')
@@ -984,8 +1055,19 @@ def interligar_guias(pagina, atual, posts):
         return pagina
     bloco = '<div class="guias-relacionados">' + ''.join(blocos) + '</div>' + acervo
     if acervo:
-        pagina = pagina.replace('</style>', CSS_ACERVO + '</style>', 1)
-    pos = pagina.rindex('</main>') if ATLAS and atual['slug'] in biblioteca.games else pagina.index('<footer')
+        if '</style>' in pagina:
+            pagina = pagina.replace('</style>', CSS_ACERVO + '</style>', 1)
+        else:
+            bloco = '<style>' + CSS_ACERVO + '</style>' + bloco
+    pos = pagina.rfind('</main>')
+    if pos == -1:
+        pos = pagina.rfind('</body>')
+    if pos == -1:
+        pos = len(pagina)
+    if not (ATLAS and atual['slug'] in biblioteca.games):
+        rodape = pagina.rfind('<footer', 0, pos)
+        if rodape >= 0:
+            pos = rodape
     return pagina[:pos] + bloco + pagina[pos:]
 
 

@@ -52,6 +52,9 @@ def hub(local=False, publicados=(), smw=None):
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
+        if console == 'Super Nintendo' and 'detonado-super-mario-rpg-snes' in publicados:
+            url='/post/detonado-super-mario-rpg-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.smrpg.snes.1"><img src="/images/posts/super-mario-rpg-estrela.jpg" alt="Mario com a primeira estrela"><div><small>Super Nintendo • 1996</small><h2>Super Mario RPG</h2><span>28 etapas • 39 baús</span><progress max="28" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#baus">Baús</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-donkey-kong-country-2-snes' in publicados:
             url='/post/detonado-donkey-kong-country-2-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.dkc2.snes.1"><img src="/images/posts/donkey-kong-country-2-snes-titulo-screen.jpg" alt="Donkey Kong Country 2"><div><small>Super Nintendo • 1995</small><h2>Donkey Kong Country 2</h2><span>39 fases</span><progress max="39" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#audit">102%</a></div></div>"""
@@ -99,6 +102,13 @@ function showLibrary(){
    ids=JSON.parse(localStorage.getItem(saveKey))||[]
   }catch{}
   const frlg=card.dataset.key==='ouc.frlg.1'
+  const smrpg=card.dataset.key==='ouc.smrpg.snes.1'
+  let chests=0
+  if(smrpg){
+   const done=new Set(Array.isArray(ids.done)?ids.done:[])
+   for(let i=1;i<=39;i++)if(done.has('b'+i))chests++
+   ids=Array.from({length:max},(_,i)=>done.has('s'+(i+1))?'c'+(i+1):'')
+  }
   const singleGame=['ouc.emerald.1','ouc.crystal.1','ouc.yellow.1','ouc.platinum.1','ouc.supermetroid.1'].includes(card.dataset.key)
   const mmx4=card.dataset.key==='ouc.mmx4.ps1.1'
   const sotn=card.dataset.key==='ouc.sotn.ps1.1'
@@ -183,6 +193,12 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
+  if(smrpg){
+   card.querySelector('span').textContent=n+'/28 etapas • '+chests+'/39 baús'
+   const route=Array.from({length:28},(_,i)=>i+1).find(i=>i!==9&&i!==10&&!ids.includes('c'+i))||next
+   a.href=card.dataset.url+(route?(n?'#s'+route:'#start'):(chests<39?'#baus':'#backup'))
+   a.textContent=!route?'Conferir ▶':n?'Retomar ▶':'Começar ▶'
+  }
   if(sotn){
    card.querySelector('span').textContent=n+'/30 etapas • '+rooms+'/1890 no mapa'
    a.href=card.dataset.url+(!next?'#audit':n?'#'+sotnStep(next):'#start')

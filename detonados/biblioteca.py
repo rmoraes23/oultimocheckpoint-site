@@ -47,6 +47,9 @@ def hub(local=False, publicados=(), smw=None):
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.sotn.ps1.1"><img src="/images/posts/symphony-ps1-guia.jpg" alt="Castlevania Symphony of the Night"><div><small>PS1 • 1997</small><h2>Castlevania: Symphony of the Night</h2><span>30 etapas</span><progress max="30" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#finais">Finais</a></div></div>"""
         if ps1:
             sections+='</div>'
+        if 'detonado-ducktales-nes' in publicados:
+            url='/post/detonado-ducktales-nes/'
+            sections+=f"""<div class="shelf"><h4>Nintendo (NES)</h4><div class="game" data-url="{url}" data-key="ouc.ducktales.nes.1"><img src="/guias-ilustrados/ducktales-nes/boxart.jpg" alt="DuckTales do NES"><div><small>NES • 1989</small><h2>DuckTales</h2><span>23 trechos • 21 segredos</span><progress max="23" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Segredos</a> <a href="{url}#finais">Finais</a> <a href="{url}#musica">The Moon</a></div></div></div>"""
         if 'detonado-sonic-mania' in publicados:
             url='/post/detonado-sonic-mania/'
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
@@ -122,9 +125,10 @@ function showLibrary(){
   const mickey=card.dataset.key==='ouc.magicalquest.snes.1'
   const circus=card.dataset.key==='ouc.greatcircus.snes.1'
   const quest3=card.dataset.key==='ouc.magicalquest3.snes.1'
-  const totalExtras=quest3?19:circus?17:mickey?18:70
+  const ducks=card.dataset.key==='ouc.ducktales.nes.1'
+  const totalExtras=ducks?21:quest3?19:circus?17:mickey?18:70
   let rubis=0
-  if(aladdin||mickey||circus||quest3){
+  if(aladdin||mickey||circus||quest3||ducks){
    const marcas=new Set(Array.isArray(ids.done)?ids.done:[])
    for(let i=1;i<=totalExtras;i++)if(marcas.has('g'+i))rubis++
    ids=Array.from({length:max},(_,i)=>marcas.has('r'+(i+1))?'c'+(i+1):'')
@@ -226,7 +230,7 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
-  if(aladdin||mickey||circus||quest3){
+  if(aladdin||mickey||circus||quest3||ducks){
    card.querySelector('span').textContent=n+'/'+max+' trechos • '+rubis+'/'+totalExtras+(aladdin?' diamantes':' segredos')
    a.href=card.dataset.url+(next?(n?'#r'+next:'#inicio'):(rubis<totalExtras?'#joias':'#backup'))
    a.textContent=!next?'Conferir ▶':n?'Retomar ▶':'Começar ▶'

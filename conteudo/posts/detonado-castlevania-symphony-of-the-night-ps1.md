@@ -1,7 +1,7 @@
 ---
 title: "Detonado de Castlevania: Symphony of the Night (PS1) com 200,6%, mapas e todos os finais"
-date: "2027-08-16"
-publishHour: "12"
+date: "2026-12-28"
+publishHour: "22"
 category: "dicas"
 console: "PlayStation"
 year: "1997"

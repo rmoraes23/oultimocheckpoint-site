@@ -1,7 +1,7 @@
 ---
 title: "Detonado de Mega Man X3 (SNES) com ordem dos chefes, armadura dourada, sabre do Zero e passwords"
-date: "2027-07-19"
-publishHour: "12"
+date: "2026-12-28"
+publishHour: "22"
 category: "dicas"
 console: "Super Nintendo"
 year: "1995"

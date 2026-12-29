@@ -1,7 +1,7 @@
 ---
 title: "Detonado de Mega Man X4 (PS1) com X e Zero, fraquezas, Ultimate Armor e Black Zero"
-date: "2027-08-02"
-publishHour: "12"
+date: "2026-12-28"
+publishHour: "22"
 category: "dicas"
 console: "PlayStation"
 year: "1997"

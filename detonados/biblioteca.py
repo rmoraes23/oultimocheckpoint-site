@@ -52,6 +52,9 @@ def hub(local=False, publicados=(), smw=None):
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
+        if console == 'Super Nintendo' and 'detonado-goof-troop-snes' in publicados:
+            url='/post/detonado-goof-troop-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.goof.snes.1"><img src="/guias-ilustrados/goof-troop/box0.png" alt="Goof Troop do Super Nintendo"><div><small>Super Nintendo • 1993</small><h2>Goof Troop</h2><span>41 etapas • 5 fases</span><progress max="41" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#senhas">Senhas</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-super-mario-rpg-snes' in publicados:
             url='/post/detonado-super-mario-rpg-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.smrpg.snes.1"><img src="/images/posts/super-mario-rpg-estrela.jpg" alt="Mario com a primeira estrela"><div><small>Super Nintendo • 1996</small><h2>Super Mario RPG</h2><span>28 etapas • 39 baús</span><progress max="28" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#baus">Baús</a></div></div>"""
@@ -102,6 +105,13 @@ function showLibrary(){
    ids=JSON.parse(localStorage.getItem(saveKey))||[]
   }catch{}
   const frlg=card.dataset.key==='ouc.frlg.1'
+  const goof=card.dataset.key==='ouc.goof.snes.1'
+  let goofSteps=[]
+  if(goof){
+   const done=new Set(Array.isArray(ids.done)?ids.done:[])
+   goofSteps=[7,7,8,11,11].flatMap((size,i)=>Array.from({length:size},(_,j)=>'r'+(i+1)+'-'+(j+1))).filter(k=>!['r4-6','r4-7','r4-8'].includes(k))
+   ids=goofSteps.map((id,i)=>done.has(id)?'c'+(i+1):'')
+  }
   const smrpg=card.dataset.key==='ouc.smrpg.snes.1'
   let chests=0
   if(smrpg){
@@ -193,6 +203,10 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
+  if(goof){
+   a.href=card.dataset.url+(!next?'#backup':n?'#'+goofSteps[next-1]:'#inicio')
+   a.textContent=!next?'Conferir ▶':n?'Retomar ▶':'Começar ▶'
+  }
   if(smrpg){
    card.querySelector('span').textContent=n+'/28 etapas • '+chests+'/39 baús'
    const route=Array.from({length:28},(_,i)=>i+1).find(i=>i!==9&&i!==10&&!ids.includes('c'+i))||next

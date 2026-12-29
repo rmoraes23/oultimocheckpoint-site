@@ -67,6 +67,9 @@ def hub(local=False, publicados=(), smw=None):
         if console == 'Super Nintendo' and 'detonado-magical-quest-3-snes' in publicados:
             url='/post/detonado-magical-quest-3-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.magicalquest3.snes.1"><img src="/guias-ilustrados/magical-quest-3-snes/boxart.png" alt="Caixa japonesa de Magical Quest 3 para Super Famicom" style="object-fit:contain"><div><small>Super Nintendo • 1995</small><h2>Magical Quest 3 Starring Mickey &amp; Donald</h2><span>28 trechos • 19 segredos</span><progress max="28" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Segredos</a> <a href="{url}#senhas">Senhas</a></div></div>"""
+        if console == 'Super Nintendo' and 'detonado-bonkers-snes' in publicados:
+            url='/post/detonado-bonkers-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.bonkers.snes.1"><img src="/guias-ilustrados/bonkers-snes/Boxarts.png" alt="Bonkers do Super Nintendo"><div><small>Super Nintendo • 1994</small><h2>Bonkers</h2><span>22 trechos • 23 segredos</span><progress max="22" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Segredos</a> <a href="{url}#energia">Corações</a> <a href="{url}#chefes">Chefes</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-goof-troop-snes' in publicados:
             url='/post/detonado-goof-troop-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.goof.snes.1"><img src="/guias-ilustrados/goof-troop/box0.png" alt="Goof Troop do Super Nintendo"><div><small>Super Nintendo • 1993</small><h2>Goof Troop</h2><span>41 etapas • 5 fases</span><progress max="41" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#senhas">Senhas</a></div></div>"""
@@ -126,9 +129,10 @@ function showLibrary(){
   const circus=card.dataset.key==='ouc.greatcircus.snes.1'
   const quest3=card.dataset.key==='ouc.magicalquest3.snes.1'
   const ducks=card.dataset.key==='ouc.ducktales.nes.1'
-  const totalExtras=ducks?21:quest3?19:circus?17:mickey?18:70
+  const bonkers=card.dataset.key==='ouc.bonkers.snes.1'
+  const totalExtras=bonkers?23:ducks?21:quest3?19:circus?17:mickey?18:70
   let rubis=0
-  if(aladdin||mickey||circus||quest3||ducks){
+  if(aladdin||mickey||circus||quest3||ducks||bonkers){
    const marcas=new Set(Array.isArray(ids.done)?ids.done:[])
    for(let i=1;i<=totalExtras;i++)if(marcas.has('g'+i))rubis++
    ids=Array.from({length:max},(_,i)=>marcas.has('r'+(i+1))?'c'+(i+1):'')
@@ -230,7 +234,7 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
-  if(aladdin||mickey||circus||quest3||ducks){
+  if(aladdin||mickey||circus||quest3||ducks||bonkers){
    card.querySelector('span').textContent=n+'/'+max+' trechos • '+rubis+'/'+totalExtras+(aladdin?' diamantes':' segredos')
    a.href=card.dataset.url+(next?(n?'#r'+next:'#inicio'):(rubis<totalExtras?'#joias':'#backup'))
    a.textContent=!next?'Conferir ▶':n?'Retomar ▶':'Começar ▶'

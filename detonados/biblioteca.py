@@ -55,6 +55,9 @@ def hub(local=False, publicados=(), smw=None):
         if console == 'Super Nintendo' and 'detonado-aladdin-snes' in publicados:
             url='/post/detonado-aladdin-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.aladdin.snes.1"><img src="/guias-ilustrados/aladdin-snes/0.png" alt="Aladdin da Capcom para Super Nintendo"><div><small>Super Nintendo • 1993</small><h2>Aladdin</h2><span>21 trechos • 70 diamantes</span><progress max="21" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Diamantes</a> <a href="{url}#senhas">Senhas</a></div></div>"""
+        if console == 'Super Nintendo' and 'detonado-the-magical-quest-snes' in publicados:
+            url='/post/detonado-the-magical-quest-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.magicalquest.snes.1"><img src="/guias-ilustrados/the-magical-quest-snes/boxart.jpg" alt="The Magical Quest Starring Mickey Mouse para Super Nintendo"><div><small>Super Nintendo • 1992</small><h2>The Magical Quest Starring Mickey Mouse</h2><span>22 trechos • 18 segredos</span><progress max="22" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Segredos</a> <a href="{url}#chefes">Chefes</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-goof-troop-snes' in publicados:
             url='/post/detonado-goof-troop-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.goof.snes.1"><img src="/guias-ilustrados/goof-troop/box0.png" alt="Goof Troop do Super Nintendo"><div><small>Super Nintendo • 1993</small><h2>Goof Troop</h2><span>41 etapas • 5 fases</span><progress max="41" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#senhas">Senhas</a></div></div>"""
@@ -110,10 +113,12 @@ function showLibrary(){
   const frlg=card.dataset.key==='ouc.frlg.1'
   const goof=card.dataset.key==='ouc.goof.snes.1'
   const aladdin=card.dataset.key==='ouc.aladdin.snes.1'
+  const mickey=card.dataset.key==='ouc.magicalquest.snes.1'
+  const totalExtras=mickey?18:70
   let rubis=0
-  if(aladdin){
+  if(aladdin||mickey){
    const marcas=new Set(Array.isArray(ids.done)?ids.done:[])
-   for(let i=1;i<=70;i++)if(marcas.has('g'+i))rubis++
+   for(let i=1;i<=totalExtras;i++)if(marcas.has('g'+i))rubis++
    ids=Array.from({length:max},(_,i)=>marcas.has('r'+(i+1))?'c'+(i+1):'')
   }
   let goofSteps=[]
@@ -213,9 +218,9 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
-  if(aladdin){
-   card.querySelector('span').textContent=n+'/21 trechos • '+rubis+'/70 diamantes'
-   a.href=card.dataset.url+(next?(n?'#r'+next:'#inicio'):(rubis<70?'#joias':'#backup'))
+  if(aladdin||mickey){
+   card.querySelector('span').textContent=n+'/'+max+' trechos • '+rubis+'/'+totalExtras+(mickey?' segredos':' diamantes')
+   a.href=card.dataset.url+(next?(n?'#r'+next:'#inicio'):(rubis<totalExtras?'#joias':'#backup'))
    a.textContent=!next?'Conferir ▶':n?'Retomar ▶':'Começar ▶'
   }
   if(goof){

@@ -12,6 +12,10 @@ def hub(local=False, publicados=(), smw=None):
     if not local:
         url='/post/detonado-sonic-3-e-knuckles-mega-drive/'
         sections+=f"""<div class="shelf"><h4>Mega Drive</h4><div class="game" data-url="{url}" data-key="uc.s3k.v1"><img src="/img/dicas/sonic-3-knuckles/abertura.jpg" alt="Super Sonic e Tails"><div><small>Mega Drive • 1994</small><h2>Sonic 3 &amp; Knuckles</h2><span>14 zonas</span><progress max="14" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#finais">Checklist</a></div></div></div>"""
+        if 'detonado-streets-of-rage-2-mega-drive' in publicados:
+            url='/post/detonado-streets-of-rage-2-mega-drive/'
+            card=f"""<div class="game" data-url="{url}" data-key="ouc.sor2.md.1"><img src="/images/streets-of-rage-2.png" alt="Streets of Rage 2"><div><small>Mega Drive • 1992</small><h2>Streets of Rage 2</h2><span>32 trechos • 17 extras</span><progress max="32" value="0"></progress><a class="action" href="{url}#f1">Começar ▶</a> <a href="{url}#vidas">Vidas e códigos</a> <a href="{url}#chefes">Chefes</a></div></div>"""
+            sections=sections.replace('<h4>Mega Drive</h4>', '<h4>Mega Drive</h4>'+card, 1)
         url='/post/detonado-sonic-cd-sega-cd/'
         sections+=f"""<div class="shelf"><h4>Sega CD</h4><div class="game" data-url="{url}" data-key="ouc.soniccd.v1"><img src="/img/dicas/sonic-cd/titulo.png" alt="Sonic CD"><div><small>Sega CD • 1993</small><h2>Sonic CD</h2><span>21 atos</span><progress max="21" value="0"></progress><a class="action" href="{url}#ficha">Começar ▶</a> <a href="{url}#fim">Checklist</a></div></div></div>"""
         gba=''
@@ -122,6 +126,20 @@ function showLibrary(){
    if(dkc3)saveKey+=localStorage.getItem(saveKey+'last')||'normal'
    ids=JSON.parse(localStorage.getItem(saveKey))||[]
   }catch{}
+  if(saveKey==='ouc.sor2.md.1'){
+   const done=new Set(Array.isArray(ids.done)?ids.done:[])
+   let n=0,extras=0,next=0
+   for(let i=1;i<=max;i++)if(done.has('r'+i))n++;else if(!next)next=i
+   for(let i=1;i<=17;i++)if(done.has('x'+i))extras++
+   card.querySelector('progress').value=n
+   card.querySelector('span').textContent=n+'/'+max+' trechos • '+extras+'/17 extras'
+   const link=card.querySelector('a.action')
+   link.href=card.dataset.url+(next?(n?'#p'+next:'#f1'):'#extras')
+   link.textContent=next?(n?'Continuar ▶':'Começar ▶'):'Revisar extras'
+   card.hidden=!card.textContent.toLowerCase().includes(box.value.trim().toLowerCase())
+   if(!card.hidden)shown++
+   continue
+  }
   const frlg=card.dataset.key==='ouc.frlg.1'
   const goof=card.dataset.key==='ouc.goof.snes.1'
   const aladdin=card.dataset.key==='ouc.aladdin.snes.1'

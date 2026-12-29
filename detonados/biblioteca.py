@@ -61,6 +61,9 @@ def hub(local=False, publicados=(), smw=None):
         if console == 'Super Nintendo' and 'detonado-the-great-circus-mystery-snes' in publicados:
             url='/post/detonado-the-great-circus-mystery-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.greatcircus.snes.1"><img src="/guias-ilustrados/the-great-circus-mystery-snes/boxart.jpg" alt="The Great Circus Mystery para Super Nintendo"><div><small>Super Nintendo • 1994</small><h2>The Great Circus Mystery Starring Mickey &amp; Minnie</h2><span>25 trechos • 17 segredos</span><progress max="25" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Segredos</a> <a href="{url}#senhas">Senhas</a></div></div>"""
+        if console == 'Super Nintendo' and 'detonado-magical-quest-3-snes' in publicados:
+            url='/post/detonado-magical-quest-3-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.magicalquest3.snes.1"><img src="/guias-ilustrados/magical-quest-3-snes/boxart.png" alt="Caixa japonesa de Magical Quest 3 para Super Famicom" style="object-fit:contain"><div><small>Super Nintendo • 1995</small><h2>Magical Quest 3 Starring Mickey &amp; Donald</h2><span>28 trechos • 19 segredos</span><progress max="28" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Segredos</a> <a href="{url}#senhas">Senhas</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-goof-troop-snes' in publicados:
             url='/post/detonado-goof-troop-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.goof.snes.1"><img src="/guias-ilustrados/goof-troop/box0.png" alt="Goof Troop do Super Nintendo"><div><small>Super Nintendo • 1993</small><h2>Goof Troop</h2><span>41 etapas • 5 fases</span><progress max="41" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#senhas">Senhas</a></div></div>"""
@@ -118,9 +121,10 @@ function showLibrary(){
   const aladdin=card.dataset.key==='ouc.aladdin.snes.1'
   const mickey=card.dataset.key==='ouc.magicalquest.snes.1'
   const circus=card.dataset.key==='ouc.greatcircus.snes.1'
-  const totalExtras=circus?17:mickey?18:70
+  const quest3=card.dataset.key==='ouc.magicalquest3.snes.1'
+  const totalExtras=quest3?19:circus?17:mickey?18:70
   let rubis=0
-  if(aladdin||mickey||circus){
+  if(aladdin||mickey||circus||quest3){
    const marcas=new Set(Array.isArray(ids.done)?ids.done:[])
    for(let i=1;i<=totalExtras;i++)if(marcas.has('g'+i))rubis++
    ids=Array.from({length:max},(_,i)=>marcas.has('r'+(i+1))?'c'+(i+1):'')
@@ -222,7 +226,7 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
-  if(aladdin||mickey||circus){
+  if(aladdin||mickey||circus||quest3){
    card.querySelector('span').textContent=n+'/'+max+' trechos • '+rubis+'/'+totalExtras+(aladdin?' diamantes':' segredos')
    a.href=card.dataset.url+(next?(n?'#r'+next:'#inicio'):(rubis<totalExtras?'#joias':'#backup'))
    a.textContent=!next?'Conferir ▶':n?'Retomar ▶':'Começar ▶'

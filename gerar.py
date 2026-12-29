@@ -1095,6 +1095,11 @@ def pagina_post(p, posts):
     acervo = ''
     dados = dados_acervo(p)
     if dados:
+        if p['slug'] == 'aladdin-mega-drive' and any(x['slug'] == 'detonado-aladdin-snes' for x in posts):
+            guia_snes = '<p>Jogando a versão da Capcom? Consulte o <a href="/post/detonado-aladdin-snes/">detonado de Aladdin do Super Nintendo</a> com as sete senhas e a localização dos 70 diamantes vermelhos.</p>'
+            trecho = re.search(r'(?i)(?:A versão de Super Nintendo foi feita pela Capcom|No mesmo ano de 1993, a Capcom lançou).*?</(?:ul|p)>', htm, re.S)
+            pos = trecho.end() if trecho else len(htm)
+            htm = htm[:pos] + guia_snes + htm[pos:]
         existentes = destinos_texto(htm)
         candidatos = mesmo or [x for x in posts if x['categoria'] == p['categoria'] and x is not p]
         rel = []

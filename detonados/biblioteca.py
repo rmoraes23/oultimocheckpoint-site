@@ -52,6 +52,9 @@ def hub(local=False, publicados=(), smw=None):
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
+        if console == 'Super Nintendo' and 'detonado-aladdin-snes' in publicados:
+            url='/post/detonado-aladdin-snes/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.aladdin.snes.1"><img src="/guias-ilustrados/aladdin-snes/0.png" alt="Aladdin da Capcom para Super Nintendo"><div><small>Super Nintendo • 1993</small><h2>Aladdin</h2><span>21 trechos • 70 diamantes</span><progress max="21" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Diamantes</a> <a href="{url}#senhas">Senhas</a></div></div>"""
         if console == 'Super Nintendo' and 'detonado-goof-troop-snes' in publicados:
             url='/post/detonado-goof-troop-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.goof.snes.1"><img src="/guias-ilustrados/goof-troop/box0.png" alt="Goof Troop do Super Nintendo"><div><small>Super Nintendo • 1993</small><h2>Goof Troop</h2><span>41 etapas • 5 fases</span><progress max="41" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#senhas">Senhas</a></div></div>"""
@@ -106,6 +109,13 @@ function showLibrary(){
   }catch{}
   const frlg=card.dataset.key==='ouc.frlg.1'
   const goof=card.dataset.key==='ouc.goof.snes.1'
+  const aladdin=card.dataset.key==='ouc.aladdin.snes.1'
+  let rubis=0
+  if(aladdin){
+   const marcas=new Set(Array.isArray(ids.done)?ids.done:[])
+   for(let i=1;i<=70;i++)if(marcas.has('g'+i))rubis++
+   ids=Array.from({length:max},(_,i)=>marcas.has('r'+(i+1))?'c'+(i+1):'')
+  }
   let goofSteps=[]
   if(goof){
    const done=new Set(Array.isArray(ids.done)?ids.done:[])
@@ -203,6 +213,11 @@ function showLibrary(){
    card.querySelector('span').textContent=n+' de '+max+' saídas'
   }
   a.textContent=!next?'Ver metas ▶':n?'Retomar '+next+' ▶':'Começar ▶'
+  if(aladdin){
+   card.querySelector('span').textContent=n+'/21 trechos • '+rubis+'/70 diamantes'
+   a.href=card.dataset.url+(next?(n?'#r'+next:'#inicio'):(rubis<70?'#joias':'#backup'))
+   a.textContent=!next?'Conferir ▶':n?'Retomar ▶':'Começar ▶'
+  }
   if(goof){
    a.href=card.dataset.url+(!next?'#backup':n?'#'+goofSteps[next-1]:'#inicio')
    a.textContent=!next?'Conferir ▶':n?'Retomar ▶':'Começar ▶'

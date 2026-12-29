@@ -16,6 +16,10 @@ def hub(local=False, publicados=(), smw=None):
             url='/post/detonado-streets-of-rage-2-mega-drive/'
             card=f"""<div class="game" data-url="{url}" data-key="ouc.sor2.md.1"><img src="/images/streets-of-rage-2.png" alt="Streets of Rage 2"><div><small>Mega Drive • 1992</small><h2>Streets of Rage 2</h2><span>32 trechos • 17 extras</span><progress max="32" value="0"></progress><a class="action" href="{url}#f1">Começar ▶</a> <a href="{url}#vidas">Vidas e códigos</a> <a href="{url}#chefes">Chefes</a></div></div>"""
             sections=sections.replace('<h4>Mega Drive</h4>', '<h4>Mega Drive</h4>'+card, 1)
+        if 'detonado-streets-of-rage-mega-drive' in publicados:
+            url='/post/detonado-streets-of-rage-mega-drive/'
+            card=f"""<div class="game" data-url="{url}" data-key="ouc.sor1.md.1"><img src="/images/streets-of-rage.png" alt="Streets of Rage"><div><small>Mega Drive • 1991</small><h2>Streets of Rage</h2><span>32 trechos • 19 extras</span><progress max="32" value="0"></progress><a class="action" href="{url}#f1">Começar ▶</a> <a href="{url}#finais">Simular finais</a> <a href="{url}#chefes">Chefes</a></div></div>"""
+            sections=sections.replace('<h4>Mega Drive</h4>', '<h4>Mega Drive</h4>'+card, 1)
         url='/post/detonado-sonic-cd-sega-cd/'
         sections+=f"""<div class="shelf"><h4>Sega CD</h4><div class="game" data-url="{url}" data-key="ouc.soniccd.v1"><img src="/img/dicas/sonic-cd/titulo.png" alt="Sonic CD"><div><small>Sega CD • 1993</small><h2>Sonic CD</h2><span>21 atos</span><progress max="21" value="0"></progress><a class="action" href="{url}#ficha">Começar ▶</a> <a href="{url}#fim">Checklist</a></div></div></div>"""
         gba=''
@@ -126,13 +130,14 @@ function showLibrary(){
    if(dkc3)saveKey+=localStorage.getItem(saveKey+'last')||'normal'
    ids=JSON.parse(localStorage.getItem(saveKey))||[]
   }catch{}
-  if(saveKey==='ouc.sor2.md.1'){
+  if(saveKey==='ouc.sor1.md.1'||saveKey==='ouc.sor2.md.1'){
+   const limite=saveKey==='ouc.sor1.md.1'?19:17
    const done=new Set(Array.isArray(ids.done)?ids.done:[])
    let n=0,extras=0,next=0
    for(let i=1;i<=max;i++)if(done.has('r'+i))n++;else if(!next)next=i
-   for(let i=1;i<=17;i++)if(done.has('x'+i))extras++
+   for(let i=1;i<=limite;i++)if(done.has('x'+i))extras++
    card.querySelector('progress').value=n
-   card.querySelector('span').textContent=n+'/'+max+' trechos • '+extras+'/17 extras'
+   card.querySelector('span').textContent=n+'/'+max+' trechos • '+extras+'/'+limite+' extras'
    const link=card.querySelector('a.action')
    link.href=card.dataset.url+(next?(n?'#p'+next:'#f1'):'#extras')
    link.textContent=next?(n?'Continuar ▶':'Começar ▶'):'Revisar extras'

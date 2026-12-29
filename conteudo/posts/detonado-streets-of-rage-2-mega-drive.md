@@ -7,6 +7,7 @@ year: "1992"
 console: "Mega Drive"
 category: "dicas"
 jogo: "Streets of Rage 2"
+franquia: "Streets of Rage"
 coverImage: "/images/streets-of-rage-2.png"
 guia: "streets-of-rage-2.html"
 tags: ["Streets of Rage 2", "Mega Drive", "SEGA", "Detonado"]

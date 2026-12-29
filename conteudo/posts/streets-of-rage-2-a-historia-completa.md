@@ -7,6 +7,7 @@ year: "1992"
 console: "Mega Drive"
 category: "historias"
 jogo: "Streets of Rage 2"
+franquia: "Streets of Rage"
 coverImage: "/images/streets-of-rage-2.png"
 tags: ["Streets of Rage 2", "Mega Drive", "SEGA", "História"]
 ---

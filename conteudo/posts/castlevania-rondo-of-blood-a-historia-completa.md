@@ -102,6 +102,10 @@ Se você só conhece a escadaria pelo PlayStation, faça uma experiência na pr�
 
 Para encontrar os quatro resgates e abrir as rotas alternativas, consulte o [detonado de Rondo of Blood](/post/detonado-castlevania-rondo-of-blood-pc-engine/). Depois da sala do trono, continue com a [análise de Symphony of the Night](/post/castlevania-symphony-of-the-night-ps1/) e o [guia dos 200,6% no PS1](/post/detonado-castlevania-symphony-of-the-night-ps1/).
 
+## Outra ponte que desaba no PC Engine
+
+Se você gostou de descobrir um caminho novo ao cair de uma ponte, experimente fazer isso na pré-história. Leia [como Bonk’s Adventure saiu dos quadrinhos e chegou ao PC Engine](/post/bonks-adventure-a-historia-completa/) ou abra o [detonado de Bonk’s Adventure](/post/detonado-bonks-adventure-pc-engine/) para comparar as duas rotas da ponte de ossos.
+
 ## Referências
 
 Confira a [edição japonesa no PC Engine Software Bible](https://www.pcengine.co.uk/HTML_Games/Dracula_X.htm) e as [fases documentadas pelo Castlevania Dungeon](https://castlevaniadungeon.net/games/rondostages.html).

@@ -26,6 +26,13 @@ def hub(local=False, publicados=(), smw=None):
         if rondo in publicados:
             url=f'/post/{rondo}/'
             sections+=f"""<div class="shelf"><h4>PC Engine</h4><div class="game" data-url="{url}" data-key="ouc.rondo.pce.1"><img src="/images/posts/rondo-pce-capa.jpg" alt="Castlevania Rondo of Blood"><div><small>Super CD-ROM² • 1993</small><h2>Castlevania: Rondo of Blood</h2><span>13 fases • 4 resgates • 12 confrontos</span><progress max="29" value="0"></progress><a class="action" href="{url}#f0">Começar ▶</a> <a href="{url}#mapa">Rotas</a> <a href="{url}#revisao">100%</a></div></div></div>"""
+        if 'detonado-bonks-adventure-pc-engine' in publicados:
+            url='/post/detonado-bonks-adventure-pc-engine/'
+            card=f"""<div class="game" data-url="{url}" data-key="ouc.bonk.pce.1"><img src="/images/posts/bonk-pce-boxart.jpg" alt="Capa de Bonk’s Adventure"><div><small>HuCard • 1989</small><h2>Bonk’s Adventure</h2><span>31 etapas • 37 entradas de bônus</span><progress max="31" value="0"></progress><a class="action" href="{url}#f11">Começar ▶</a> <a href="{url}#mapa">Mapa</a> <a href="{url}#segredos">Segredos</a></div></div>"""
+            if rondo in publicados:
+                sections=sections.replace('<h4>PC Engine</h4>', '<h4>PC Engine</h4>'+card, 1)
+            else:
+                sections+='<div class="shelf"><h4>PC Engine</h4>'+card+'</div>'
         gba=''
         if 'detonado-pokemon-firered-leafgreen' in publicados:
             url='/post/detonado-pokemon-firered-leafgreen/'
@@ -239,12 +246,24 @@ function showLibrary(){
    const marcas=new Set(Array.isArray(ids.done)?ids.done:[])
    ids=ordemRondo.map((id,i)=>marcas.has(id)?'c'+(i+1):'').filter(Boolean)
   }
+  const bonk=card.dataset.key==='ouc.bonk.pce.1'
+  let proximaBonk
+  if(bonk){
+   const ordem='f11 f12 f13 f14 huey f21 f22 f23 f24 f25 f26 f27 gladdis f31 f32 f33 f34 f35 kongo f41 pedro f51 f52 f53 f54 f55 queda ovos revanche trator drool'.split(' ')
+   const marcas=new Set(Array.isArray(ids.done)?ids.done:[])
+   proximaBonk=ordem.find(k=>!marcas.has(k)&&!(ids.hero==='Ir direto'&&['f33','f34'].includes(k)))
+   ids=ordem.map((k,i)=>marcas.has(k)?'c'+(i+1):'').filter(Boolean)
+  }
   let n=0,next=0
   for(let j=1;j<=max;j++)if(ids.includes('c'+j))n++;else if(!next)next=j
   card.querySelector('span').textContent=n+' de '+max+' etapas'
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
+  if(bonk){
+   a.href=card.dataset.url+'#'+(proximaBonk||'lista')
+   if(!proximaBonk)a.textContent='Conferir lista'
+  }
   if(rondo){
    a.href=card.dataset.url+'#'+(ordemRondo[next-1]||'revisao')
    card.querySelector('span').textContent=n+'/29 objetivos'

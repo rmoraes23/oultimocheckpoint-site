@@ -22,6 +22,10 @@ def hub(local=False, publicados=(), smw=None):
             sections=sections.replace('<h4>Mega Drive</h4>', '<h4>Mega Drive</h4>'+card, 1)
         url='/post/detonado-sonic-cd-sega-cd/'
         sections+=f"""<div class="shelf"><h4>Sega CD</h4><div class="game" data-url="{url}" data-key="ouc.soniccd.v1"><img src="/img/dicas/sonic-cd/titulo.png" alt="Sonic CD"><div><small>Sega CD • 1993</small><h2>Sonic CD</h2><span>21 atos</span><progress max="21" value="0"></progress><a class="action" href="{url}#ficha">Começar ▶</a> <a href="{url}#fim">Checklist</a></div></div></div>"""
+        rondo='detonado-castlevania-rondo-of-blood-pc-engine'
+        if rondo in publicados:
+            url=f'/post/{rondo}/'
+            sections+=f"""<div class="shelf"><h4>PC Engine</h4><div class="game" data-url="{url}" data-key="ouc.rondo.pce.1"><img src="/images/posts/rondo-pce.png" alt="Castlevania Rondo of Blood"><div><small>Super CD-ROM² • 1993</small><h2>Castlevania: Rondo of Blood</h2><span>13 fases • 4 resgates • 12 confrontos</span><progress max="29" value="0"></progress><a class="action" href="{url}#f0">Começar ▶</a> <a href="{url}#mapa">Rotas</a> <a href="{url}#revisao">100%</a></div></div></div>"""
         gba=''
         if 'detonado-pokemon-firered-leafgreen' in publicados:
             url='/post/detonado-pokemon-firered-leafgreen/'
@@ -229,12 +233,22 @@ function showLibrary(){
    max=card.querySelector('progress').max=({s:14,t:13,k:12})[hero]||14
    ids=(ids.profiles?.[hero]?.done||[]).map(i=>'c'+(i+1))
   }
+  const rondo=card.dataset.key==='ouc.rondo.pce.1'
+  const ordemRondo='f0 f1 wyvern maria f2 lobo f3 minotauro f4 dullahan f5 morte f6 shaft annette f7 fantasma f8 dracula serpente f2p golem tera f3p dogether iris f4p carmilla f5p'.split(' ')
+  if(rondo){
+   const marcas=new Set(Array.isArray(ids.done)?ids.done:[])
+   ids=ordemRondo.map((id,i)=>marcas.has(id)?'c'+(i+1):'').filter(Boolean)
+  }
   let n=0,next=0
   for(let j=1;j<=max;j++)if(ids.includes('c'+j))n++;else if(!next)next=j
   card.querySelector('span').textContent=n+' de '+max+' etapas'
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
+  if(rondo){
+   a.href=card.dataset.url+'#'+(ordemRondo[next-1]||'revisao')
+   card.querySelector('span').textContent=n+'/29 objetivos'
+  }
   if(mmx){
    a.href=card.dataset.url+'#start'
    card.querySelector('span').textContent=n+' de '+max+' objetivos'

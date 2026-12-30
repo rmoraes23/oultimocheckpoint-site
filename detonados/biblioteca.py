@@ -25,7 +25,7 @@ def hub(local=False, publicados=(), smw=None):
         rondo='detonado-castlevania-rondo-of-blood-pc-engine'
         if rondo in publicados:
             url=f'/post/{rondo}/'
-            sections+=f"""<div class="shelf"><h4>PC Engine</h4><div class="game" data-url="{url}" data-key="ouc.rondo.pce.1"><img src="/images/posts/rondo-pce.png" alt="Castlevania Rondo of Blood"><div><small>Super CD-ROM² • 1993</small><h2>Castlevania: Rondo of Blood</h2><span>13 fases • 4 resgates • 12 confrontos</span><progress max="29" value="0"></progress><a class="action" href="{url}#f0">Começar ▶</a> <a href="{url}#mapa">Rotas</a> <a href="{url}#revisao">100%</a></div></div></div>"""
+            sections+=f"""<div class="shelf"><h4>PC Engine</h4><div class="game" data-url="{url}" data-key="ouc.rondo.pce.1"><img src="/images/posts/rondo-pce-capa.jpg" alt="Castlevania Rondo of Blood"><div><small>Super CD-ROM² • 1993</small><h2>Castlevania: Rondo of Blood</h2><span>13 fases • 4 resgates • 12 confrontos</span><progress max="29" value="0"></progress><a class="action" href="{url}#f0">Começar ▶</a> <a href="{url}#mapa">Rotas</a> <a href="{url}#revisao">100%</a></div></div></div>"""
         gba=''
         if 'detonado-pokemon-firered-leafgreen' in publicados:
             url='/post/detonado-pokemon-firered-leafgreen/'

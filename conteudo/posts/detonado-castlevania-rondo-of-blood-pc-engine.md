@@ -8,7 +8,7 @@ console: "PC Engine"
 category: "dicas"
 jogo: "Castlevania: Rondo of Blood"
 franquia: "Castlevania"
-coverImage: "/images/posts/rondo-pce.png"
+coverImage: "/images/posts/rondo-pce-capa.jpg"
 guia: "rondo-pce.html"
 tags: ["Castlevania", "Rondo of Blood", "PC Engine", "Konami", "Detonado"]
 ---

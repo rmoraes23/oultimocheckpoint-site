@@ -8,7 +8,7 @@ console: "PC Engine"
 category: "historias"
 jogo: "Castlevania: Rondo of Blood"
 franquia: "Castlevania"
-coverImage: "/images/posts/rondo-pce.png"
+coverImage: "/images/posts/rondo-pce-capa.jpg"
 tags: ["Castlevania", "Rondo of Blood", "PC Engine", "Konami", "História"]
 ---
 
@@ -22,7 +22,13 @@ E ainda teria que decidir por onde queria chegar lá.
 
 O vídeo de abertura começa com uma narração em alemão. Há velas, um ritual e uma vítima preparada para o sacrifício. A cerimônia traz Drácula de volta. Quando a história entrega o controle ao jogador, já tem uma carruagem em disparada e a Morte veio pessoalmente atrás do passageiro.
 
+![Richter na carruagem. A Morte volta a enfrentá-lo na fase 5.](/images/posts/rondo-pce-vgc_01.gif)
+
 A Konami lançou Rondo of Blood no Japão em 29 de outubro de 1993. O CD abriu espaço para vozes gravadas, cenas de animação e uma trilha que parece mudar de assunto bem na hora em que o jogador acha que entendeu o clima do jogo.
+
+![Tela de título do CD japonês](/images/posts/rondo-pce-titulo_screen.jpg)
+
+![Disco original · Akumajō Dracula X](/images/posts/rondo-pce-cartucho.png)
 
 Na abertura, tudo conspira para você esperar uma marcha fúnebre. Aí começa a primeira fase, a vila está em chamas e entra a batida de Divine Bloodlines. Parece até que quem devia estar preocupado é o sujeito que mora no castelo.
 
@@ -31,6 +37,8 @@ Na abertura, tudo conspira para você esperar uma marcha fúnebre. Aí começa a
 Em 1792, Richter Belmont carrega o Vampire Killer e o sobrenome de uma família que Drácula conhece muito bem. O sacerdote Shaft tem um jeito particularmente cruel de garantir a presença do caçador. Entre as jovens levadas pelas forças do conde está Annette, a mulher que Richter ama.
 
 Na vila, a gente vê o tamanho do estrago antes de conhecer todas as vítimas. Tem esqueleto saindo de janela, casas pegando fogo e uma rua que termina diante de uma criatura alada. Quem segue depressa pode atravessar tudo isso sem descobrir que existe outra saída dentro de uma casa.
+
+![O poço da vila. Suba no balde e espere a plataforma da direita chegar ao alcance.](/images/posts/rondo-pce-gameplay_01.jpg)
 
 Essa segunda saída importa porque o castelo tem mais de um caminho. E algumas das pessoas que Richter veio procurar estão justamente nos lugares por onde é possível passar sem saber que faltou alguma coisa.
 
@@ -98,4 +106,4 @@ Para encontrar os quatro resgates e abrir as rotas alternativas, consulte o [det
 
 Confira a [edição japonesa no PC Engine Software Bible](https://www.pcengine.co.uk/HTML_Games/Dracula_X.htm) e as [fases documentadas pelo Castlevania Dungeon](https://castlevaniadungeon.net/games/rondostages.html).
 
-Ilustração editorial de O Último Checkpoint.
+Jogo e artes © Konami. Imagens do acervo do site, incluindo The Video Game Critic.

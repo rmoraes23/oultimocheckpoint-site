@@ -33,6 +33,13 @@ def hub(local=False, publicados=(), smw=None):
                 sections=sections.replace('<h4>PC Engine</h4>', '<h4>PC Engine</h4>'+card, 1)
             else:
                 sections+='<div class="shelf"><h4>PC Engine</h4>'+card+'</div>'
+        if 'detonado-ys-book-i-ii-pc-engine-cd' in publicados:
+            url='/post/detonado-ys-book-i-ii-pc-engine-cd/'
+            card=f"""<div class="game" data-url="{url}" data-key="ouc.ys.pce.1"><img src="/images/posts/ys-pce-boxart.jpg" alt="Capa de Ys Book I &amp; II"><div><small>PC Engine CD • 1989</small><h2>Ys Book I &amp; II</h2><span>57 etapas • 14 chefes</span><progress max="57" value="0"></progress><a class="action" href="{url}#minea">Começar ▶</a> <a href="{url}#rance">Livro II</a> <a href="{url}#mapa">Mapas</a></div></div>"""
+            if '<h4>PC Engine</h4>' in sections:
+                sections=sections.replace('<h4>PC Engine</h4>', '<h4>PC Engine</h4>'+card, 1)
+            else:
+                sections+='<div class="shelf"><h4>PC Engine</h4>'+card+'</div>'
         gba=''
         if 'detonado-pokemon-firered-leafgreen' in publicados:
             url='/post/detonado-pokemon-firered-leafgreen/'
@@ -254,12 +261,21 @@ function showLibrary(){
    proximaBonk=ordem.find(k=>!marcas.has(k)&&!(ids.hero==='Ir direto'&&['f33','f34'].includes(k)))
    ids=ordem.map((k,i)=>marcas.has(k)?'c'+(i+1):'').filter(Boolean)
   }
+  const ys=card.dataset.key==='ouc.ys.pce.1'
+  let proximaYs
+  if(ys){
+   const ordem='minea vaso zeptic reaper feena mascara sino marfim centopeia sara mina1 mina2 roda vampiro goban anel prisao prata foices martelo pedra espelhos lair armadura twin amuleto fact rance moondoria estatuas picareta grifo luz cura porao ponte sapatos gelo kudo folha tarf rosto ramia senha calice refugio pendente drager keith agua morcegos torre orbe cleria dalles gaita darm'.split(' ')
+   const marcas=new Set(Array.isArray(ids.done)?ids.done:[])
+   proximaYs=ordem.slice(ids.hero==='Livro II'?ordem.indexOf('rance'):0).find(k=>!marcas.has(k))
+   ids=ordem.map((k,i)=>marcas.has(k)?'c'+(i+1):'').filter(Boolean)
+  }
   let n=0,next=0
   for(let j=1;j<=max;j++)if(ids.includes('c'+j))n++;else if(!next)next=j
   card.querySelector('span').textContent=n+' de '+max+' etapas'
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
+  if(ys)a.href=card.dataset.url+'#'+(proximaYs||'lista')
   if(bonk){
    a.href=card.dataset.url+'#'+(proximaBonk||'lista')
    if(!proximaBonk)a.textContent='Conferir lista'

@@ -96,6 +96,8 @@ Quer encontrar as vidas escondidas? Abra o [detonado de Bonk’s Adventure](/pos
 
 Em Castlevania, outra ponte esconde um passeio de barco. Conheça [a história de Rondo of Blood](/post/castlevania-rondo-of-blood-a-historia-completa/) ou procure o barqueiro no [detonado de Rondo of Blood](/post/detonado-castlevania-rondo-of-blood-pc-engine/).
 
+Seis dias depois de PC Genjin chegar às lojas japonesas, a Hudson lançou uma aventura bem diferente em CD. Leia [a história de Ys Book I & II](/post/ys-book-i-ii-a-historia-completa/) e consulte o [detonado dos dois livros](/post/detonado-ys-book-i-ii-pc-engine-cd/).
+
 ## Fontes e imagens
 
 A origem nos quadrinhos aparece na [retrospectiva da Hudson](https://www.hudsonentertainment.com/features/detail/The-definitive-Bonk). Veja também a [edição japonesa no GAME Watch](https://game.watch.impress.co.jp/docs/feature/1240350.html), o [manual americano](https://www.tg-16.com/contributors/bernie/Bonks_Adventure/Bonks_Adventure.pdf) e os [segredos no Bonk Compendium](https://bonkzonk.com/guides/bat-guide-3.txt).

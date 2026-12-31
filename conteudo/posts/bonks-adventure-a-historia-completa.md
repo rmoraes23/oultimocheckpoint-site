@@ -100,6 +100,8 @@ Seis dias depois de PC Genjin chegar às lojas japonesas, a Hudson lançou uma a
 
 Antes das cabeçadas de Bonk, uma das atrações do TurboGrafx-16 era um machado que premiava a paciência. Leia [a história de The Legendary Axe](/post/the-legendary-axe-a-historia-completa/) e consulte o [detonado das seis zonas](/post/detonado-the-legendary-axe-pc-engine/).
 
+Em 1990, a Namco levou um herói de máscara aos mesmos cartões que abrigavam Bonk. Leia [a história de Splatterhouse](/post/splatterhouse-a-historia-completa/) e consulte o [detonado das sete fases](/post/detonado-splatterhouse-pc-engine/).
+
 ## Fontes e imagens
 
 A origem nos quadrinhos aparece na [retrospectiva da Hudson](https://www.hudsonentertainment.com/features/detail/The-definitive-Bonk). Veja também a [edição japonesa no GAME Watch](https://game.watch.impress.co.jp/docs/feature/1240350.html), o [manual americano](https://www.tg-16.com/contributors/bernie/Bonks_Adventure/Bonks_Adventure.pdf) e os [segredos no Bonk Compendium](https://bonkzonk.com/guides/bat-guide-3.txt).

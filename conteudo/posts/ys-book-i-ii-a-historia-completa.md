@@ -130,6 +130,8 @@ Seis dias antes de Ys chegar ao PC Engine japonês, um menino das cavernas estre
 
 Um ano antes de Ys chegar ao PC Engine CD japonês, Gogan já precisava acertar a distância de cada golpe em HuCard. Leia [a história de The Legendary Axe](/post/the-legendary-axe-a-historia-completa/) e consulte o [detonado das seis zonas](/post/detonado-the-legendary-axe-pc-engine/).
 
+O fliperama da Namco também tinha vozes gravadas pela equipe. Algumas ficaram pelo caminho na conversão para HuCard. Leia [a história de Splatterhouse](/post/splatterhouse-a-historia-completa/) e consulte o [detonado das sete fases](/post/detonado-splatterhouse-pc-engine/).
+
 ## Fontes e imagens
 
 Confira a [entrevista com Hiromasa Iwasaki](https://www.forgottenworlds.net/blog/an-interview-with-hiromasa-iwasaki), a [ficha da edição em CD](https://www.pcengine.co.uk/HTML_Games/Ys_I_II.htm) e o [registro das cenas do Livro II](https://tk-nz.game.coocan.jp/ysmusic/screen/Shot_YsII_PCE.html).

@@ -146,7 +146,12 @@ def markdown(md):
         if lista: out.append(f'</{lista}>'); lista = None
         par.append(s)
     fecha()
-    return '\n'.join(out)
+    html = '\n'.join(out)
+    if '<p>:::spoiler</p>' in html:
+        html = re.sub(r'<p>:::spoiler</p>(.*?)<p>:::fim</p>',
+                      r'<details class="spoiler-post"><summary style="cursor:pointer;color:inherit;font-weight:bold">Da quinta fase ao final • abrir spoilers</summary>\1</details>',
+                      html, flags=re.S)
+    return html
 
 def _frontmatter(txt):
     m = re.match(r'^---\s*\n(.*?)\n---\s*\n(.*)$', txt, re.S)

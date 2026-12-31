@@ -70,6 +70,8 @@ Para explorar outras saídas, conheça [a história de Rondo of Blood](/post/cas
 
 E, se quiser ver como uma pequena mudança de posição transforma até o jeito de atacar, descubra [Ys Book I & II](/post/ys-book-i-ii-a-historia-completa/) e o [detonado dos dois livros](/post/detonado-ys-book-i-ii-pc-engine-cd/).
 
+Depois do machado de Gogan, vale descobrir o estrago que Rick faz com uma simples tábua. Leia [a história de Splatterhouse](/post/splatterhouse-a-historia-completa/) e consulte o [detonado das sete fases](/post/detonado-splatterhouse-pc-engine/).
+
 ## Fontes e imagens
 
 Consulte o [manual americano](https://www.digitpress.com/library/manuals/3do/legendary_axe.pdf), a [PC Engine Software Bible](https://www.pcengine.co.uk/HTML_Games/Legendary_Axe.htm) e a [Retro Gamer 221](https://pocketmags.com/nl/retro-gamer-magazine/issue-221/articles/the-legendary-axe).

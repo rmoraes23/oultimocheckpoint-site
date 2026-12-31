@@ -110,6 +110,8 @@ Antes de Richter chegar ao PC Engine CD, a Hudson já tinha colocado dois RPGs n
 
 Antes de Richter, outro herói do PC Engine já atravessava uma fortaleza cheia de caminhos falsos. Leia [a história de The Legendary Axe](/post/the-legendary-axe-a-historia-completa/) e consulte o [detonado das seis zonas](/post/detonado-the-legendary-axe-pc-engine/).
 
+Outra capela famosa do PC Engine mudou de aparência ao chegar aos Estados Unidos. Leia [a história de Splatterhouse](/post/splatterhouse-a-historia-completa/) e consulte o [detonado das sete fases](/post/detonado-splatterhouse-pc-engine/).
+
 ## Referências
 
 Confira a [edição japonesa no PC Engine Software Bible](https://www.pcengine.co.uk/HTML_Games/Dracula_X.htm) e as [fases documentadas pelo Castlevania Dungeon](https://castlevaniadungeon.net/games/rondostages.html).

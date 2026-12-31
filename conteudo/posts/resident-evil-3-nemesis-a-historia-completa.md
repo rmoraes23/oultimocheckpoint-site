@@ -114,6 +114,8 @@ O [simulador de escolhas](/post/detonado-resident-evil-3-nemesis-ps1/#mapa) perm
 
 Para encontrar os documentos de Dario e completar o Diário de Jill, abra o [detonado de Resident Evil 3 Nemesis para PS1](/post/detonado-resident-evil-3-nemesis-ps1/).
 
+Enquanto Jill tenta fugir, Leon e Claire chegam à cidade. Veja [a história de Resident Evil 2 e o que muda entre os dois discos](/post/resident-evil-2-a-historia-completa/).
+
 ## Fontes e imagens
 
 Consulte a [cronologia da Capcom](https://game.capcom.com/residentevil/en/re-history.html), a [entrevista com Kazuhiro Aoyama ao Resident Evil Database](https://www.residentevildatabase.com/entrevista-especial-20-anos-de-resident-evil-3-com-kazuhiro-aoyama/) e as [consequências das escolhas no Evil Resource](https://www.evilresource.com/resident-evil-3-nemesis/guides/gameplay/live-selection-outcomes).

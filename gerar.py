@@ -1079,9 +1079,9 @@ def interligar_guias(pagina, atual, posts):
 
 
 def pagina_post(p, posts):
+    from pathlib import Path
     guia_interativo = arquivo_guia(p)
     if guia_interativo:
-        from pathlib import Path
         guia = (Path(AQUI) / 'conteudo/dicas' / guia_interativo).read_text('utf8')
         url = SITE + '/post/' + p['slug'] + '/'
         meta = (f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
@@ -1099,6 +1099,9 @@ def pagina_post(p, posts):
     nome = CATEGORIAS[p['categoria']][0]
     htm, toc = com_ancoras(p['html'])
     htm = ficha_card(htm)
+    if '<p>:::armario-re2</p>' in htm:
+        armario = (Path(AQUI) / 'modelos/armario-re2.html').read_text('utf8')
+        htm = htm.replace('<p>:::armario-re2</p>', armario)
     acervo = ''
     dados = dados_acervo(p)
     if dados:

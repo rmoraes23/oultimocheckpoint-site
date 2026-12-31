@@ -17,5 +17,13 @@ jobs:
       - run: |
           git config user.name "agendador-blog"
           git config user.email "actions@users.noreply.github.com"
-          git commit --allow-empty -m "Publicação agendada $(date -u +%F)"
-          git push
+          # Execuções atrasadas podem começar juntas e disputar o push: quem perder pega o main novo e tenta de novo.
+          for tentativa in 1 2 3 4 5; do
+            git fetch --depth=1 origin main
+            git reset --hard FETCH_HEAD
+            git commit --allow-empty -m "Publicação agendada $(date -u +%F)"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep $((tentativa * 3 + RANDOM % 5))
+          done
+          echo "::error::O push para o main falhou 5 vezes."
+          exit 1

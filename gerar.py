@@ -984,12 +984,26 @@ def identificar_acervo(p):
     return jogo, serie, tipo, titulo, tipo in ('Detonado', 'Guia')
 
 
+# Destacar apenas os artigos desta seleção que já estiverem publicados.
+TERROR_CAPCOM_PS1 = {
+    'detonado-dino-crisis-ps1', 'dino-crisis-a-historia-completa',
+    'detonado-resident-evil-1-ps1', 'resident-evil-1-a-historia-completa',
+    'detonado-resident-evil-2-ps1', 'resident-evil-2-a-historia-completa',
+    'detonado-resident-evil-3-nemesis-ps1', 'resident-evil-3-nemesis-a-historia-completa',
+}
+
+
+def terror_relacionado(origem, destino):
+    return (origem in TERROR_CAPCOM_PS1 and destino in TERROR_CAPCOM_PS1
+            and ('dino-crisis' in origem) != ('dino-crisis' in destino))
+
+
 def acervo_relacionado(atual, posts, existentes, cards=()):
     dados = dados_acervo(atual)
     if not dados:
         return ''
     jogo, serie, _, _, em_guia = dados
-    diretos, franquia, consoles = [], [], {}
+    diretos, franquia, consoles, terror = [], [], {}, []
     for p in posts:
         slug = p['slug']
         if slug == atual['slug'] or slug in existentes:
@@ -998,6 +1012,9 @@ def acervo_relacionado(atual, posts, existentes, cards=()):
         if not info:
             continue
         alvo, familia, tipo, titulo, guia = info
+        if terror_relacionado(atual['slug'], slug):
+            terror.append((titulo, tipo, slug))
+            continue
         if em_guia and guia and (arquivo_guia(atual) or (ATLAS and atual['slug'] in biblioteca.games)):
             continue
         if alvo == jogo:
@@ -1020,6 +1037,8 @@ def acervo_relacionado(atual, posts, existentes, cards=()):
         partes.append('<h3>Sobre este jogo</h3>' + lista(diretos))
     if franquia:
         partes.append(f'<h3>Mais de {esc(serie)}</h3>' + lista(franquia))
+    if terror:
+        partes.append('<h3>Terror da Capcom no PlayStation</h3>' + lista(terror))
     if consoles:
         rotulo = 'Análises e histórias por console' if em_guia and (arquivo_guia(atual) or (ATLAS and atual['slug'] in biblioteca.games)) else 'Análises, histórias e guias por console'
         grupos = ''.join(f'<details><summary>{esc(c)} ({len(itens)})</summary>{lista(itens)}</details>'
@@ -1037,6 +1056,8 @@ def interligar_guias(pagina, atual, posts):
     for outro in posts:
         slug = outro['slug']
         if slug == atual['slug'] or slug in existentes:
+            continue
+        if terror_relacionado(atual['slug'], slug):
             continue
         info = dados_acervo(outro)
         if not info or not info[4]:

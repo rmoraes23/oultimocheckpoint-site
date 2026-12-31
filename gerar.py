@@ -147,10 +147,12 @@ def markdown(md):
         par.append(s)
     fecha()
     html = '\n'.join(out)
-    if '<p>:::spoiler</p>' in html:
-        html = re.sub(r'<p>:::spoiler</p>(.*?)<p>:::fim</p>',
-                      r'<details class="spoiler-post"><summary style="cursor:pointer;color:inherit;font-weight:bold">Da quinta fase ao final • abrir spoilers</summary>\1</details>',
-                      html, flags=re.S)
+    if '<p>:::spoiler' in html:
+        def spoiler(m):
+            titulo = m[1] or 'Da quinta fase ao final'
+            return (f'<details class="spoiler-post"><summary style="cursor:pointer;color:inherit;font-weight:bold">'
+                    f'{titulo} • abrir spoilers</summary>{m[2]}</details>')
+        html = re.sub(r'<p>:::spoiler(?: ([^<]+))?</p>(.*?)<p>:::fim</p>', spoiler, html, flags=re.S)
     return html
 
 def _frontmatter(txt):

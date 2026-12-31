@@ -73,12 +73,15 @@ def hub(local=False, publicados=(), smw=None):
             url='/post/detonado-pokemon-platinum/'
             sections+=f"""<div class="shelf"><h4>Nintendo DS</h4><div class="game" data-url="{url}" data-key="ouc.platinum.1"><img src="/img/dicas/pokemon-platinum/capa.png" alt="Giratina"><div><small>DS • 2008</small><h2>Pokémon Platinum</h2><span>49 etapas</span><progress max="49" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#dex">Pokédex</a> <a href="{url}#puzzles">Mundo Distorcido</a></div></div></div>"""
         sotn = 'detonado-castlevania-symphony-of-the-night-ps1'
-        ps1 = {'detonado-resident-evil-2-ps1', 'detonado-mega-man-x4-ps1', sotn}.intersection(publicados)
+        ps1 = {'detonado-resident-evil-3-nemesis-ps1', 'detonado-resident-evil-2-ps1', 'detonado-mega-man-x4-ps1', sotn}.intersection(publicados)
         if ps1:
             sections+='<div class="shelf"><h4>PlayStation</h4>'
         if 'detonado-resident-evil-2-ps1' in publicados:
             url='/post/detonado-resident-evil-2-ps1/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.re2.ps1.v1"><img src="/img/dicas/resident-evil-2/steam0.jpg" alt="Resident Evil 2"><div><small>PS1 • 1998</small><h2>Resident Evil 2</h2><span>4 campanhas</span><progress max="30" value="0"></progress><a class="action" href="{url}#campanha">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a></div></div>"""
+        if 'detonado-resident-evil-3-nemesis-ps1' in publicados:
+            url='/post/detonado-resident-evil-3-nemesis-ps1/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.re3.ps1.1"><img src="/images/posts/re3-ps1-boxart.jpg" alt="Resident Evil 3 Nemesis"><div><small>PS1 • 1999</small><h2>Resident Evil 3 Nemesis</h2><span>40 etapas • 10 decisões</span><progress max="40" value="0"></progress><a class="action" href="{url}#e1">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a> <a href="{url}#mapa">Escolhas</a></div></div>"""
         if 'detonado-mega-man-x4-ps1' in publicados:
             url='/post/detonado-mega-man-x4-ps1/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.mmx4.ps1.1"><img src="/images/posts/mega-man-x4-guia.jpg" alt="Mega Man X4"><div><small>PS1 • 1997</small><h2>Mega Man X4</h2><span>2 campanhas</span><progress max="72" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Chefes</a> <a href="{url}#codigos">Códigos</a></div></div>"""
@@ -275,8 +278,8 @@ function showLibrary(){
    proximaBonk=ordem.find(k=>!marcas.has(k)&&!(ids.hero==='Ir direto'&&['f33','f34'].includes(k)))
    ids=ordem.map((k,i)=>marcas.has(k)?'c'+(i+1):'').filter(Boolean)
   }
-  const etapasPC=['ouc.axe.pce.1','ouc.splatter.pce.1'].includes(card.dataset.key)
-  if(etapasPC)ids=(Array.isArray(ids.done)?ids.done:[]).filter(k=>/^e[0-9]+$/.test(k)).map(k=>'c'+k.slice(1))
+  const etapasE=['ouc.re3.ps1.1','ouc.axe.pce.1','ouc.splatter.pce.1'].includes(card.dataset.key)
+  if(etapasE)ids=(Array.isArray(ids.done)?ids.done:[]).filter(k=>/^e[0-9]+$/.test(k)).map(k=>'c'+k.slice(1))
   const ys=card.dataset.key==='ouc.ys.pce.1'
   let proximaYs
   if(ys){
@@ -291,7 +294,7 @@ function showLibrary(){
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
-  if(etapasPC)a.href=card.dataset.url+(next?'#e'+next:'#lista')
+  if(etapasE)a.href=card.dataset.url+(next?'#e'+next:'#lista')
   if(ys)a.href=card.dataset.url+'#'+(proximaYs||'lista')
   if(bonk){
    a.href=card.dataset.url+'#'+(proximaBonk||'lista')

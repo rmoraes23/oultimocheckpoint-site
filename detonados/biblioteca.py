@@ -40,6 +40,13 @@ def hub(local=False, publicados=(), smw=None):
                 sections=sections.replace('<h4>PC Engine</h4>', '<h4>PC Engine</h4>'+card, 1)
             else:
                 sections+='<div class="shelf"><h4>PC Engine</h4>'+card+'</div>'
+        if 'detonado-the-legendary-axe-pc-engine' in publicados:
+            url='/post/detonado-the-legendary-axe-pc-engine/'
+            card=f"""<div class="game" data-url="{url}" data-key="ouc.axe.pce.1"><img src="/images/posts/axe-pce-boxart.jpg" alt="Capa de The Legendary Axe"><div><small>HuCard • 1988</small><h2>The Legendary Axe</h2><span>20 etapas • 17 extras</span><progress max="20" value="0"></progress><a class="action" href="{url}#e1">Começar ▶</a> <a href="{url}#segredos">Segredos</a> <a href="{url}#mapa">Fortaleza</a></div></div>"""
+            if '<h4>PC Engine</h4>' in sections:
+                sections=sections.replace('<h4>PC Engine</h4>', '<h4>PC Engine</h4>'+card, 1)
+            else:
+                sections+='<div class="shelf"><h4>PC Engine</h4>'+card+'</div>'
         gba=''
         if 'detonado-pokemon-firered-leafgreen' in publicados:
             url='/post/detonado-pokemon-firered-leafgreen/'
@@ -261,6 +268,8 @@ function showLibrary(){
    proximaBonk=ordem.find(k=>!marcas.has(k)&&!(ids.hero==='Ir direto'&&['f33','f34'].includes(k)))
    ids=ordem.map((k,i)=>marcas.has(k)?'c'+(i+1):'').filter(Boolean)
   }
+  const axe=card.dataset.key==='ouc.axe.pce.1'
+  if(axe)ids=(Array.isArray(ids.done)?ids.done:[]).filter(k=>/^e[0-9]+$/.test(k)).map(k=>'c'+k.slice(1))
   const ys=card.dataset.key==='ouc.ys.pce.1'
   let proximaYs
   if(ys){
@@ -275,6 +284,7 @@ function showLibrary(){
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
+  if(axe)a.href=card.dataset.url+(next?'#e'+next:'#lista')
   if(ys)a.href=card.dataset.url+'#'+(proximaYs||'lista')
   if(bonk){
    a.href=card.dataset.url+'#'+(proximaBonk||'lista')

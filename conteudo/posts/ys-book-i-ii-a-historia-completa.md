@@ -128,6 +128,8 @@ Outra história contada em CD começa com Richter Belmont. Leia [a história de 
 
 Seis dias antes de Ys chegar ao PC Engine japonês, um menino das cavernas estreou em HuCard. Conheça [a história de Bonk’s Adventure](/post/bonks-adventure-a-historia-completa/) e procure as vidas escondidas no [detonado de Bonk](/post/detonado-bonks-adventure-pc-engine/).
 
+Um ano antes de Ys chegar ao PC Engine CD japonês, Gogan já precisava acertar a distância de cada golpe em HuCard. Leia [a história de The Legendary Axe](/post/the-legendary-axe-a-historia-completa/) e consulte o [detonado das seis zonas](/post/detonado-the-legendary-axe-pc-engine/).
+
 ## Fontes e imagens
 
 Confira a [entrevista com Hiromasa Iwasaki](https://www.forgottenworlds.net/blog/an-interview-with-hiromasa-iwasaki), a [ficha da edição em CD](https://www.pcengine.co.uk/HTML_Games/Ys_I_II.htm) e o [registro das cenas do Livro II](https://tk-nz.game.coocan.jp/ysmusic/screen/Shot_YsII_PCE.html).

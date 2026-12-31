@@ -108,6 +108,8 @@ Se você gostou de descobrir um caminho novo ao cair de uma ponte, experimente f
 
 Antes de Richter chegar ao PC Engine CD, a Hudson já tinha colocado dois RPGs no mesmo disco. Leia [a história de Ys Book I & II](/post/ys-book-i-ii-a-historia-completa/) e consulte o [detonado dos dois livros](/post/detonado-ys-book-i-ii-pc-engine-cd/).
 
+Antes de Richter, outro herói do PC Engine já atravessava uma fortaleza cheia de caminhos falsos. Leia [a história de The Legendary Axe](/post/the-legendary-axe-a-historia-completa/) e consulte o [detonado das seis zonas](/post/detonado-the-legendary-axe-pc-engine/).
+
 ## Referências
 
 Confira a [edição japonesa no PC Engine Software Bible](https://www.pcengine.co.uk/HTML_Games/Dracula_X.htm) e as [fases documentadas pelo Castlevania Dungeon](https://castlevaniadungeon.net/games/rondostages.html).

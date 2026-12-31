@@ -98,6 +98,8 @@ Em Castlevania, outra ponte esconde um passeio de barco. Conheça [a história d
 
 Seis dias depois de PC Genjin chegar às lojas japonesas, a Hudson lançou uma aventura bem diferente em CD. Leia [a história de Ys Book I & II](/post/ys-book-i-ii-a-historia-completa/) e consulte o [detonado dos dois livros](/post/detonado-ys-book-i-ii-pc-engine-cd/).
 
+Antes das cabeçadas de Bonk, uma das atrações do TurboGrafx-16 era um machado que premiava a paciência. Leia [a história de The Legendary Axe](/post/the-legendary-axe-a-historia-completa/) e consulte o [detonado das seis zonas](/post/detonado-the-legendary-axe-pc-engine/).
+
 ## Fontes e imagens
 
 A origem nos quadrinhos aparece na [retrospectiva da Hudson](https://www.hudsonentertainment.com/features/detail/The-definitive-Bonk). Veja também a [edição japonesa no GAME Watch](https://game.watch.impress.co.jp/docs/feature/1240350.html), o [manual americano](https://www.tg-16.com/contributors/bernie/Bonks_Adventure/Bonks_Adventure.pdf) e os [segredos no Bonk Compendium](https://bonkzonk.com/guides/bat-guide-3.txt).

@@ -986,6 +986,7 @@ def identificar_acervo(p):
 
 # Destacar apenas os artigos desta seleção que já estiverem publicados.
 TERROR_CAPCOM_PS1 = {
+    'detonado-dino-crisis-2-ps1', 'dino-crisis-2-a-historia-completa',
     'detonado-dino-crisis-ps1', 'dino-crisis-a-historia-completa',
     'detonado-resident-evil-1-ps1', 'resident-evil-1-a-historia-completa',
     'detonado-resident-evil-2-ps1', 'resident-evil-2-a-historia-completa',

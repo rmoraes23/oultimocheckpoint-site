@@ -75,4 +75,6 @@ E você: o seu Master System tinha o Alex Kidd na memória? E me conta a verdade
 
 Também no Master System, relembre [como escolhi Castle of Illusion](/post/castle-of-illusion-master-system-a-historia/) ou acompanhe o [detonado das sete joias do Mickey](/post/detonado-castle-of-illusion-master-system/).
 
+O Sonic vinha na memória do meu Master System III. Contei [como finalmente passei pelo último chefe](/post/sonic-the-hedgehog-master-system-a-historia/) e preparei um [detonado com as seis esmeraldas](/post/detonado-sonic-the-hedgehog-master-system/).
+
 *Imagens: ScreenScraper.fr. Todos os jogos e marcas pertencem aos seus respectivos donos.*

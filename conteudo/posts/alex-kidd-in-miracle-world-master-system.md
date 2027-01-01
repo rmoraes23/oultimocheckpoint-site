@@ -73,4 +73,6 @@ Vale, e não só pela nostalgia. *Alex Kidd in Miracle World* é um jogo de plat
 
 E você: o seu Master System tinha o Alex Kidd na memória? E me conta a verdade — você já perdeu uma vida no jokenpô a uma fase do fim e teve que respirar fundo para não desligar o console?
 
+Também no Master System, relembre [como escolhi Castle of Illusion](/post/castle-of-illusion-master-system-a-historia/) ou acompanhe o [detonado das sete joias do Mickey](/post/detonado-castle-of-illusion-master-system/).
+
 *Imagens: ScreenScraper.fr. Todos os jogos e marcas pertencem aos seus respectivos donos.*

@@ -985,7 +985,8 @@ def identificar_acervo(p):
 
 
 # Destacar apenas os artigos desta seleção que já estiverem publicados.
-TERROR_CAPCOM_PS1 = {
+TERROR_PS1 = {
+    'detonado-silent-hill-ps1', 'silent-hill-a-historia-completa',
     'detonado-dino-crisis-2-ps1', 'dino-crisis-2-a-historia-completa',
     'detonado-dino-crisis-ps1', 'dino-crisis-a-historia-completa',
     'detonado-resident-evil-1-ps1', 'resident-evil-1-a-historia-completa',
@@ -995,8 +996,9 @@ TERROR_CAPCOM_PS1 = {
 
 
 def terror_relacionado(origem, destino):
-    return (origem in TERROR_CAPCOM_PS1 and destino in TERROR_CAPCOM_PS1
-            and ('dino-crisis' in origem) != ('dino-crisis' in destino))
+    return (origem in TERROR_PS1 and destino in TERROR_PS1
+            and any((serie in origem) != (serie in destino)
+                    for serie in ('dino-crisis', 'silent-hill', 'resident-evil')))
 
 
 def acervo_relacionado(atual, posts, existentes, cards=()):
@@ -1039,7 +1041,7 @@ def acervo_relacionado(atual, posts, existentes, cards=()):
     if franquia:
         partes.append(f'<h3>Mais de {esc(serie)}</h3>' + lista(franquia))
     if terror:
-        partes.append('<h3>Terror da Capcom no PlayStation</h3>' + lista(terror))
+        partes.append('<h3>Terror no PlayStation</h3>' + lista(terror))
     if consoles:
         rotulo = 'Análises e histórias por console' if em_guia and (arquivo_guia(atual) or (ATLAS and atual['slug'] in biblioteca.games)) else 'Análises, histórias e guias por console'
         grupos = ''.join(f'<details><summary>{esc(c)} ({len(itens)})</summary>{lista(itens)}</details>'

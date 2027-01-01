@@ -73,7 +73,7 @@ def hub(local=False, publicados=(), smw=None):
             url='/post/detonado-pokemon-platinum/'
             sections+=f"""<div class="shelf"><h4>Nintendo DS</h4><div class="game" data-url="{url}" data-key="ouc.platinum.1"><img src="/img/dicas/pokemon-platinum/capa.png" alt="Giratina"><div><small>DS • 2008</small><h2>Pokémon Platinum</h2><span>49 etapas</span><progress max="49" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#dex">Pokédex</a> <a href="{url}#puzzles">Mundo Distorcido</a></div></div></div>"""
         sotn = 'detonado-castlevania-symphony-of-the-night-ps1'
-        ps1 = {'detonado-dino-crisis-2-ps1', 'detonado-dino-crisis-ps1', 'detonado-resident-evil-1-ps1', 'detonado-resident-evil-3-nemesis-ps1', 'detonado-resident-evil-2-ps1', 'detonado-mega-man-x4-ps1', sotn}.intersection(publicados)
+        ps1 = {'detonado-silent-hill-ps1', 'detonado-dino-crisis-2-ps1', 'detonado-dino-crisis-ps1', 'detonado-resident-evil-1-ps1', 'detonado-resident-evil-3-nemesis-ps1', 'detonado-resident-evil-2-ps1', 'detonado-mega-man-x4-ps1', sotn}.intersection(publicados)
         if ps1:
             sections+='<div class="shelf"><h4>PlayStation</h4>'
         if 'detonado-resident-evil-2-ps1' in publicados:
@@ -82,6 +82,9 @@ def hub(local=False, publicados=(), smw=None):
         if 'detonado-dino-crisis-ps1' in publicados:
             url='/post/detonado-dino-crisis-ps1/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.dino.ps1.1"><img src="/images/posts/dino-ps1-boxart.jpg" alt="Dino Crisis"><div><small>PS1 • 1999</small><h2>Dino Crisis</h2><span>47 etapas • 3 finais</span><progress max="47" value="0"></progress><a class="action" href="{url}#e1">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a> <a href="{url}#finais">Finais</a></div></div>"""
+        if 'detonado-silent-hill-ps1' in publicados:
+            url='/post/detonado-silent-hill-ps1/'
+            sections+=f"""<div class="game" data-url="{url}" data-key="ouc.sh1.ps1.v1"><img src="/images/posts/silent-hill-ps1-boxart.jpg" alt="Silent Hill"><div><small>PS1 • 1999</small><h2>Silent Hill</h2><span>60 etapas • 5 finais</span><progress max="60" value="0"></progress><a class="action" href="{url}#e1">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a> <a href="{url}#finais">Finais</a></div></div>"""
         if 'detonado-dino-crisis-2-ps1' in publicados:
             url='/post/detonado-dino-crisis-2-ps1/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.dino2.ps1.1"><img src="/images/posts/dino2-ps1-steam0.jpg" alt="Dino Crisis 2"><div><small>PS1 • 2000</small><h2>Dino Crisis 2</h2><span>45 etapas • 11 fichas</span><progress max="45" value="0"></progress><a class="action" href="{url}#e1">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a> <a href="{url}#fichas">Dino Files</a></div></div>"""
@@ -287,6 +290,8 @@ function showLibrary(){
    proximaBonk=ordem.find(k=>!marcas.has(k)&&!(ids.hero==='Ir direto'&&['f33','f34'].includes(k)))
    ids=ordem.map((k,i)=>marcas.has(k)?'c'+(i+1):'').filter(Boolean)
   }
+  const sh1=card.dataset.key==='ouc.sh1.ps1.v1'
+  if(sh1)ids=(Array.isArray(ids)?ids:[]).filter(k=>/^t[0-9]+$/.test(k)).map(k=>'c'+k.slice(1))
   const dino2=card.dataset.key==='ouc.dino2.ps1.1'
   const dino=dino2||card.dataset.key==='ouc.dino.ps1.1'
   const re1=card.dataset.key==='ouc.re1.ps1.1'
@@ -311,7 +316,7 @@ function showLibrary(){
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
-  if(dino)a.href=card.dataset.url+(next?'#e'+next:(dino2?'#fichas':'#finais'))
+  if(sh1||dino)a.href=card.dataset.url+(next?'#e'+next:(dino2?'#fichas':'#finais'))
   if(re1){
    card.querySelector('span').textContent=(campanhaRE==='J'?'Jill':'Chris')+' • '+n+' de 47 etapas'
    a.href=card.dataset.url+(next?'#e'+next:'#finais')

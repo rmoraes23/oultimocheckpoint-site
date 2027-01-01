@@ -72,6 +72,9 @@ def hub(local=False, publicados=(), smw=None):
         if 'detonado-pokemon-platinum' in publicados:
             url='/post/detonado-pokemon-platinum/'
             sections+=f"""<div class="shelf"><h4>Nintendo DS</h4><div class="game" data-url="{url}" data-key="ouc.platinum.1"><img src="/img/dicas/pokemon-platinum/capa.png" alt="Giratina"><div><small>DS • 2008</small><h2>Pokémon Platinum</h2><span>49 etapas</span><progress max="49" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#dex">Pokédex</a> <a href="{url}#puzzles">Mundo Distorcido</a></div></div></div>"""
+        if 'detonado-alex-kidd-in-miracle-world-master-system' in publicados:
+            url='/post/detonado-alex-kidd-in-miracle-world-master-system/'
+            sections+=f"""<div class="shelf"><h4>Master System</h4><div class="game" data-url="{url}" data-key="ouc.ak.mw.ms.v1"><img src="/guias-ilustrados/alex-kidd-ms/boxart.jpg" alt="Alex Kidd in Miracle World"><div><small>Master System • 1986</small><h2>Alex Kidd in Miracle World</h2><span>17 fases</span><progress max="17" value="0"></progress><a class="action" href="{url}#f1">Começar ▶</a> <a href="{url}#janken">Jokenpô</a> <a href="{url}#coroa">Coroa</a></div></div></div>"""
         sotn = 'detonado-castlevania-symphony-of-the-night-ps1'
         ps1 = {'detonado-silent-hill-ps1', 'detonado-dino-crisis-2-ps1', 'detonado-dino-crisis-ps1', 'detonado-resident-evil-1-ps1', 'detonado-resident-evil-3-nemesis-ps1', 'detonado-resident-evil-2-ps1', 'detonado-mega-man-x4-ps1', sotn}.intersection(publicados)
         if ps1:
@@ -293,6 +296,8 @@ function showLibrary(){
    proximaBonk=ordem.find(k=>!marcas.has(k)&&!(ids.hero==='Ir direto'&&['f33','f34'].includes(k)))
    ids=ordem.map((k,i)=>marcas.has(k)?'c'+(i+1):'').filter(Boolean)
   }
+  const alex=card.dataset.key==='ouc.ak.mw.ms.v1'
+  if(alex)ids=(Array.isArray(ids)?ids:[]).filter(k=>/^ok[0-9]+$/.test(k)).map(k=>'c'+k.slice(2))
   const silentHill=['ouc.sh1.ps1.v1','ouc.sh2.ps2.v1'].includes(card.dataset.key)
   if(silentHill)ids=(Array.isArray(ids)?ids:[]).filter(k=>/^t[0-9]+$/.test(k)).map(k=>'c'+k.slice(1))
   const dino2=card.dataset.key==='ouc.dino2.ps1.1'
@@ -319,6 +324,10 @@ function showLibrary(){
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
+  if(alex){
+   card.querySelector('span').textContent=n+' de '+max+' fases'
+   a.href=card.dataset.url+(next?'#f'+next:'#coroa')
+  }
   if(silentHill||dino)a.href=card.dataset.url+(next?'#e'+next:(dino2?'#fichas':'#finais'))
   if(re1){
    card.querySelector('span').textContent=(campanhaRE==='J'?'Jill':'Chris')+' • '+n+' de 47 etapas'

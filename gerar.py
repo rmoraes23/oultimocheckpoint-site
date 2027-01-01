@@ -1106,8 +1106,10 @@ def interligar_guias(pagina, atual, posts):
 def pagina_post(p, posts):
     from pathlib import Path
     guia_interativo = arquivo_guia(p)
-    if guia_interativo:
-        guia = (Path(AQUI) / 'conteudo/dicas' / guia_interativo).read_text('utf8')
+    revista = Path(AQUI) / 'conteudo/revistas' / (p['slug'] + '.html')
+    if guia_interativo or (p['categoria'] == 'historias' and revista.is_file()):
+        arquivo = Path(AQUI) / 'conteudo/dicas' / guia_interativo if guia_interativo else revista
+        guia = arquivo.read_text('utf8')
         url = SITE + '/post/' + p['slug'] + '/'
         meta = (f'<link rel="canonical" href="{url}"><meta property="og:url" content="{url}">'
                 f'<meta property="og:title" content="{esc(p["titulo"])}"><meta property="og:type" content="article">'

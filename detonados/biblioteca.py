@@ -102,6 +102,9 @@ def hub(local=False, publicados=(), smw=None):
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.sotn.ps1.1"><img src="/images/posts/symphony-ps1-guia.jpg" alt="Castlevania Symphony of the Night"><div><small>PS1 • 1997</small><h2>Castlevania: Symphony of the Night</h2><span>30 etapas</span><progress max="30" value="0"></progress><a class="action" href="{url}#start">Começar ▶</a> <a href="{url}#mapa">Mapas</a> <a href="{url}#finais">Finais</a></div></div>"""
         if ps1:
             sections+='</div>'
+        if 'detonado-silent-hill-2-ps2' in publicados:
+            url='/post/detonado-silent-hill-2-ps2/'
+            sections+=f"""<div class="shelf"><h4>PlayStation 2</h4><div class="game" data-url="{url}" data-key="ouc.sh2.ps2.v1"><img src="/images/posts/silent-hill-2-ps2-boxart.jpg" alt="Silent Hill 2"><div><small>PS2 • 2001</small><h2>Silent Hill 2</h2><span>76 etapas • 6 finais</span><progress max="76" value="0"></progress><a class="action" href="{url}#e1">Começar ▶</a> <a href="{url}#puzzles">Puzzles</a> <a href="{url}#finais">Finais</a></div></div></div>"""
         if 'detonado-ducktales-nes' in publicados:
             url='/post/detonado-ducktales-nes/'
             sections+=f"""<div class="shelf"><h4>Nintendo (NES)</h4><div class="game" data-url="{url}" data-key="ouc.ducktales.nes.1"><img src="/guias-ilustrados/ducktales-nes/boxart.jpg" alt="DuckTales do NES"><div><small>NES • 1989</small><h2>DuckTales</h2><span>23 trechos • 21 segredos</span><progress max="23" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Segredos</a> <a href="{url}#finais">Finais</a> <a href="{url}#musica">The Moon</a></div></div></div>"""
@@ -290,8 +293,8 @@ function showLibrary(){
    proximaBonk=ordem.find(k=>!marcas.has(k)&&!(ids.hero==='Ir direto'&&['f33','f34'].includes(k)))
    ids=ordem.map((k,i)=>marcas.has(k)?'c'+(i+1):'').filter(Boolean)
   }
-  const sh1=card.dataset.key==='ouc.sh1.ps1.v1'
-  if(sh1)ids=(Array.isArray(ids)?ids:[]).filter(k=>/^t[0-9]+$/.test(k)).map(k=>'c'+k.slice(1))
+  const silentHill=['ouc.sh1.ps1.v1','ouc.sh2.ps2.v1'].includes(card.dataset.key)
+  if(silentHill)ids=(Array.isArray(ids)?ids:[]).filter(k=>/^t[0-9]+$/.test(k)).map(k=>'c'+k.slice(1))
   const dino2=card.dataset.key==='ouc.dino2.ps1.1'
   const dino=dino2||card.dataset.key==='ouc.dino.ps1.1'
   const re1=card.dataset.key==='ouc.re1.ps1.1'
@@ -316,7 +319,7 @@ function showLibrary(){
   card.querySelector('progress').value=n
   const a=card.querySelector('a')
   a.href=card.dataset.url+(next?'#c'+next:'#lista')
-  if(sh1||dino)a.href=card.dataset.url+(next?'#e'+next:(dino2?'#fichas':'#finais'))
+  if(silentHill||dino)a.href=card.dataset.url+(next?'#e'+next:(dino2?'#fichas':'#finais'))
   if(re1){
    card.querySelector('span').textContent=(campanhaRE==='J'?'Jill':'Chris')+' • '+n+' de 47 etapas'
    a.href=card.dataset.url+(next?'#e'+next:'#finais')

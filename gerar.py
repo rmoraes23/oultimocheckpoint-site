@@ -985,7 +985,8 @@ def identificar_acervo(p):
 
 
 # Destacar apenas os artigos desta seleção que já estiverem publicados.
-TERROR_PS1 = {
+TERROR_PLAYSTATION = {
+    'detonado-silent-hill-2-ps2', 'silent-hill-2-a-historia-completa',
     'detonado-silent-hill-ps1', 'silent-hill-a-historia-completa',
     'detonado-dino-crisis-2-ps1', 'dino-crisis-2-a-historia-completa',
     'detonado-dino-crisis-ps1', 'dino-crisis-a-historia-completa',
@@ -996,7 +997,7 @@ TERROR_PS1 = {
 
 
 def terror_relacionado(origem, destino):
-    return (origem in TERROR_PS1 and destino in TERROR_PS1
+    return (origem in TERROR_PLAYSTATION and destino in TERROR_PLAYSTATION
             and any((serie in origem) != (serie in destino)
                     for serie in ('dino-crisis', 'silent-hill', 'resident-evil')))
 

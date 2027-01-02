@@ -55,6 +55,13 @@ def hub(local=False, publicados=(), smw=None):
                 sections=sections.replace('<h4>PC Engine</h4>', '<h4>PC Engine</h4>'+card, 1)
             else:
                 sections+='<div class="shelf"><h4>PC Engine</h4>'+card+'</div>'
+        if 'detonado-golden-axe-warrior-master-system' in publicados:
+            url='/post/detonado-golden-axe-warrior-master-system/'
+            card=f"""<div class="game" data-url="{url}" data-key="ouc.gaw.ms.v1"><img src="/guias-ilustrados/golden-axe-warrior-ms/boxart.jpg" alt="Golden Axe Warrior"><div><small>Master System • 1991</small><h2>Golden Axe Warrior</h2><span>0 de 10 labirintos</span><progress max="10" value="0"></progress><a class="action" href="{url}#lab1">Começar ▶</a> <a href="{url}#checklist">Checklist</a></div></div>"""
+            if '<h4>Master System</h4>' in sections:
+                sections=sections.replace('<h4>Master System</h4>','<h4>Master System</h4>'+card,1)
+            else:
+                sections+='<div class="shelf"><h4>Master System</h4>'+card+'</div>'
         gba=''
         if 'detonado-pokemon-firered-leafgreen' in publicados:
             url='/post/detonado-pokemon-firered-leafgreen/'
@@ -199,6 +206,19 @@ function showLibrary(){
    if(dkc3)saveKey+=localStorage.getItem(saveKey+'last')||'normal'
    ids=JSON.parse(localStorage.getItem(saveKey))||[]
   }catch{}
+  if(saveKey==='ouc.gaw.ms.v1'){
+   const data=ids&&typeof ids==='object'&&!Array.isArray(ids)?ids:{}
+   let n=0,next=0
+   for(let i=1;i<=10;i++)if(data['lab'+i])n++;else if(!next)next=i
+   card.querySelector('progress').value=n
+   card.querySelector('span').textContent=n+' de 10 labirintos'
+   const link=card.querySelector('a.action')
+   link.href=card.dataset.url+(next?'#lab'+next:'#checklist')
+   link.textContent=next?(n?'Retomar ▶':'Começar ▶'):'Rever checklist ▶'
+   card.hidden=!card.textContent.toLowerCase().includes(box.value.trim().toLowerCase())
+   if(!card.hidden)shown++
+   continue
+  }
   if(saveKey==='ouc.sor1.md.1'||saveKey==='ouc.sor2.md.1'){
    const limite=saveKey==='ouc.sor1.md.1'?19:17
    const done=new Set(Array.isArray(ids.done)?ids.done:[])

@@ -1,0 +1,164 @@
+{
+  "artifacts": [
+    {
+      "file": "boxart.jpg",
+      "role": "Capa hero do detonado",
+      "source": "Acervo local: acervo_consoles/Master System/Golden Axe Warrior",
+      "type": "arte de embalagem; origem interna do acervo não documentada",
+      "use": "prévia local"
+    },
+    {
+      "file": "box_3d.png",
+      "role": "Capa hero da história",
+      "source": "Acervo local",
+      "type": "arte de embalagem; origem interna do acervo não documentada",
+      "use": "prévia local"
+    },
+    {
+      "file": "cartucho.png",
+      "role": "Foto do cartucho",
+      "source": "Acervo local",
+      "type": "fotografia do acervo",
+      "use": "prévia local"
+    },
+    {
+      "file": "titulo_screen.jpg",
+      "role": "Tela de título",
+      "source": "Acervo local",
+      "type": "captura de jogo",
+      "use": "prévia local"
+    },
+    {
+      "file": "gameplay_01.jpg",
+      "role": "Captura real de gameplay usada no início do detonado; não representa as demais dungeons",
+      "source": "Acervo local",
+      "type": "captura de jogo; origem/licença externa não documentada no arquivo",
+      "use": "prévia local; validar atribuição antes de publicação"
+    },
+    {
+      "file": "golden-axe-warrior-world-master-system-map.webp",
+      "role": "Mundo",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "DarkWolf",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-01-master-system-map.webp",
+      "role": "Labirinto 1",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "DarkWolf",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-02-master-system-map.webp",
+      "role": "Labirinto 2",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "DarkWolf",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-03-master-system-map.webp",
+      "role": "Labirinto 3",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "DarkWolf",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-04-master-system-map.webp",
+      "role": "Labirinto 4",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "Will Mallia",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-05-master-system-map.webp",
+      "role": "Labirinto 5",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "Will Mallia",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-06-master-system-map.webp",
+      "role": "Labirinto 6",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "Will Mallia",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-07-master-system-map.webp",
+      "role": "Labirinto 7",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "Will Mallia",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-08-master-system-map.webp",
+      "role": "Labirinto 8",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "Will Mallia",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-09-master-system-map.webp",
+      "role": "Labirinto 9",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "Will Mallia",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    },
+    {
+      "file": "golden-axe-warrior-dungeon-10-master-system-map.webp",
+      "role": "Labirinto 10",
+      "source": "VGMaps: https://vgmaps.de/maps/master-system/golden-axe-warrior",
+      "creator": "Will Mallia",
+      "type": "mapa de jogo autorizado pelo usuário para esta obra",
+      "use": "embed remoto na prévia"
+    }
+  ],
+  "permissions": {
+    "maps": "Raoni confirmou autorização para os mapas de DarkWolf (mundo e labirintos 1–3) e Will Mallia (labirintos 4–10).",
+    "gameplay_screenshots": "Acervo contém uma captura real; não foi possível confirmar origem/licença externa além de constar no acervo local."
+  },
+  "published_assets": [
+    {
+      "arquivo_local": "D:\\AutoVideoStudio\\acervo_consoles\\Master System\\Golden Axe Warrior\\boxart.jpg",
+      "url_publica": "/guias-ilustrados/golden-axe-warrior-ms/boxart.jpg",
+      "uso": "publicação autorizada pelo pedido do usuário de 2027-01-02"
+    },
+    {
+      "arquivo_local": "D:\\AutoVideoStudio\\acervo_consoles\\Master System\\Golden Axe Warrior\\box_3d.png",
+      "url_publica": "/guias-ilustrados/golden-axe-warrior-ms/box_3d.png",
+      "uso": "publicação autorizada pelo pedido do usuário de 2027-01-02"
+    },
+    {
+      "arquivo_local": "D:\\AutoVideoStudio\\acervo_consoles\\Master System\\Golden Axe Warrior\\cartucho.png",
+      "url_publica": "/guias-ilustrados/golden-axe-warrior-ms/cartucho.png",
+      "uso": "publicação autorizada pelo pedido do usuário de 2027-01-02"
+    },
+    {
+      "arquivo_local": "D:\\AutoVideoStudio\\acervo_consoles\\Master System\\Golden Axe Warrior\\titulo_screen.jpg",
+      "url_publica": "/guias-ilustrados/golden-axe-warrior-ms/titulo_screen.jpg",
+      "uso": "publicação autorizada pelo pedido do usuário de 2027-01-02"
+    },
+    {
+      "arquivo_local": "D:\\AutoVideoStudio\\acervo_consoles\\Master System\\Golden Axe Warrior\\gameplay_01.jpg",
+      "url_publica": "/guias-ilustrados/golden-axe-warrior-ms/gameplay_01.jpg",
+      "uso": "publicação autorizada pelo pedido do usuário de 2027-01-02"
+    }
+  ],
+  "edition": "Master System • edição TecToy com texto em inglês",
+  "posts": [
+    "/post/detonado-golden-axe-warrior-master-system/",
+    "/post/golden-axe-warrior-master-system-a-historia/"
+  ],
+  "maps_permission": "Raoni autorizou mapas de DarkWolf (mundo e 1–3) e Will Mallia (4–10) para este jogo."
+}

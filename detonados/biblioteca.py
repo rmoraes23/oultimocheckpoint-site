@@ -6,6 +6,7 @@ import json
 site=base.parent
 slug='detonado-chrono-trigger-snes'
 games={slug:dict(title='Chrono Trigger',platform='Super Nintendo',year=1995,url='/post/'+slug+'/',key='ultimo-ct-snes-v1',image='/images/posts/chrono-trigger-castelo-magus.jpg',count=read('rota.txt').count('@')+read('rota2.txt').count('@')+read('rota3.txt').count('@'))}
+games['detonado-turma-da-monica-em-o-resgate-master-system']=dict(title='Turma da Mônica em O Resgate',platform='Master System',year=1993,url='/post/detonado-turma-da-monica-em-o-resgate-master-system/',key='ouc.turma-resgate.sms.v1',image='/guias-ilustrados/turma-da-monica-ms/caixa.jpg',count=5)
 
 def hub(local=False, publicados=(), smw=None):
     sections=''
@@ -124,6 +125,13 @@ def hub(local=False, publicados=(), smw=None):
             sections+=f"""<div class="shelf"><h4>Multiplataforma</h4><div class="game" data-url="{url}" data-key="ouc.mania.v1"><img src="/img/dicas/sonic-mania/steam0.jpg" alt="Sonic Mania"><div><small>Multiplataforma • 2017</small><h2>Sonic Mania</h2><span>24 atos</span><progress max="24" value="0"></progress><a class="action" href="{url}#rota">Começar ▶</a> <a href="{url}#fases">Fases</a></div></div></div>"""
     for console in sorted({x['platform'] for x in games.values()}):
         sections+=f'<div class="shelf"><h4>{escape(console)}</h4>'
+        if 'detonado-turma-da-monica-em-o-resgate-master-system' in publicados:
+            url='/post/detonado-turma-da-monica-em-o-resgate-master-system/'
+            card=f"""<div class=\"game\" data-url=\"{url}\" data-key=\"ouc.turma-resgate.sms.v1\"><img src=\"/guias-ilustrados/turma-da-monica-ms/caixa.jpg\" alt=\"Turma da Mônica em O Resgate\"><div><small>Master System • 1993</small><h2>Turma da Mônica em O Resgate</h2><span>5 capítulos • 7 corações</span><progress max=\"5\" value=\"0\"></progress><a class=\"action\" href=\"{url}#f1\">Começar ▶</a> <a href=\"{url}#gemas\">Corações</a> <a href=\"{url}#senhas\">Senhas</a></div></div>"""
+            if {'detonado-alex-kidd-in-miracle-world-master-system','detonado-castle-of-illusion-master-system'} & publicados:
+                sections=sections.removesuffix('</div>')+card+'</div>'
+            else:
+                sections+='<div class=\"shelf\"><h4>Master System</h4>'+card+'</div>'
         if console == 'Super Nintendo' and 'detonado-aladdin-snes' in publicados:
             url='/post/detonado-aladdin-snes/'
             sections+=f"""<div class="game" data-url="{url}" data-key="ouc.aladdin.snes.1"><img src="/guias-ilustrados/aladdin-snes/0.png" alt="Aladdin da Capcom para Super Nintendo"><div><small>Super Nintendo • 1993</small><h2>Aladdin</h2><span>21 trechos • 70 diamantes</span><progress max="21" value="0"></progress><a class="action" href="{url}#inicio">Começar ▶</a> <a href="{url}#joias">Diamantes</a> <a href="{url}#senhas">Senhas</a></div></div>"""
